@@ -84,7 +84,7 @@ export default function LicencesPortalPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [companyName, setCompanyName] = useState('');
-  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('register');
   const [session, setSession] = useState<Session | null>(null);
   const [catalog, setCatalog] = useState<CataloguePlan[]>([]);
   const [install, setInstall] = useState<InstallAssets | null>(null);
@@ -101,6 +101,7 @@ export default function LicencesPortalPage() {
   const [banner, setBanner] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [awaitingPay, setAwaitingPay] = useState(false);
 
   const selected = useMemo(
     () => licences.find((l) => l.licenceId === selectedId) || null,
@@ -127,8 +128,9 @@ export default function LicencesPortalPage() {
     if (qpPlan) setPlanId(qpPlan.toLowerCase());
     if (qpPeriod === 'yearly' || qpPeriod === 'monthly') setPeriod(qpPeriod);
     if (checkout === 'success') {
+      setAwaitingPay(true);
       setBanner(
-        'Payment returned successfully. If the licence is not listed yet, wait a minute and refresh — Dodo confirms via webhook.'
+        'Payment received — confirming your licence. This usually takes a few seconds.'
       );
     } else if (checkout === 'cancelled') {
       setBanner('Checkout cancelled. Your account was not charged.');
@@ -136,26 +138,85 @@ export default function LicencesPortalPage() {
   }, []);
 
   useEffect(() => {
-    void (async () => {
-      try {
-        const [c, a] = await Promise.all([
-          api<CataloguePlan[]>('/api/licence-portal/catalog'),
-          api<InstallAssets>('/api/licence-portal/install-assets'),
-        ]);
-        setCatalog(c);
-        setInstall(a);
-        if (!qpHasPlan() && c[0]) setPlanId(c[0].planId);
-      } catch (err: any) {
-        setError(err?.message || 'Could not load catalogue');
-      }
-    })();
+    void loadPublicCatalog();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (!session?.accessToken) return;
+    void loadPublicCatalog();
     void loadLicences(session.accessToken);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.accessToken]);
+
+  // After Dodo return: reconcile once, then poll until ACTIVE (webhook lag backup).
+  useEffect(() => {
+    if (!awaitingPay || !session?.accessToken) return;
+    let cancelled = false;
+    let tries = 0;
+    const params =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const paymentId = params?.get('payment_id') || undefined;
+    const subscriptionId = params?.get('subscription_id') || undefined;
+
+    const markReady = (licenceId: string) => {
+      setSelectedId(licenceId);
+      setAwaitingPay(false);
+      setBanner(
+        'Licence is ready. Reveal the key, download Latest, install on your server, then paste the key under Account → License. Use this same email as the plant owner at install.'
+      );
+      if (typeof window !== 'undefined') {
+        const u = new URL(window.location.href);
+        u.searchParams.delete('checkout');
+        u.searchParams.delete('payment_id');
+        u.searchParams.delete('subscription_id');
+        u.searchParams.delete('status');
+        window.history.replaceState({}, '', u.pathname + u.search);
+      }
+    };
+
+    const tick = async () => {
+      tries += 1;
+      try {
+        if (tries === 1 || tries === 4) {
+          await api('/api/licence-portal/reconcile-checkouts', {
+            method: 'POST',
+            token: session.accessToken,
+            body: { paymentId, subscriptionId },
+          }).catch(() => null);
+        }
+        const rows = await api<LicenceRow[]>('/api/licence-portal/licences', {
+          token: session.accessToken,
+        });
+        if (cancelled) return;
+        setLicences(rows);
+        const active = rows.find(
+          (r) => String(r.status).toUpperCase() === 'ACTIVE'
+        );
+        if (active) {
+          markReady(active.licenceId);
+          return;
+        }
+      } catch {
+        /* keep polling */
+      }
+      if (!cancelled && tries < 40) {
+        window.setTimeout(() => void tick(), 3000);
+      } else if (!cancelled) {
+        setAwaitingPay(false);
+        setBanner(
+          'Still confirming payment. Refresh in a minute, or contact support if the licence does not appear.'
+        );
+      }
+    };
+    void tick();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [awaitingPay, session?.accessToken]);
 
   useEffect(() => {
     if (!session?.accessToken || !selectedId) return;
@@ -192,6 +253,23 @@ export default function LicencesPortalPage() {
       throw new Error(msg);
     }
     return data as T;
+  }
+
+  async function loadPublicCatalog() {
+    try {
+      const [c, a] = await Promise.all([
+        api<CataloguePlan[]>('/api/licence-portal/catalog'),
+        api<InstallAssets>('/api/licence-portal/install-assets'),
+      ]);
+      setCatalog(c);
+      setInstall(a);
+      if (!qpHasPlan() && c[0]) {
+        const startup = c.find((p) => p.planId === 'startup_onprem');
+        setPlanId(startup?.planId || c[0].planId);
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Could not load catalogue');
+    }
   }
 
   async function loadLicences(token: string) {
@@ -259,6 +337,12 @@ export default function LicencesPortalPage() {
             });
       localStorage.setItem(TOKEN_KEY, JSON.stringify(data));
       setSession(data);
+      setBanner(
+        authMode === 'register'
+          ? 'Account created. Choose Startup or SME On-Prem, pay with Card or UPI, then install on your servers.'
+          : ''
+      );
+      await loadPublicCatalog();
     } catch (err: any) {
       setError(err?.message || 'Authentication failed');
     } finally {
@@ -536,8 +620,35 @@ export default function LicencesPortalPage() {
               </button>
             </div>
 
+            <ol className="grid gap-2 sm:grid-cols-4 text-xs text-slate-300">
+              {[
+                '1. Choose plan',
+                '2. Pay (Card or UPI)',
+                '3. Reveal + download',
+                '4. Install → License page',
+              ].map((label) => (
+                <li
+                  key={label}
+                  className="rounded-lg border border-slate-700 bg-slate-950/50 px-3 py-2"
+                >
+                  {label}
+                </li>
+              ))}
+            </ol>
+            {awaitingPay ? (
+              <p className="text-sm text-amber-200">
+                Confirming payment with Dodo… your licence will appear under Your
+                licences when ready.
+              </p>
+            ) : null}
+
             <section className="rounded-xl border border-slate-700 bg-slate-900/60 p-4 space-y-3">
               <h2 className="text-lg font-medium">Buy or request a licence</h2>
+              <p className="text-xs text-slate-400">
+                Self-serve plans open Dodo checkout — pay with <strong>Card</strong>{' '}
+                or <strong>UPI</strong>. Use this portal email as the plant owner
+                email when you run install.
+              </p>
               <label className="block text-sm">
                 Plan
                 <select
