@@ -50,6 +50,17 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform (unreleased) — 1 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">CoAPS for devices.</strong>{' '}
+            Check connectivity shows encrypted CoAP on UDP 5684 (DTLS PSK) with
+            Reveal / Rotate, plus a clearer warning on plain CoAP 5683.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.0 — 28 Nov 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
