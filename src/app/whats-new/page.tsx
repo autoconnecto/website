@@ -50,6 +50,21 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.7 — 2 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Simpler first hour + audit fixes.</strong>{" "}
+            Home treats an empty plant honestly; capacity counts exclude
+            decommissioned devices. Asset deep-links refresh correctly. Deleted
+            report names stay in the audit log. Site numbers recompute on Save
+            and explain when waiting for telemetry. Getting started prefers
+            Solutions → Use. Energy, Climate, and Cooling Tower have first-hour
+            connect recipes.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.6 — 2 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
