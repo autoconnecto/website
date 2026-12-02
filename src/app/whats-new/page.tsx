@@ -50,6 +50,32 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.6 — 2 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Clearer plan caps.</strong> Home
+            and Billing show the effective device and retention limits for the
+            workspace, and explain when they differ from the public catalogue
+            Free card. New Data Generators default to the plan minimum interval.
+            KPI cards no longer show Live for a deleted device&apos;s last value.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.5 — 2 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Check connectivity.</strong>{' '}
+            HTTP copy uses the real API host on cloud, not a Development :3000
+            address. First load is gzip-compressed. Deleting a device clears its
+            active alarms. Home and Billing share one plan label; hosted License
+            points to Billing. Phone titles no longer break mid-word.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.4 — 1 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
