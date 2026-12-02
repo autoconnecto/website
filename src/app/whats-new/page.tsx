@@ -50,14 +50,31 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.8 — 2 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">
+              Multi-customer polish + owner tools.
+            </strong>{" "}
+            SITE-as-Customer checklist and Attach to customer; Owner filters on
+            Devices/Alarms/Home; Dashboards → Assign to users. Platform Admin
+            gains commercial mix, Users directory, and hidden Admin Free plan
+            twins (same caps, no Dodo). Rule Engines: Duplicate shipped
+            Examples from New; Mine/Examples filter; clearer blank/dual-alarm
+            tips. Site numbers refresh on new readings after Save.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.7 — 2 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             <strong className="text-foreground">Simpler first hour + audit fixes.</strong>{" "}
             Home treats an empty plant honestly; capacity counts exclude
             decommissioned devices. Asset deep-links refresh correctly. Deleted
-            report names stay in the audit log. Site numbers recompute on Save
-            and explain when waiting for telemetry. Getting started prefers
+            report names stay in the audit log. Site numbers refresh when meters
+            send new readings (and on Save). Getting started prefers
             Solutions → Use. Energy, Climate, and Cooling Tower have first-hour
             connect recipes.
           </p>
