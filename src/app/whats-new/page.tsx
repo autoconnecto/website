@@ -50,6 +50,21 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.9 — 3 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">
+              Site numbers for customers + clearer asset delete + PA health.
+            </strong>{" "}
+            Scoped SITE users see Asset calculated fields when the dashboard is
+            assigned. Decommissioned attachments stay visible until Detach.
+            Platform Admin Overall ERROR is reserved for Postgres/Redis/MQTT;
+            surface probe issues are DEGRADED with counts labeled platform-wide.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.8 — 2 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
