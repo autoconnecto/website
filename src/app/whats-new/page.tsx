@@ -50,6 +50,21 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.11 — 3 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">
+              On-prem images + Connected licence only.
+            </strong>{" "}
+            Release packages ship Docker images (no product source). Plants
+            activate a Connected key with outbound HTTPS to the Licence Portal;
+            heartbeat about every 15 minutes, 72-hour grace, then management
+            locked to trial caps. Offline keys are not accepted.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.10 — 3 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">

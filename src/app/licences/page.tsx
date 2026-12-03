@@ -2,7 +2,15 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { API_URL, FOUNDER_EMAIL, SUPPORT_EMAIL } from '@/config/links';
+import {
+  API_URL,
+  DOCS_PRICING_URL,
+  FOUNDER_EMAIL,
+  SUPPORT_EMAIL,
+  SUPPORT_PHONE,
+} from '@/config/links';
+
+const SUPPORT_PHONE_DISPLAY = '+91 92121 00555';
 
 type Session = {
   accessToken: string;
@@ -374,8 +382,8 @@ export default function LicencesPortalPage() {
         if (!canPeriod) {
           throw new Error(
             period === 'yearly'
-              ? 'Yearly checkout is not available for this plan yet. Try monthly or request a quote.'
-              : 'Monthly checkout is not available for this plan yet.'
+              ? `Yearly for this plan is not available online. Use Monthly, or contact ${SUPPORT_PHONE_DISPLAY} / ${FOUNDER_EMAIL} (${DOCS_PRICING_URL}).`
+              : `Monthly for this plan is not available online. Contact ${SUPPORT_PHONE_DISPLAY} / ${FOUNDER_EMAIL}.`
           );
         }
         const data = await api<{ checkoutUrl: string }>(
@@ -715,17 +723,58 @@ export default function LicencesPortalPage() {
                   />
                 </label>
               ) : null}
+              {selectedPlan?.selfServe &&
+              ((period === 'yearly' && !selectedPlan.checkoutYearly) ||
+                (period === 'monthly' && !selectedPlan.checkoutMonthly)) ? (
+                <p className="text-amber-200/90 text-sm rounded-md border border-amber-700/50 bg-amber-950/40 px-3 py-2">
+                  <strong>
+                    {period === 'yearly' ? 'Yearly' : 'Monthly'} for{' '}
+                    {selectedPlan.displayName} is not available online.
+                  </strong>{' '}
+                  {period === 'yearly'
+                    ? 'Switch to Monthly if it is enabled, or contact us: '
+                    : 'Contact us: '}
+                  <a className="underline" href={`tel:${SUPPORT_PHONE}`}>
+                    {SUPPORT_PHONE_DISPLAY}
+                  </a>
+                  {' · '}
+                  <a className="underline" href={`mailto:${FOUNDER_EMAIL}`}>
+                    {FOUNDER_EMAIL}
+                  </a>
+                  {' · '}
+                  <a
+                    className="underline"
+                    href={DOCS_PRICING_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Pricing
+                  </a>
+                  .
+                </p>
+              ) : null}
               <button
                 type="button"
-                disabled={busy || !selectedPlan}
+                disabled={
+                  busy ||
+                  !selectedPlan ||
+                  (selectedPlan.selfServe &&
+                    ((period === 'yearly' && !selectedPlan.checkoutYearly) ||
+                      (period === 'monthly' && !selectedPlan.checkoutMonthly)))
+                }
                 onClick={() => void buyOrQuote()}
                 className="rounded-md bg-sky-600 hover:bg-sky-500 px-4 py-2 text-sm font-medium disabled:opacity-60"
               >
                 {busy
                   ? 'Working…'
-                  : selectedPlan?.selfServe
-                    ? 'Pay with Dodo'
-                    : 'Request quote'}
+                  : selectedPlan?.selfServe &&
+                      ((period === 'yearly' && !selectedPlan.checkoutYearly) ||
+                        (period === 'monthly' &&
+                          !selectedPlan.checkoutMonthly))
+                    ? 'Not available online'
+                    : selectedPlan?.selfServe
+                      ? 'Pay with Dodo'
+                      : 'Request quote'}
               </button>
             </section>
 
