@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.10 — 3 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">
+              Detach decommissioned devices without restore.
+            </strong>{" "}
+            Clear a decommissioned device from a SITE without restoring it —
+            history stays, token stays revoked. Asset delete warnings name the
+            blocking devices.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.9 — 3 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
