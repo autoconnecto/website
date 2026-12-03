@@ -554,7 +554,7 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
           </p>
           <p>
             <strong className="text-foreground">Hosted data kept:</strong> live on
-            disk for 30 days, then cold until the plan TTL (Free 60 days · Maker 90 ·
+            disk for 30 days, then cold until the plan TTL (Free 60 days · Lite/Maker 90 ·
             Startup 9 months · SME 18 months · Business 24 months). On-prem retention
             is not capped by the licence — it follows your storage.
           </p>

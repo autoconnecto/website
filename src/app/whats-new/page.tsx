@@ -50,6 +50,19 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.12 — 3 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">
+              Lite ₹999 + Maker 8 DP/s.
+            </strong>{" "}
+            New hosted Lite (4 DP/s, 50 devices) between Free and Maker. Maker
+            sustained rate is now 8 DP/s.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.11 — 3 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
@@ -185,7 +198,7 @@ export default function WhatsNewPage() {
           <h3 className="text-base font-medium text-foreground">Pricing</h3>
           <ul className="list-disc pl-5 space-y-2 text-muted-foreground leading-relaxed">
             <li>
-              Hosted: Free, Maker, Startup, SME, Business, Enterprise (INR).
+              Hosted: Free, Lite, Maker, Startup, SME, Business, Enterprise (INR).
             </li>
             <li>
               On-prem: Startup / SME / Business / Scale / Enterprise On-Prem and
