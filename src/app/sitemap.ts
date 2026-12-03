@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: withSlash('/'), lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+    { url: withSlash('/why-autoconnecto'), lastModified: now, changeFrequency: 'weekly', priority: 0.98 },
     { url: withSlash('/product'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: withSlash('/compatible-hardware'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: withSlash('/solutions'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
@@ -34,7 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.92,
     })),
     { url: withSlash('/esp32-wifi-strongest-ap'), lastModified: now, changeFrequency: 'weekly', priority: 0.88 },
-    { url: withSlash('/pricing'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    // Pricing changes often (plan ladder). Daily + high priority helps Search Console freshness.
+    { url: withSlash('/pricing'), lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+    { url: `${base}/plans.json`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
+    { url: `${base}/llms.txt`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
+    { url: withSlash('/whats-new'), lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: withSlash('/support'), lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: withSlash('/export-your-data'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: withSlash('/privacy'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },

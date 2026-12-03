@@ -12,9 +12,9 @@ const baseUrl = siteOrigin();
 const plans = getPublicPlans();
 
 const pricingTitle = 'Pricing — Autoconnecto';
-/** Keep under ~155 chars without cutting mid-price (og/twitter). */
+/** Keep under ~160 chars; name Lite + Maker DP/s so crawlers/AI see the live ladder. */
 const pricingDescription =
-  'Autoconnecto INR plans: hosted Free to Business, on-prem Startup to Scale, Forever licence, Enterprise by quote. DP/s and device caps by plan.';
+  'Hosted Free → Lite ₹999 (4 DP/s) → Maker ₹3,299 (8 DP/s) → Startup → SME → Business. On-prem Startup–Scale + Forever. INR ex-GST. Machine-readable: /plans.json.';
 
 export const metadata: Metadata = {
   title: pricingTitle,

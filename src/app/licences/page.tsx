@@ -682,10 +682,18 @@ export default function LicencesPortalPage() {
                       }`
                     : ''}
                   {selectedPlan.priceMonthlyInr != null
-                    ? ` · ${inr(selectedPlan.priceMonthlyInr)}/mo`
+                    ? ` · ${inr(selectedPlan.priceMonthlyInr)}/mo${
+                        selectedPlan.selfServe && !selectedPlan.checkoutMonthly
+                          ? ' (offline)'
+                          : ''
+                      }`
                     : ''}
                   {selectedPlan.priceYearlyInr != null
-                    ? ` · ${inr(selectedPlan.priceYearlyInr)}/yr`
+                    ? ` · ${inr(selectedPlan.priceYearlyInr)}/yr${
+                        selectedPlan.selfServe && !selectedPlan.checkoutYearly
+                          ? ' (list — arrange offline)'
+                          : ''
+                      }`
                     : ''}
                   {selectedPlan.priceOnetimeInr != null
                     ? ` · ${inr(selectedPlan.priceOnetimeInr)} once`
@@ -701,6 +709,9 @@ export default function LicencesPortalPage() {
                     onChange={() => setPeriod('monthly')}
                   />
                   Monthly
+                  {selectedPlan?.selfServe && !selectedPlan.checkoutMonthly
+                    ? ' (offline)'
+                    : ''}
                 </label>
                 <label>
                   <input
@@ -710,6 +721,9 @@ export default function LicencesPortalPage() {
                     onChange={() => setPeriod('yearly')}
                   />
                   Yearly
+                  {selectedPlan?.selfServe && !selectedPlan.checkoutYearly
+                    ? ' (offline)'
+                    : ''}
                 </label>
               </div>
               {selectedPlan && !selectedPlan.selfServe ? (

@@ -15,6 +15,7 @@
 - Indoor Humidity & Temperature: https://www.autoconnecto.in/solutions/humidity-temperature
 - EnergyFleet: https://www.autoconnecto.in/solutions/energy-fleet
 - Climate fleet: https://www.autoconnecto.in/solutions/climate-fleet
+- Why Autoconnecto: https://www.autoconnecto.in/why-autoconnecto
 - Pricing (HTML): https://www.autoconnecto.in/pricing
 - Pricing (JSON): https://www.autoconnecto.in/plans.json
 - Support: https://www.autoconnecto.in/support
@@ -31,6 +32,7 @@
 - API plans: https://api.autoconnecto.in/api/plans
 - Documentation: https://docs.autoconnecto.in
 - What is Autoconnecto: https://docs.autoconnecto.in/about/what-is-autoconnecto.html
+- Why Autoconnecto (docs): https://docs.autoconnecto.in/about/why-autoconnecto.html
 - Docs pricing: https://docs.autoconnecto.in/about/pricing.html
 - FAQ: https://docs.autoconnecto.in/about/faq.html
 - Export your data (docs): https://docs.autoconnecto.in/guide/export-your-data.html
@@ -59,17 +61,27 @@ Cloud IoT platform; device management; telemetry and dashboards; MQTT and HTTP i
 
 Attribute-based control with a feedback loop: the dashboard writes shared attributes (desired state); devices apply them and confirm via client attributes. After power cycle, devices restore from retained shared attributes and push confirmed state—dashboards stay aligned with hardware without operators re-sending commands.
 
+## Why Autoconnecto (buyer spine)
+
+Canonical summary for evaluators: https://www.autoconnecto.in/why-autoconnecto · https://docs.autoconnecto.in/about/why-autoconnecto.html
+
+- Visual rule engine on ingest + profile Alarm Rules
+- Android lock-screen alarm push (FCM) + email + Telegram — no per-alert SMS fee
+- Sustained DP/s (1-hour rolling average); short bursts OK; ≈ DP/mo at steady 24/7 is translation only
+- Hosted Free → Lite ₹999 (4 DP/s) → Maker ₹3,299 (8 DP/s) → Startup+; white-label from Startup; INR India-hosted
+
 ## Key capabilities
 
 - Real-time dashboards with 80+ widgets (gauges, charts, maps, tables, controls)
 - Devices, device profiles, assets, alarms, data generators
+- **Android lock-screen alarm push** via Firebase Cloud Messaging (FCM) in the Autoconnecto mobile app — no per-alert SMS fee; tap opens Alarms (does not acknowledge). Docs: https://docs.autoconnecto.in/users/alarm-notification-settings.html · https://docs.autoconnecto.in/mobile/
 - Visual **Rule Engine** on ingest (filter, transform, notify Telegram/email, webhooks, delay, downlink, …)
 - Profile **Alarm Rules** + tenant **Telegram ops group** for alarm posts
 - **Scheduler** for timed shared-attribute / command jobs
 - MQTT over WSS, device WebSocket, HTTP telemetry, Integration Hub (ChirpStack / TTN / MQTT bridge)
 - Multi-tenant SaaS with optional white-label branding on higher plans
 - Autoconnecto ESP32 Arduino SDK
-- Self-serve signup; INR subscription plans (Free through Enterprise)
+- Self-serve signup; INR subscription plans (Free through Enterprise) including Lite ₹999 and Maker 8 DP/s
 - Export readings and alarms as CSV, dashboards as JSON; devices use standard MQTT/HTTP (full tenant archive planned later)
 
 ## Who it is for
@@ -78,15 +90,20 @@ Industrial IoT, energy and utilities, logistics and field assets, OEMs and syste
 
 ## Pricing (INR) — Autoconnecto IoT platform
 
+Updated: 2026-12-03 (Asia/Calcutta ship calendar; table from live API).
+Hosted ladder: Free ₹0 (2 DP/s) → Lite ₹999/mo (4 DP/s) → Maker ₹3299/mo (8 DP/s) → Startup ₹9999/mo (40 DP/s) → SME ₹26999/mo (200 DP/s) → Business ₹49999/mo (400 DP/s) → Enterprise ₹0 (401 DP/s).
 All prices in Indian Rupees, excluding GST. Hosted or on your servers. Billed monthly or yearly (self-serve). See https://www.autoconnecto.in/plans.json for machine-readable data.
-Limits are sustained DP/s (1-hour rolling average) and device count. Insight analytics is an optional paid add-on on Maker and above — never included free. Free has no Insight.
+Limits are sustained DP/s (1-hour rolling average) and device count — not a monthly DP bucket. Short bursts OK; all-day over-rate is throttled (never auto-billed). Hosted Maker–Business can add +2 DP/s packs (₹349/mo each, up to 400 DP/s total).
+Steady monthly volume (translation only): DP/s × 2,592,000 seconds (30-day month) if you send flat 24/7. Example: Lite 4 DP/s ≈ 10.4M DP/mo; Maker 8 DP/s ≈ 20.7M DP/mo. That figure is not the quota.
+Insight analytics is an optional paid add-on on Maker and above — never included free. Free and Lite have no Insight.
 
 > This table is generated at build time from https://api.autoconnecto.in/api/plans.
 
 | Plan | Kind | Monthly INR | Yearly INR | One-time INR | DP/s | Devices | Retention | White-label | Insight / mo |
 |------|------|-------------|------------|--------------|------|---------|-----------|-------------|--------------|
 | Free | hosted | 0 | 0 | — | 2 | 25 | 60 days | No | — |
-| Maker | hosted | 3299 | 32990 | — | 4 | 100 | 90 days | No | 999 |
+| Lite | hosted | 999 | 9990 | — | 4 | 50 | 90 days | No | — |
+| Maker | hosted | 3299 | 32990 | — | 8 | 100 | 90 days | No | 999 |
 | Startup | hosted | 9999 | 99990 | — | 40 | 250 | 274 days | Yes | 2999 |
 | SME | hosted | 26999 | 269990 | — | 200 | 1000 | 548 days | Yes | 5999 |
 | Business | hosted | 49999 | 499990 | — | 400 | 2500 | 731 days | Yes | 10499 |
@@ -98,4 +115,4 @@ Limits are sustained DP/s (1-hour rolling average) and device count. Insight ana
 | Enterprise On-Prem | onprem | — | — | — | 1001 | 50000 | Your storage | Yes | — |
 | Forever licence | onprem | — | — | 349999 | 100 | 2500 | Your storage | Yes | — |
 
-Free: Hosted Free — 2 DP/s, 25 devices, 60-day data. Insight not available. Maker: Hosted Maker — 4 DP/s, 100 devices, 90-day data. Startup: Hosted Startup — 40 DP/s, 250 devices, 9 months (274 days). SME: Hosted SME — 200 DP/s, 1,000 devices, 18 months (548 days). Business: Hosted Business — 400 DP/s, 2,500 devices, 24 months (731 days). Enterprise: Hosted Enterprise — quote. From 401 DP/s and 5,000 devices; retention at least 731 days. Startup On-Prem: On-prem Startup — licence: 40 DP/s, 500 devices. SME On-Prem: On-prem SME — licence: 200 DP/s, 2,500 devices. Business On-Prem: On-prem Business — licence: 400 DP/s, 5,000 devices, 4 product nodes (HA). Scale On-Prem: On-prem Scale — licence: 1,000 DP/s, 25,000 devices, 4 product nodes (HA). Insight +₹22,999 / month. Enterprise On-Prem: On-prem Enterprise — quote. From 1,001 DP/s and 50,000 devices. Forever licence: Perpetual on-prem — up to 100 DP/s, 2,500 devices; from ₹3,49,999 once + 20%/yr AMC from year 2. Quote.
+Free: Hosted Free — 2 DP/s, 25 devices, 60-day data. Insight not available. Lite: Hosted Lite — 4 DP/s, 50 devices, 90-day data. Bridge from Free. Insight not available. Maker: Hosted Maker — 8 DP/s, 100 devices, 90-day data. Startup: Hosted Startup — 40 DP/s, 250 devices, 9 months (274 days). SME: Hosted SME — 200 DP/s, 1,000 devices, 18 months (548 days). Business: Hosted Business — 400 DP/s, 2,500 devices, 24 months (731 days). Enterprise: Hosted Enterprise — quote. From 401 DP/s and 5,000 devices; retention at least 731 days. Startup On-Prem: On-prem Startup — licence: 40 DP/s, 500 devices. SME On-Prem: On-prem SME — licence: 200 DP/s, 2,500 devices. Business On-Prem: On-prem Business — licence: 400 DP/s, 5,000 devices, 4 product nodes (HA). Scale On-Prem: On-prem Scale — licence: 1,000 DP/s, 25,000 devices, 4 product nodes (HA). Insight +₹22,999 / month. Enterprise On-Prem: On-prem Enterprise — quote. From 1,001 DP/s and 50,000 devices. Forever licence: Perpetual on-prem — up to 100 DP/s, 2,500 devices; from ₹3,49,999 once + 20%/yr AMC from year 2. Quote.

@@ -29,6 +29,22 @@ Live (confirm after CloudFront/docs CI):
    - Docs: `…/guide/esp32-quickstart.html`
    - GitHub README: `https://github.com/autoconnecto/autoconnecto-sdk` (optional; Google crawls GitHub on its own)
 5. Marketing property: verified. `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is set on the website GitHub Actions variables. `docs.autoconnecto.in` is a separate property. Search Console issued the same HTML tag; it is in the docs VitePress `head`. Click **Verify** on the docs property, then request indexing for `/guide/esp32-quickstart.html`.
+6. **After every plan / pricing ship** (so Google and AI answers stop citing the old Free→Maker ladder):
+   - Re-submit sitemap `https://www.autoconnecto.in/sitemap.xml`
+   - **URL inspection → Request indexing** for:
+     - `https://www.autoconnecto.in/pricing/`
+     - `https://www.autoconnecto.in/plans.json`
+     - `https://www.autoconnecto.in/llms.txt`
+     - `https://www.autoconnecto.in/whats-new/`
+     - `https://docs.autoconnecto.in/about/pricing.html`
+     - `https://docs.autoconnecto.in/about/whats-new.html`
+     - `https://docs.autoconnecto.in/about/what-is-autoconnecto.html`
+     - `https://docs.autoconnecto.in/mobile/`
+     - `https://docs.autoconnecto.in/users/alarm-notification-settings.html`
+     - `https://www.autoconnecto.in/product/`
+     - `https://www.autoconnecto.in/why-autoconnecto/`
+     - `https://docs.autoconnecto.in/about/why-autoconnecto.html`
+   - Gemini / AI Overviews can lag days–weeks even after a live crawl; Search Console is the only lever you control.
 
 ## 3. LinkedIn (you — post as yourself)
 

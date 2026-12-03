@@ -11,6 +11,7 @@ import {
   formatInr,
   formatMonthlyCell,
   formatRetention,
+  formatSteadyMonthlyDp,
   formatYearlyCell,
   fmtLimit,
   isFreePlan,
@@ -76,21 +77,31 @@ function Segmented<T extends string>({
 function PlanFeature({
   label,
   value,
+  hint,
   emphasis,
 }: {
   label: string;
   value: string;
+  /** Secondary line (e.g. steady monthly equivalent — not the quota). */
+  hint?: string | null;
   emphasis?: boolean;
 }) {
   return (
     <li className="flex items-start justify-between gap-3 text-sm">
       <span className="text-muted-foreground">{label}</span>
-      <span
-        className={`text-right ${
-          emphasis ? "font-semibold text-foreground" : "font-medium text-foreground"
-        }`}
-      >
-        {value}
+      <span className="text-right">
+        <span
+          className={`block ${
+            emphasis ? "font-semibold text-foreground" : "font-medium text-foreground"
+          }`}
+        >
+          {value}
+        </span>
+        {hint ? (
+          <span className="mt-0.5 block text-[11px] font-normal text-muted-foreground leading-snug">
+            {hint}
+          </span>
+        ) : null}
       </span>
     </li>
   );
@@ -234,6 +245,7 @@ function PlanCard({
         <PlanFeature
           label="Data rate"
           value={formatDps(plan.dps_included)}
+          hint={formatSteadyMonthlyDp(plan.dps_included)}
           emphasis
         />
         <PlanFeature label="Devices" value={formatDeviceCap(plan)} emphasis />
@@ -299,7 +311,8 @@ function ComparisonTable({
       </h2>
       <p className="text-center text-sm text-muted-foreground mb-6 max-w-2xl mx-auto">
         Prices exclude GST. Insight is never included automatically — it is an optional
-        add-on on Maker and above.
+        add-on on Maker and above. ≈ DP/mo is a steady 24/7 translation of DP/s (30-day
+        month) — not a monthly bucket.
       </p>
       <div className="overflow-x-auto rounded-xl border border-border/80">
         <table className="w-full text-sm text-left border-collapse min-w-[720px]">
@@ -319,6 +332,9 @@ function ComparisonTable({
               </th>
               <th scope="col" className="px-4 py-3 font-semibold">
                 DP/s
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                ≈ DP/mo (steady)
               </th>
               <th scope="col" className="px-4 py-3 font-semibold">
                 Devices
@@ -342,6 +358,12 @@ function ComparisonTable({
                   <td className="px-4 py-3">{formatMonthlyCell(plan)}</td>
                   <td className="px-4 py-3">{formatYearlyCell(plan)}</td>
                   <td className="px-4 py-3">{fmtLimit(plan.dps_included)}</td>
+                  <td className="px-4 py-3 text-muted-foreground text-xs">
+                    {formatSteadyMonthlyDp(plan.dps_included)?.replace(
+                      " at steady 24/7",
+                      ""
+                    ) ?? "—"}
+                  </td>
                   <td className="px-4 py-3">{formatDeviceCap(plan)}</td>
                   <td className="px-4 py-3">
                     {formatRetention(plan.retention_days, kind)}
@@ -383,6 +405,11 @@ function AddOns() {
             title: "Insight analytics",
             price: "From ₹999 / month",
             body: "Opt-in on Maker and above. Price follows the plan. Not available on Free. Never auto-enabled.",
+          },
+          {
+            title: "Android lock-screen push",
+            price: "Included (no per-alert fee)",
+            body: "FCM to the Autoconnecto Android app when the platform has push configured. Tap opens Alarms — does not acknowledge. Email and Telegram remain available.",
           },
           {
             title: "+2 DP/s top-up",
@@ -432,8 +459,17 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
             Pricing that matches how you run
           </h1>
           <p className="text-muted-foreground text-lg font-light leading-relaxed">
-            Hosted cloud or your own servers. Clear DP/s and device caps. INR prices,
-            GST extra. Start free, upgrade in the app when you are ready.
+            Hosted cloud or your own servers. Hosted ladder (ex-GST):{" "}
+            <strong className="text-foreground/90 font-medium">Free</strong> (2 DP/s) →{" "}
+            <strong className="text-foreground/90 font-medium">Lite ₹999</strong> (4 DP/s,
+            50 devices) →{" "}
+            <strong className="text-foreground/90 font-medium">Maker ₹3,299</strong> (8 DP/s,
+            100 devices) → Startup → SME → Business → Enterprise. Clear caps. GST extra.
+            Start free; upgrade in the app. Machine-readable catalogue:{" "}
+            <a href="/plans.json" className="text-primary hover:underline">
+              /plans.json
+            </a>
+            .
           </p>
         </div>
 
@@ -548,9 +584,13 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
           <p>
             <strong className="text-foreground">What is a data point?</strong> One
             telemetry key/value. A string or JSON value counts as one point per 512
-            characters. Sustained rate is the 1-hour rolling average. Short reconnect
-            bursts are fair use; sustained overage is throttled with a clear message —
-            we never auto-bill overage.
+            characters. The plan cap is sustained <strong className="text-foreground">DP/s</strong>{" "}
+            (1-hour rolling average) — not a monthly pool. Short bursts are fine; all-day
+            over-rate is throttled with a clear message (never auto-billed). Need more
+            sustained rate on hosted Maker–Business? Buy{" "}
+            <strong className="text-foreground">+2 DP/s</strong> packs (₹349 / mo each,
+            stackable up to 400 DP/s total). The ≈ DP/mo line on each card is only “if you
+            ran flat 24/7 at that DP/s for 30 days.”
           </p>
           <p>
             <strong className="text-foreground">Hosted data kept:</strong> live on

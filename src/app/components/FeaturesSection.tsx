@@ -194,7 +194,9 @@ export default function FeaturesSection() {
             </div>
             <h3 className="font-semibold text-base text-foreground mb-1">Full-Scale Alarms Engine</h3>
             <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-              The platform raises the alarm from a profile rule or from a rule-engine condition. Telegram, email, or a webhook delivers it.
+              The platform raises the alarm from a profile rule or from a rule-engine condition. Deliver it to the{" "}
+              <strong className="text-foreground font-medium">Android app as a lock-screen push</strong> (FCM — no
+              per-alert SMS fee), plus Telegram, email, or a webhook.
             </p>
             <div className="space-y-1.5">
               {ALARM_EVENTS?.map((ev, i) => (
@@ -309,10 +311,12 @@ export default function FeaturesSection() {
               <div className="flex-1">
                 <h3 className="font-semibold text-lg text-foreground mb-1">Automation &amp; integrations</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed max-w-3xl">
-                  Profile Alarm Rules and a rule engine on ingest. Telegram and email deliver alarms. A job scheduler for recurring control, Integration Hub for LoRaWAN and MQTT bridges, and scheduled CSV report emails.
+                  Profile Alarm Rules and a rule engine on ingest. Android lock-screen push (FCM), Telegram, and email
+                  deliver alarms — push has no per-message fee. A job scheduler for recurring control, Integration Hub
+                  for LoRaWAN and MQTT bridges, and scheduled CSV report emails.
                 </p>
                 <div className="flex gap-2 mt-3 flex-wrap">
-                  {['Rule engine', 'Profile alarms', 'Email', 'Telegram', 'Scheduler', 'Reports']?.map((p) => (
+                  {['Rule engine', 'Profile alarms', 'Android push', 'Email', 'Telegram', 'Scheduler', 'Reports']?.map((p) => (
                     <span key={p} className="px-3 py-1 rounded-full border border-sky-500/20 bg-sky-500/10 text-xs font-medium text-sky-300">
                       {p}
                     </span>
@@ -354,7 +358,11 @@ export default function FeaturesSection() {
             <div className="flex-1">
               <h3 className="font-semibold text-lg text-foreground mb-1">Multi-node, tenant by tenant</h3>
               <p className="text-muted-foreground text-sm leading-relaxed max-w-2xl">
-                Hosted multi-node: app and API on one server, Timescale on a dedicated database node. One logical database — each tenant’s devices, readings, alarms, and users stay with that tenant. Public hosted plans run from Free (25 devices, 2 DP/s) and Lite (50 devices, 4 DP/s) through Business (2,500 devices, 400 DP/s); Enterprise and on-prem Scale are by catalogue. White-label web UI is on Startup and above.
+                Hosted multi-node: app and API on one server, Timescale on a dedicated database node. One logical database — each tenant’s devices, readings, alarms, and users stay with that tenant. Public hosted plans run from Free (25 devices, 2 DP/s) and Lite (50 devices, 4 DP/s) through Business (2,500 devices, 400 DP/s); Enterprise and on-prem Scale are by catalogue. White-label web UI is on Startup and above.{" "}
+                <a href="/why-autoconnecto/" className="text-primary hover:underline">
+                  Why Autoconnecto
+                </a>
+                .
               </p>
             </div>
             <div className="flex-shrink-0 grid grid-cols-3 gap-3 text-center">

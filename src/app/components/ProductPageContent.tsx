@@ -227,7 +227,7 @@ export default function ProductPageContent() {
             {[
               { v: 'Analytics', l: 'Answers from stored readings' },
               { v: 'INR', l: 'Plans in Indian rupees' },
-              { v: 'Alarms', l: 'In the app, email, Telegram' },
+              { v: 'Alarms', l: 'Android push, email, Telegram' },
               { v: 'Scaled', l: 'When you need more' },
             ].map((s) => (
               <div

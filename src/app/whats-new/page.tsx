@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.13 — 3 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">
+              Offline checkout clarity on Billing.
+            </strong>{" "}
+            Scale On-Prem yearly (and any period without online checkout) shows
+            Not available online, Offline checkout tag, and arrange-offline list
+            price — Upgrade no longer looks buyable then fails.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.12 — 3 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
@@ -57,7 +71,16 @@ export default function WhatsNewPage() {
               Lite ₹999 + Maker 8 DP/s.
             </strong>{" "}
             New hosted Lite (4 DP/s, 50 devices) between Free and Maker. Maker
-            sustained rate is now 8 DP/s.
+            sustained rate is now 8 DP/s. Pricing also shows ≈ DP/mo at steady
+            24/7 next to DP/s (translation only — the cap stays the 1-hour
+            average; short bursts OK; +2 DP/s packs for more sustained rate on
+            Maker–Business). Marketing and docs also call out{" "}
+            <strong className="text-foreground">Android lock-screen push</strong>{" "}
+            (FCM — no per-alert SMS fee) next to email and Telegram. New page:{" "}
+            <Link href="/why-autoconnecto" className="text-sky-400 underline">
+              Why Autoconnecto
+            </Link>
+            .
           </p>
         </section>
 

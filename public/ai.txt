@@ -16,6 +16,7 @@
 - Indoor Humidity & Temperature: https://www.autoconnecto.in/solutions/humidity-temperature
 - EnergyFleet: https://www.autoconnecto.in/solutions/energy-fleet
 - Climate fleet: https://www.autoconnecto.in/solutions/climate-fleet
+- Why Autoconnecto: https://www.autoconnecto.in/why-autoconnecto
 - Pricing (HTML): https://www.autoconnecto.in/pricing
 - Pricing (JSON): https://www.autoconnecto.in/plans.json
 - Support: https://www.autoconnecto.in/support

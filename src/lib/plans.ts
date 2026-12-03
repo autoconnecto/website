@@ -197,6 +197,30 @@ export function formatDps(value: number | null | undefined): string {
   return `${n.toLocaleString("en-IN")} DP/s`;
 }
 
+/** Seconds in a 30-day month — for steady-rate volume translation only (not a quota). */
+export const SECONDS_PER_30_DAY_MONTH = 30 * 24 * 60 * 60; // 2,592,000
+
+/**
+ * Steady 24/7 volume if you used the full sustained DP/s all month.
+ * Not a monthly bucket — the plan limit remains DP/s (1-hour rolling average).
+ */
+export function formatSteadyMonthlyDp(
+  dps: number | null | undefined
+): string | null {
+  const n = toNullableNumber(dps);
+  if (n == null || n < 0) return null;
+  const total = n * SECONDS_PER_30_DAY_MONTH;
+  if (total >= 1_000_000_000) {
+    return `≈ ${(total / 1_000_000_000).toFixed(2)}B DP/mo at steady 24/7`;
+  }
+  if (total >= 1_000_000) {
+    const m = total / 1_000_000;
+    const rounded = m >= 100 ? m.toFixed(0) : m.toFixed(1);
+    return `≈ ${rounded}M DP/mo at steady 24/7`;
+  }
+  return `≈ ${Math.round(total).toLocaleString("en-IN")} DP/mo at steady 24/7`;
+}
+
 export function popularPlanId(kind: DeploymentKind): string {
   return kind === "hosted" ? "startup" : "sme_onprem";
 }

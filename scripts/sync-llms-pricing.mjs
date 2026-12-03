@@ -38,11 +38,31 @@ function buildPricingSection(plans) {
     (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)
   );
 
+  const hosted = sorted.filter((p) => planKind(p) === "hosted");
+  const ladder = hosted
+    .map((p) => {
+      const name = p.display_name || p.plan_id;
+      const dps = p.dps_included != null ? `${p.dps_included} DP/s` : "";
+      const price =
+        p.price_monthly_inr != null && Number(p.price_monthly_inr) > 0
+          ? `₹${Number(p.price_monthly_inr)}/mo`
+          : Number(p.price_monthly_inr) === 0
+            ? "₹0"
+            : "quote";
+      return `${name} ${price}${dps ? ` (${dps})` : ""}`.trim();
+    })
+    .join(" → ");
+  const updated = new Date().toISOString().slice(0, 10);
+
   const header = [
     pricingHeading,
     "",
+    `Updated: ${updated} (Asia/Calcutta ship calendar; table from live API).`,
+    `Hosted ladder: ${ladder}.`,
     "All prices in Indian Rupees, excluding GST. Hosted or on your servers. Billed monthly or yearly (self-serve). See https://www.autoconnecto.in/plans.json for machine-readable data.",
-    "Limits are sustained DP/s (1-hour rolling average) and device count. Insight analytics is an optional paid add-on on Maker and above — never included free. Free has no Insight.",
+    "Limits are sustained DP/s (1-hour rolling average) and device count — not a monthly DP bucket. Short bursts OK; all-day over-rate is throttled (never auto-billed). Hosted Maker–Business can add +2 DP/s packs (₹349/mo each, up to 400 DP/s total).",
+    "Steady monthly volume (translation only): DP/s × 2,592,000 seconds (30-day month) if you send flat 24/7. Example: Lite 4 DP/s ≈ 10.4M DP/mo; Maker 8 DP/s ≈ 20.7M DP/mo. That figure is not the quota.",
+    "Insight analytics is an optional paid add-on on Maker and above — never included free. Free and Lite have no Insight.",
     "",
     "> This table is generated at build time from https://api.autoconnecto.in/api/plans.",
     "",
