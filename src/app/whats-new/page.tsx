@@ -50,7 +50,7 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
-            Unreleased — buyer path, on-prem download, CoAPS DTLS 1.2
+            Platform 2.0.15 — 4 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             <strong className="text-foreground">Getting started</strong> after
