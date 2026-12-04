@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { PublicPlan } from "@/types/plan";
 import {
+  type BillingCurrency,
   type BillingPeriod,
   type DeploymentKind,
   filterPlansByKind,
   formatDeviceCap,
   formatDps,
-  formatInr,
+  formatMoney,
   formatMonthlyCell,
   formatRetention,
   formatSteadyMonthlyDp,
@@ -16,14 +17,20 @@ import {
   fmtLimit,
   isFreePlan,
   isQuoteOnly,
+  planAmountsForCurrency,
   planDisplayName,
   planSignupUrl,
   popularPlanId,
   publicPlanDescription,
-  toNullableNumber,
   yearlyEffectiveMonthly,
   yearlySavingsLabel,
 } from "@/lib/plans";
+import {
+  USD_DPS_PACK,
+  USD_MOBILE_APP,
+  detectDefaultCurrency,
+  persistCurrency,
+} from "@/lib/usdPrices";
 
 function Segmented<T extends string>({
   value,
@@ -111,22 +118,25 @@ function PlanCard({
   plan,
   kind,
   period,
+  currency,
 }: {
   plan: PublicPlan;
   kind: DeploymentKind;
   period: BillingPeriod;
+  currency: BillingCurrency;
 }) {
   const id = String(plan.plan_id).toLowerCase();
   const free = isFreePlan(plan);
   const quote = isQuoteOnly(plan);
   const popular = id === popularPlanId(kind);
-  const monthly = toNullableNumber(plan.price_monthly_inr);
-  const yearly = toNullableNumber(plan.price_yearly_inr);
-  const onetime = toNullableNumber(plan.price_onetime_inr);
-  const effMonthly = yearlyEffectiveMonthly(plan);
-  const savings = yearlySavingsLabel(plan);
-  const insight = toNullableNumber(plan.insight_price_inr_month);
+  const { monthly, yearly, onetime, insight } = planAmountsForCurrency(
+    plan,
+    currency
+  );
+  const effMonthly = yearlyEffectiveMonthly(plan, currency);
+  const savings = yearlySavingsLabel(plan, currency);
   const blurb = publicPlanDescription(plan);
+  const taxNote = currency === "USD" ? "excl. tax" : "ex-GST";
 
   const onpremSelfServe =
     kind === "onprem" &&
@@ -135,7 +145,8 @@ function PlanCard({
     ? "/#contact"
     : planSignupUrl(
         plan.plan_id,
-        period === "yearly" && yearly != null && yearly > 0 ? "yearly" : "monthly"
+        period === "yearly" && yearly != null && yearly > 0 ? "yearly" : "monthly",
+        currency
       );
   const ctaLabel = quote
     ? "Talk to us"
@@ -151,7 +162,7 @@ function PlanCard({
   if (free) {
     priceBlock = (
       <p className="font-display text-4xl font-bold text-foreground tracking-tight">
-        {formatInr(0)}
+        {formatMoney(0, currency)}
         <span className="ml-1 text-base font-normal text-muted-foreground">/ month</span>
       </p>
     );
@@ -159,10 +170,10 @@ function PlanCard({
     priceBlock = (
       <>
         <p className="font-display text-3xl font-bold text-foreground tracking-tight">
-          {formatInr(onetime)}
+          {formatMoney(onetime, currency)}
         </p>
         <p className="text-sm text-muted-foreground mt-1">
-          one-time · 20% AMC / year from year 2
+          one-time · 20% AMC / year from year 2 · {taxNote}
         </p>
       </>
     );
@@ -176,14 +187,15 @@ function PlanCard({
     priceBlock = (
       <>
         <p className="font-display text-4xl font-bold text-foreground tracking-tight">
-          {formatInr(effMonthly)}
+          {formatMoney(effMonthly, currency)}
           <span className="ml-1 text-base font-normal text-muted-foreground">
             / month
           </span>
         </p>
         <p className="text-sm text-muted-foreground mt-1">
-          {formatInr(yearly)} billed yearly
+          {formatMoney(yearly, currency)} billed yearly
           {savings ? ` · ${savings}` : null}
+          {` · ${taxNote}`}
         </p>
       </>
     );
@@ -191,17 +203,20 @@ function PlanCard({
     priceBlock = (
       <>
         <p className="font-display text-4xl font-bold text-foreground tracking-tight">
-          {formatInr(monthly)}
+          {formatMoney(monthly, currency)}
           <span className="ml-1 text-base font-normal text-muted-foreground">
             / month
           </span>
         </p>
         {yearly != null && yearly > 0 ? (
           <p className="text-sm text-muted-foreground mt-1">
-            or {formatInr(yearly)} / year
+            or {formatMoney(yearly, currency)} / year
             {savings ? ` (${savings})` : null}
+            {` · ${taxNote}`}
           </p>
-        ) : null}
+        ) : (
+          <p className="text-sm text-muted-foreground mt-1">{taxNote}</p>
+        )}
       </>
     );
   }
@@ -271,7 +286,7 @@ function PlanCard({
           label="Insight analytics"
           value={
             insight != null && insight > 0
-              ? `Add-on ${formatInr(insight)} / mo`
+              ? `Add-on ${formatMoney(insight, currency)} / mo`
               : free
                 ? "Not available"
                 : "In the quote"
@@ -297,10 +312,13 @@ function PlanCard({
 function ComparisonTable({
   plans,
   kind,
+  currency,
 }: {
   plans: PublicPlan[];
   kind: DeploymentKind;
+  currency: BillingCurrency;
 }) {
+  const taxNote = currency === "USD" ? "exclude tax" : "exclude GST";
   return (
     <section className="mt-16" aria-labelledby="pricing-comparison-heading">
       <h2
@@ -310,14 +328,14 @@ function ComparisonTable({
         Compare {kind === "hosted" ? "hosted" : "on-prem"} plans
       </h2>
       <p className="text-center text-sm text-muted-foreground mb-6 max-w-2xl mx-auto">
-        Prices exclude GST. Insight is never included automatically — it is an optional
+        Prices {taxNote}. Insight is never included automatically — it is an optional
         add-on on Maker and above. ≈ DP/mo is a steady 24/7 translation of DP/s (30-day
         month) — not a monthly bucket.
       </p>
       <div className="overflow-x-auto rounded-xl border border-border/80">
         <table className="w-full text-sm text-left border-collapse min-w-[720px]">
           <caption className="sr-only">
-            Autoconnecto {kind} plan comparison in Indian Rupees
+            Autoconnecto {kind} plan comparison in {currency}
           </caption>
           <thead className="bg-secondary/60 text-muted-foreground">
             <tr>
@@ -349,14 +367,18 @@ function ComparisonTable({
           </thead>
           <tbody className="divide-y divide-border">
             {plans.map((plan) => {
-              const insight = toNullableNumber(plan.insight_price_inr_month);
+              const { insight } = planAmountsForCurrency(plan, currency);
               return (
                 <tr key={plan.plan_id} className="text-foreground">
                   <th scope="row" className="px-4 py-3 font-medium">
                     {planDisplayName(plan)}
                   </th>
-                  <td className="px-4 py-3">{formatMonthlyCell(plan)}</td>
-                  <td className="px-4 py-3">{formatYearlyCell(plan)}</td>
+                  <td className="px-4 py-3">
+                    {formatMonthlyCell(plan, currency)}
+                  </td>
+                  <td className="px-4 py-3">
+                    {formatYearlyCell(plan, currency)}
+                  </td>
                   <td className="px-4 py-3">{fmtLimit(plan.dps_included)}</td>
                   <td className="px-4 py-3 text-muted-foreground text-xs">
                     {formatSteadyMonthlyDp(plan.dps_included)?.replace(
@@ -370,7 +392,7 @@ function ComparisonTable({
                   </td>
                   <td className="px-4 py-3">
                     {insight != null && insight > 0
-                      ? formatInr(insight)
+                      ? formatMoney(insight, currency)
                       : isFreePlan(plan)
                         ? "—"
                         : "Quote"}
@@ -385,7 +407,17 @@ function ComparisonTable({
   );
 }
 
-function AddOns() {
+function AddOns({ currency }: { currency: BillingCurrency }) {
+  const insightFrom =
+    currency === "USD" ? "From $13 / month" : "From ₹999 / month";
+  const dpsPack =
+    currency === "USD"
+      ? `$${USD_DPS_PACK.monthly} / month per pack`
+      : "₹349 / month per pack";
+  const mobile =
+    currency === "USD"
+      ? `$${USD_MOBILE_APP.monthly} / month + $${USD_MOBILE_APP.setup} setup`
+      : "₹6,899 / month + ₹69,999 setup";
   return (
     <section className="mt-16" aria-labelledby="addons-heading">
       <div className="text-center max-w-2xl mx-auto mb-8">
@@ -403,7 +435,7 @@ function AddOns() {
         {[
           {
             title: "Insight analytics",
-            price: "From ₹999 / month",
+            price: insightFrom,
             body: "Opt-in on Maker and above. Price follows the plan. Not available on Free. Never auto-enabled.",
           },
           {
@@ -413,12 +445,12 @@ function AddOns() {
           },
           {
             title: "+2 DP/s top-up",
-            price: "₹349 / month per pack",
+            price: dpsPack,
             body: "Hosted Maker to Business only. Stackable up to 400 DP/s total. Above that is Enterprise by quote.",
           },
           {
             title: "White-label mobile app",
-            price: "₹6,899 / month + ₹69,999 setup",
+            price: mobile,
             body: "Your branded mobile app on paid plans. The standard Autoconnecto app is already available.",
           },
         ].map((item) => (
@@ -445,8 +477,18 @@ function AddOns() {
 export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
   const [kind, setKind] = useState<DeploymentKind>("hosted");
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
+  const [currency, setCurrency] = useState<BillingCurrency>("INR");
+
+  useEffect(() => {
+    setCurrency(detectDefaultCurrency());
+  }, []);
+
+  useEffect(() => {
+    persistCurrency(currency);
+  }, [currency]);
 
   const visible = useMemo(() => filterPlansByKind(plans, kind), [plans, kind]);
+  const taxShort = currency === "USD" ? "excl. tax" : "ex-GST";
 
   return (
     <div className="relative pt-28 pb-20">
@@ -459,12 +501,14 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
             Pricing that matches how you run
           </h1>
           <p className="text-muted-foreground text-lg font-light leading-relaxed">
-            Hosted cloud or your own servers. Hosted ladder (ex-GST):{" "}
+            Hosted cloud or your own servers. Toggle <strong className="text-foreground/90 font-medium">INR</strong> or{" "}
+            <strong className="text-foreground/90 font-medium">USD</strong> below ({taxShort}).
+            Hosted ladder:{" "}
             <strong className="text-foreground/90 font-medium">Free</strong> (2 DP/s) →{" "}
-            <strong className="text-foreground/90 font-medium">Lite ₹999</strong> (4 DP/s,
+            <strong className="text-foreground/90 font-medium">Lite</strong> (4 DP/s,
             50 devices) →{" "}
-            <strong className="text-foreground/90 font-medium">Maker ₹3,299</strong> (8 DP/s,
-            100 devices) → Startup → SME → Business → Enterprise. Clear caps. GST extra.
+            <strong className="text-foreground/90 font-medium">Maker</strong> (8 DP/s,
+            100 devices) → Startup → SME → Business → Enterprise. Clear caps.
             Start free; upgrade in the app. Machine-readable catalogue:{" "}
             <a href="/plans.json" className="text-primary hover:underline">
               /plans.json
@@ -474,6 +518,15 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
         </div>
 
         <div className="flex flex-col items-center gap-4 mb-10">
+          <Segmented
+            ariaLabel="Currency"
+            value={currency}
+            onChange={setCurrency}
+            options={[
+              { id: "INR", label: "INR ₹", hint: "India" },
+              { id: "USD", label: "USD $", hint: "US & elsewhere" },
+            ]}
+          />
           <Segmented
             ariaLabel="Deployment"
             value={kind}
@@ -508,12 +561,18 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
           } gap-5 items-stretch`}
         >
           {visible.map((plan) => (
-            <PlanCard key={plan.plan_id} plan={plan} kind={kind} period={period} />
+            <PlanCard
+              key={plan.plan_id}
+              plan={plan}
+              kind={kind}
+              period={period}
+              currency={currency}
+            />
           ))}
         </div>
 
-        <AddOns />
-        <ComparisonTable plans={visible} kind={kind} />
+        <AddOns currency={currency} />
+        <ComparisonTable plans={visible} kind={kind} currency={currency} />
 
         <section className="mt-16 max-w-4xl mx-auto">
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-foreground mb-3 text-center">
@@ -529,28 +588,45 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
                 <tr className="border-b border-border/60 text-muted-foreground">
                   <th className="px-4 py-3 font-medium">Send pattern</th>
                   <th className="px-4 py-3 font-medium">DP/s</th>
-                  <th className="px-4 py-3 font-medium">Hosted (ex-GST)</th>
-                  <th className="px-4 py-3 font-medium">On your servers (ex-GST)</th>
+                  <th className="px-4 py-3 font-medium">
+                    Hosted ({taxShort})
+                  </th>
+                  <th className="px-4 py-3 font-medium">
+                    On your servers ({taxShort})
+                  </th>
                 </tr>
               </thead>
               <tbody className="text-foreground/90">
                 <tr className="border-b border-border/40">
                   <td className="px-4 py-3">1,000 × 1 key / 5 s</td>
                   <td className="px-4 py-3 font-medium">200</td>
-                  <td className="px-4 py-3">SME · ₹26,999 / mo</td>
-                  <td className="px-4 py-3">SME On-Prem · ₹19,999 / mo</td>
+                  <td className="px-4 py-3">
+                    SME · {currency === "USD" ? "$359" : "₹26,999"} / mo
+                  </td>
+                  <td className="px-4 py-3">
+                    SME On-Prem · {currency === "USD" ? "$269" : "₹19,999"} / mo
+                  </td>
                 </tr>
                 <tr className="border-b border-border/40">
                   <td className="px-4 py-3">1,000 × 2 keys / 5 s</td>
                   <td className="px-4 py-3 font-medium">400</td>
-                  <td className="px-4 py-3">Business · ₹49,999 / mo</td>
-                  <td className="px-4 py-3">Business On-Prem · ₹33,999 / mo</td>
+                  <td className="px-4 py-3">
+                    Business · {currency === "USD" ? "$659" : "₹49,999"} / mo
+                  </td>
+                  <td className="px-4 py-3">
+                    Business On-Prem · {currency === "USD" ? "$449" : "₹33,999"}{" "}
+                    / mo
+                  </td>
                 </tr>
                 <tr className="border-b border-border/40">
                   <td className="px-4 py-3">2 readings as one combined key / 5 s</td>
                   <td className="px-4 py-3 font-medium">200</td>
-                  <td className="px-4 py-3">SME · ₹26,999 / mo</td>
-                  <td className="px-4 py-3">SME On-Prem · ₹19,999 / mo</td>
+                  <td className="px-4 py-3">
+                    SME · {currency === "USD" ? "$359" : "₹26,999"} / mo
+                  </td>
+                  <td className="px-4 py-3">
+                    SME On-Prem · {currency === "USD" ? "$269" : "₹19,999"} / mo
+                  </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">Key A / 5 s + Key B / 15 s</td>

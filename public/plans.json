@@ -26,7 +26,11 @@
     "description": "Hosted Free — 2 DP/s, 25 devices, 60-day data. Insight not available.",
     "sort_order": 10,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 0,
+    "price_yearly_usd": null,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": null
   },
   {
     "plan_id": "lite",
@@ -55,7 +59,11 @@
     "description": "Hosted Lite — 4 DP/s, 50 devices, 90-day data. Bridge from Free. Insight not available.",
     "sort_order": 15,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 13,
+    "price_yearly_usd": 130,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": null
   },
   {
     "plan_id": "maker",
@@ -84,7 +92,11 @@
     "description": "Hosted Maker — 8 DP/s, 100 devices, 90-day data.",
     "sort_order": 20,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 49,
+    "price_yearly_usd": 490,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": 13
   },
   {
     "plan_id": "startup",
@@ -113,7 +125,11 @@
     "description": "Hosted Startup — 40 DP/s, 250 devices, 9 months (274 days).",
     "sort_order": 30,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 129,
+    "price_yearly_usd": 1290,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": 39
   },
   {
     "plan_id": "sme",
@@ -142,7 +158,11 @@
     "description": "Hosted SME — 200 DP/s, 1,000 devices, 18 months (548 days).",
     "sort_order": 40,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 359,
+    "price_yearly_usd": 3590,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": 79
   },
   {
     "plan_id": "business",
@@ -171,7 +191,11 @@
     "description": "Hosted Business — 400 DP/s, 2,500 devices, 24 months (731 days).",
     "sort_order": 50,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 659,
+    "price_yearly_usd": 6590,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": 139
   },
   {
     "plan_id": "enterprise",
@@ -200,7 +224,11 @@
     "description": "Hosted Enterprise — quote. From 401 DP/s and 5,000 devices; retention at least 731 days.",
     "sort_order": 60,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": null,
+    "price_yearly_usd": null,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": null
   },
   {
     "plan_id": "startup_onprem",
@@ -229,7 +257,11 @@
     "description": "On-prem Startup — licence: 40 DP/s, 500 devices.",
     "sort_order": 110,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 89,
+    "price_yearly_usd": 890,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": 39
   },
   {
     "plan_id": "sme_onprem",
@@ -258,7 +290,11 @@
     "description": "On-prem SME — licence: 200 DP/s, 2,500 devices.",
     "sort_order": 120,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 269,
+    "price_yearly_usd": 2690,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": 79
   },
   {
     "plan_id": "business_onprem",
@@ -287,7 +323,11 @@
     "description": "On-prem Business — licence: 400 DP/s, 5,000 devices, 4 product nodes (HA).",
     "sort_order": 130,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 449,
+    "price_yearly_usd": 4490,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": 139
   },
   {
     "plan_id": "scale_onprem",
@@ -316,7 +356,11 @@
     "description": "On-prem Scale — licence: 1,000 DP/s, 25,000 devices, 4 product nodes (HA). Insight +₹22,999 / month.",
     "sort_order": 140,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": 1299,
+    "price_yearly_usd": null,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": 309
   },
   {
     "plan_id": "enterprise_onprem",
@@ -345,7 +389,11 @@
     "description": "On-prem Enterprise — quote. From 1,001 DP/s and 50,000 devices.",
     "sort_order": 150,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": null,
+    "price_yearly_usd": null,
+    "price_onetime_usd": null,
+    "insight_price_usd_month": null
   },
   {
     "plan_id": "forever",
@@ -374,6 +422,10 @@
     "description": "Perpetual on-prem — up to 100 DP/s, 2,500 devices; from ₹3,49,999 once + 20%/yr AMC from year 2. Quote.",
     "sort_order": 160,
     "is_active": true,
-    "is_public_visible": true
+    "is_public_visible": true,
+    "price_monthly_usd": null,
+    "price_yearly_usd": null,
+    "price_onetime_usd": 4599,
+    "insight_price_usd_month": null
   }
 ]

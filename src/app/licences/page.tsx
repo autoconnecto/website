@@ -9,6 +9,10 @@ import {
   SUPPORT_EMAIL,
   SUPPORT_PHONE,
 } from '@/config/links';
+import {
+  detectDefaultCurrency,
+  type BillingCurrency,
+} from '@/lib/usdPrices';
 
 const SUPPORT_PHONE_DISPLAY = '+91 92121 00555';
 
@@ -105,6 +109,8 @@ export default function LicencesPortalPage() {
   const [secret, setSecret] = useState('');
   const [planId, setPlanId] = useState('startup_onprem');
   const [period, setPeriod] = useState<'monthly' | 'yearly'>('monthly');
+  const [billingCurrency, setBillingCurrency] =
+    useState<BillingCurrency>('INR');
   const [quoteMessage, setQuoteMessage] = useState('');
   const [banner, setBanner] = useState('');
   const [error, setError] = useState('');
@@ -121,6 +127,7 @@ export default function LicencesPortalPage() {
   );
 
   useEffect(() => {
+    setBillingCurrency(detectDefaultCurrency());
     try {
       const raw = localStorage.getItem(TOKEN_KEY);
       if (!raw) return;
@@ -132,9 +139,13 @@ export default function LicencesPortalPage() {
     const params = new URLSearchParams(window.location.search);
     const qpPlan = params.get('planId');
     const qpPeriod = params.get('period');
+    const qpCurrency = params.get('currency');
     const checkout = params.get('checkout');
     if (qpPlan) setPlanId(qpPlan.toLowerCase());
     if (qpPeriod === 'yearly' || qpPeriod === 'monthly') setPeriod(qpPeriod);
+    if (qpCurrency === 'USD' || qpCurrency === 'INR') {
+      setBillingCurrency(qpCurrency);
+    }
     if (checkout === 'success') {
       setAwaitingPay(true);
       setBanner(
@@ -391,7 +402,11 @@ export default function LicencesPortalPage() {
           {
             method: 'POST',
             token: session.accessToken,
-            body: { planCode: selectedPlan.planId, billingPeriod: period },
+            body: {
+              planCode: selectedPlan.planId,
+              billingPeriod: period,
+              billingCurrency,
+            },
           }
         );
         window.location.href = data.checkoutUrl;

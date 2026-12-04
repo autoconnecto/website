@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.14 — 4 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Pay in USD or INR.</strong>{" "}
+            Pricing and Billing show both currencies. India pays INR (GST at
+            checkout). Outside India, checkout uses fixed USD catalogue prices
+            (not live FX of rupees). Billing defaults to USD for non-India
+            browsers; toggle anytime. Licence portal accepts the same currency
+            preference.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.13 — 3 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">

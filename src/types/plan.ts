@@ -7,6 +7,11 @@ export type PublicPlan = {
   price_monthly_inr: number | null;
   price_yearly_inr: number | null;
   price_onetime_inr?: number | null;
+  /** Proposed USD list (Localized Pricing); null = Quote / N/A */
+  price_monthly_usd?: number | null;
+  price_yearly_usd?: number | null;
+  price_onetime_usd?: number | null;
+  insight_price_usd_month?: number | null;
   dps_included?: number | null;
   dps_burst?: number | null;
   max_users: number | null;
