@@ -10,6 +10,11 @@ import {
   SUPPORT_PHONE,
 } from '@/config/links';
 import {
+  formatPortalFetchError,
+  pickEntitledPackageDownload,
+  pickLatestPackageDownload,
+} from '@/lib/licencePortalUi';
+import {
   detectDefaultCurrency,
   type BillingCurrency,
 } from '@/lib/usdPrices';
@@ -65,7 +70,7 @@ type InstanceRow = {
 
 type InstallAssets = {
   channel?: string;
-  packageVersion?: string;
+  packageVersion?: string | null;
   docsUrl: string;
   packageUrl: string | null;
   scriptUrl: string | null;
@@ -118,6 +123,8 @@ export default function LicencesPortalPage() {
   const [banner, setBanner] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogOk, setCatalogOk] = useState(false);
   const [awaitingPay, setAwaitingPay] = useState(false);
 
   const selected = useMemo(
@@ -256,14 +263,19 @@ export default function LicencesPortalPage() {
     path: string,
     opts: { method?: string; body?: unknown; token?: string } = {}
   ): Promise<T> {
-    const res = await fetch(`${apiBase}${path}`, {
-      method: opts.method || 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(opts.token ? { Authorization: `Bearer ${opts.token}` } : {}),
-      },
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
-    });
+    let res: Response;
+    try {
+      res = await fetch(`${apiBase}${path}`, {
+        method: opts.method || 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(opts.token ? { Authorization: `Bearer ${opts.token}` } : {}),
+        },
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+      });
+    } catch (err) {
+      throw new Error(formatPortalFetchError(err, apiBase));
+    }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const msg =
@@ -285,6 +297,7 @@ export default function LicencesPortalPage() {
   }
 
   async function loadPublicCatalog() {
+    setCatalogLoading(true);
     try {
       const [c, a] = await Promise.all([
         api<CataloguePlan[]>('/api/licence-portal/catalog'),
@@ -292,12 +305,19 @@ export default function LicencesPortalPage() {
       ]);
       setCatalog(c);
       setInstall(a);
+      setCatalogOk(true);
+      setError('');
       if (!qpHasPlan() && c[0]) {
         const startup = c.find((p) => p.planId === 'startup_onprem');
         setPlanId(startup?.planId || c[0].planId);
       }
     } catch (err: any) {
-      setError(err?.message || 'Could not load catalogue');
+      setCatalogOk(false);
+      setCatalog([]);
+      setInstall(null);
+      setError(formatPortalFetchError(err, apiBase));
+    } finally {
+      setCatalogLoading(false);
     }
   }
 
@@ -344,8 +364,14 @@ export default function LicencesPortalPage() {
         { token }
       );
       setLicenceInstall(data);
-    } catch {
+    } catch (err: any) {
       setLicenceInstall(null);
+      setError(
+        formatPortalFetchError(
+          err,
+          apiBase
+        ) || 'Could not load install links for this licence'
+      );
     }
   }
 
@@ -373,7 +399,7 @@ export default function LicencesPortalPage() {
       );
       await loadPublicCatalog();
     } catch (err: any) {
-      setError(err?.message || 'Authentication failed');
+      setError(formatPortalFetchError(err, apiBase) || 'Authentication failed');
     } finally {
       setBusy(false);
     }
@@ -549,7 +575,27 @@ export default function LicencesPortalPage() {
             {banner}
           </p>
         ) : null}
-        {error ? <p className="mb-4 text-sm text-red-400">{error}</p> : null}
+        {catalogLoading ? (
+          <p className="mb-4 text-sm text-slate-400">Loading catalogue…</p>
+        ) : null}
+        {error ? (
+          <div className="mb-4 rounded-lg border border-red-800 bg-red-950/40 px-3 py-2 text-sm text-red-200 space-y-2">
+            <p>{error}</p>
+            <button
+              type="button"
+              className="text-sky-400 underline text-xs"
+              onClick={() => void loadPublicCatalog()}
+              disabled={catalogLoading}
+            >
+              Retry
+            </button>
+          </div>
+        ) : null}
+        {!catalogLoading && !catalogOk && !error ? (
+          <p className="mb-4 text-sm text-amber-200">
+            Catalogue is unavailable. Refresh the page or try again later.
+          </p>
+        ) : null}
 
         {!session ? (
           <form
@@ -847,112 +893,89 @@ export default function LicencesPortalPage() {
                 {(() => {
                   const assets =
                     selected && licenceInstall ? licenceInstall : install;
-                  const latestPath = assets.latestPackageDownloadPath || null;
-                  const myPath = assets.entitledPackageDownloadPath || null;
-                  const latestUrl =
-                    assets.latestPackageUrl ??
-                    (assets.updatesOpen === false ? null : assets.packageUrl);
-                  const myUrl = assets.entitledPackageUrl || null;
-                  const myVer = assets.entitledPackageVersion || null;
-                  const canAuthDownload = Boolean(session?.accessToken);
+                  const signedIn = Boolean(session?.accessToken);
+                  const latest = pickLatestPackageDownload(assets, signedIn);
+                  const entitled = pickEntitledPackageDownload(
+                    assets,
+                    signedIn
+                  );
 
-                  const latestControl =
-                    latestPath && canAuthDownload ? (
-                      <button
-                        type="button"
-                        className="text-sky-400 underline"
-                        onClick={() =>
-                          void downloadViaPortal(
-                            latestPath,
-                            session!.accessToken
-                          ).catch((err) =>
-                            setError(
-                              err instanceof Error
-                                ? err.message
-                                : 'Download failed'
-                            )
-                          )
-                        }
-                      >
-                        Download
-                      </button>
-                    ) : latestUrl ? (
-                      <a
-                        className="text-sky-400 underline"
-                        href={latestUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Download
-                      </a>
-                    ) : null;
-
-                  const myControl =
-                    myPath && canAuthDownload ? (
-                      <button
-                        type="button"
-                        className="text-sky-400 underline"
-                        onClick={() =>
-                          void downloadViaPortal(
-                            myPath,
-                            session!.accessToken
-                          ).catch((err) =>
-                            setError(
-                              err instanceof Error
-                                ? err.message
-                                : 'Download failed'
-                            )
-                          )
-                        }
-                      >
-                        Download
-                      </button>
-                    ) : myUrl ? (
-                      <a
-                        className="text-sky-400 underline"
-                        href={myUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Download
-                      </a>
-                    ) : null;
-
-                  return (
-                    <>
-                      {latestControl ? (
+                  const renderChoice = (
+                    choice: ReturnType<typeof pickLatestPackageDownload>,
+                    label: string
+                  ) => {
+                    if (choice.kind === 'auth-path') {
+                      return (
                         <p>
-                          Latest
-                          {assets.packageVersion
-                            ? ` (${assets.packageVersion})`
+                          {label}
+                          {choice.versionLabel
+                            ? ` (${choice.versionLabel})`
                             : ''}
-                          : {latestControl}
+                          :{' '}
+                          <button
+                            type="button"
+                            className="text-sky-400 underline"
+                            onClick={() =>
+                              void downloadViaPortal(
+                                choice.path,
+                                session!.accessToken
+                              ).catch((err) =>
+                                setError(
+                                  formatPortalFetchError(err, apiBase) ||
+                                    'Download failed'
+                                )
+                              )
+                            }
+                          >
+                            Download
+                          </button>
                         </p>
-                      ) : selected && licenceInstall?.updatesOpen === false ? (
+                      );
+                    }
+                    if (choice.kind === 'public-url') {
+                      return (
+                        <p>
+                          {label}
+                          {choice.versionLabel
+                            ? ` (${choice.versionLabel})`
+                            : ''}
+                          :{' '}
+                          <a
+                            className="text-sky-400 underline"
+                            href={choice.url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Download
+                          </a>
+                        </p>
+                      );
+                    }
+                    if (choice.kind === 'sign-in') {
+                      return (
+                        <p className="text-slate-500">
+                          Sign in above to download {label}.
+                        </p>
+                      );
+                    }
+                    if (choice.kind === 'closed') {
+                      return (
                         <p className="text-slate-500">
                           Latest is closed for this licence (update year ended).
                           Use My version below, or renew AMC.
                         </p>
-                      ) : assets.downloadRequiresAuth && !canAuthDownload ? (
-                        <p className="text-slate-500">
-                          Sign in above to download Latest.
-                        </p>
-                      ) : (
-                        <p className="text-slate-500">
-                          Latest package appears after Autoconnecto publishes a
-                          GitHub Release for this channel.
-                        </p>
-                      )}
-                      {myControl ? (
-                        <p>
-                          My version{myVer ? ` (${myVer})` : ''}: {myControl}
-                        </p>
-                      ) : selected ? (
-                        <p className="text-slate-500">
-                          My version is recorded after the plant activates or
-                          heartbeats while updates are open.
-                        </p>
-                      ) : null}
+                      );
+                    }
+                    return <p className="text-slate-500">{choice.hint}</p>;
+                  };
+
+                  return (
+                    <>
+                      {renderChoice(latest, 'Latest')}
+                      {selected || entitled.kind === 'auth-path' ||
+                      entitled.kind === 'public-url'
+                        ? renderChoice(entitled, 'My version')
+                        : null}
                     </>
                   );
                 })()}

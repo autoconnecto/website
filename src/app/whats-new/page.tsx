@@ -50,6 +50,32 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.16 — 4 Dec 2026
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Getting started</strong> keeps
+            the hosted path and now links clearly to the{' '}
+            <a
+              className="text-sky-400 underline"
+              href="https://licences.autoconnecto.in"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Licence Portal
+            </a>{' '}
+            for on-prem (your servers): account → licence → download → install →
+            Connected heartbeat.
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Licence portal:</strong> API
+            failures show a clear error with Retry. Signed-in Download uses the
+            authenticated path only; the Latest label is the published Release
+            version.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.15 — 4 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
