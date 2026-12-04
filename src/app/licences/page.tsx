@@ -73,8 +73,11 @@ type InstallAssets = {
   activateNote: string;
   updatesOpen?: boolean;
   latestPackageUrl?: string | null;
+  latestPackageDownloadPath?: string | null;
   entitledPackageVersion?: string | null;
   entitledPackageUrl?: string | null;
+  entitledPackageDownloadPath?: string | null;
+  downloadRequiresAuth?: boolean;
 };
 
 const TOKEN_KEY = 'autoconnecto_licence_portal_token';
@@ -272,6 +275,13 @@ export default function LicencesPortalPage() {
       throw new Error(msg);
     }
     return data as T;
+  }
+
+  /** Private GitHub Releases: portal returns a short-lived URL; browser navigates there. */
+  async function downloadViaPortal(downloadPath: string, token: string) {
+    const data = await api<{ url: string }>(downloadPath, { token });
+    if (!data?.url) throw new Error('Download URL missing');
+    window.location.href = data.url;
   }
 
   async function loadPublicCatalog() {
@@ -815,9 +825,13 @@ export default function LicencesPortalPage() {
                     install.activateNote}
                 </p>
                 <p className="text-slate-300">
-                  Packages are GitHub Release assets. While updates are open you
-                  get <strong>Latest</strong>; after the update year use{' '}
+                  Packages are GitHub Release assets (Docker images + compose —
+                  no product source). While updates are open you get{' '}
+                  <strong>Latest</strong>; after the update year use{' '}
                   <strong>My version</strong> (entitled) to reinstall or move.
+                  {install.downloadRequiresAuth
+                    ? ' Sign in to download — the portal authenticates the Release for you.'
+                    : null}
                 </p>
                 <p>
                   Guide:{' '}
@@ -831,34 +845,97 @@ export default function LicencesPortalPage() {
                   </a>
                 </p>
                 {(() => {
-                  const assets = selected && licenceInstall ? licenceInstall : install;
+                  const assets =
+                    selected && licenceInstall ? licenceInstall : install;
+                  const latestPath = assets.latestPackageDownloadPath || null;
+                  const myPath = assets.entitledPackageDownloadPath || null;
                   const latestUrl =
                     assets.latestPackageUrl ??
                     (assets.updatesOpen === false ? null : assets.packageUrl);
                   const myUrl = assets.entitledPackageUrl || null;
                   const myVer = assets.entitledPackageVersion || null;
+                  const canAuthDownload = Boolean(session?.accessToken);
+
+                  const latestControl =
+                    latestPath && canAuthDownload ? (
+                      <button
+                        type="button"
+                        className="text-sky-400 underline"
+                        onClick={() =>
+                          void downloadViaPortal(
+                            latestPath,
+                            session!.accessToken
+                          ).catch((err) =>
+                            setError(
+                              err instanceof Error
+                                ? err.message
+                                : 'Download failed'
+                            )
+                          )
+                        }
+                      >
+                        Download
+                      </button>
+                    ) : latestUrl ? (
+                      <a
+                        className="text-sky-400 underline"
+                        href={latestUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Download
+                      </a>
+                    ) : null;
+
+                  const myControl =
+                    myPath && canAuthDownload ? (
+                      <button
+                        type="button"
+                        className="text-sky-400 underline"
+                        onClick={() =>
+                          void downloadViaPortal(
+                            myPath,
+                            session!.accessToken
+                          ).catch((err) =>
+                            setError(
+                              err instanceof Error
+                                ? err.message
+                                : 'Download failed'
+                            )
+                          )
+                        }
+                      >
+                        Download
+                      </button>
+                    ) : myUrl ? (
+                      <a
+                        className="text-sky-400 underline"
+                        href={myUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Download
+                      </a>
+                    ) : null;
+
                   return (
                     <>
-                      {latestUrl ? (
+                      {latestControl ? (
                         <p>
                           Latest
                           {assets.packageVersion
                             ? ` (${assets.packageVersion})`
                             : ''}
-                          :{' '}
-                          <a
-                            className="text-sky-400 underline"
-                            href={latestUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Download
-                          </a>
+                          : {latestControl}
                         </p>
                       ) : selected && licenceInstall?.updatesOpen === false ? (
                         <p className="text-slate-500">
                           Latest is closed for this licence (update year ended).
                           Use My version below, or renew AMC.
+                        </p>
+                      ) : assets.downloadRequiresAuth && !canAuthDownload ? (
+                        <p className="text-slate-500">
+                          Sign in above to download Latest.
                         </p>
                       ) : (
                         <p className="text-slate-500">
@@ -866,17 +943,9 @@ export default function LicencesPortalPage() {
                           GitHub Release for this channel.
                         </p>
                       )}
-                      {myUrl ? (
+                      {myControl ? (
                         <p>
-                          My version{myVer ? ` (${myVer})` : ''}:{' '}
-                          <a
-                            className="text-sky-400 underline"
-                            href={myUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Download
-                          </a>
+                          My version{myVer ? ` (${myVer})` : ''}: {myControl}
                         </p>
                       ) : selected ? (
                         <p className="text-slate-500">

@@ -50,6 +50,29 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Unreleased — buyer path, on-prem download, CoAPS DTLS 1.2
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Getting started</strong> after
+            Free signup follows Solutions Use first (same order as the Help
+            Wizard), then connectivity, optional profile alarm, dashboard. Free
+            and Lite see a short Billing note (INR / USD).
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">On-prem downloads</strong> from
+            the licence portal work while signed in (private Release assets).
+            The on-prem License page shows portal status and last OK time.
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">CoAPS:</strong> Check
+            connectivity lists DTLS 1.3 on UDP 5684 (preferred) and DTLS 1.2
+            CCM_8 on UDP 5686 when that companion is enabled — same PSK for
+            both.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.14 — 4 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
