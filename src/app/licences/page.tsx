@@ -303,13 +303,21 @@ export default function LicencesPortalPage() {
         api<CataloguePlan[]>('/api/licence-portal/catalog'),
         api<InstallAssets>('/api/licence-portal/install-assets'),
       ]);
-      setCatalog(c);
+      const plans = Array.isArray(c) ? c : [];
+      setCatalog(plans);
       setInstall(a);
+      if (!plans.length) {
+        setCatalogOk(false);
+        setError(
+          'On-prem plans did not load (empty catalogue). Check the API, then Retry.'
+        );
+        return;
+      }
       setCatalogOk(true);
       setError('');
-      if (!qpHasPlan() && c[0]) {
-        const startup = c.find((p) => p.planId === 'startup_onprem');
-        setPlanId(startup?.planId || c[0].planId);
+      if (!qpHasPlan() && plans[0]) {
+        const startup = plans.find((p) => p.planId === 'startup_onprem');
+        setPlanId(startup?.planId || plans[0].planId);
       }
     } catch (err: any) {
       setCatalogOk(false);
@@ -592,9 +600,89 @@ export default function LicencesPortalPage() {
           </div>
         ) : null}
         {!catalogLoading && !catalogOk && !error ? (
-          <p className="mb-4 text-sm text-amber-200">
-            Catalogue is unavailable. Refresh the page or try again later.
-          </p>
+          <div className="mb-4 rounded-lg border border-amber-800/60 bg-amber-950/30 px-3 py-2 text-sm text-amber-100 space-y-2">
+            <p>Catalogue is unavailable. Refresh the page or try again later.</p>
+            <button
+              type="button"
+              className="text-sky-400 underline text-xs"
+              onClick={() => void loadPublicCatalog()}
+              disabled={catalogLoading}
+            >
+              Retry
+            </button>
+          </div>
+        ) : null}
+
+        {/* Public catalogue stays visible while signed out — Helper/audit landing check. */}
+        {!session && catalogOk && catalog.length > 0 ? (
+          <section
+            className="mb-8 rounded-xl border border-slate-700 bg-slate-900/40 p-5 space-y-4"
+            aria-label="On-prem plans"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-lg font-medium text-slate-100">
+                On-prem plans
+              </h2>
+              {install?.packageVersion ? (
+                <p className="text-xs text-slate-400">
+                  Latest package:{' '}
+                  <span className="text-slate-200 font-mono">
+                    v{String(install.packageVersion).replace(/^v/i, '')}
+                  </span>
+                  <span className="text-slate-500">
+                    {' '}
+                    · Sign in to download
+                  </span>
+                </p>
+              ) : null}
+            </div>
+            <ul className="space-y-3">
+              {catalog.map((p) => {
+                const monthly = inr(p.priceMonthlyInr);
+                const yearly = inr(p.priceYearlyInr);
+                const onetime = inr(p.priceOnetimeInr);
+                const priceBits = [
+                  monthly ? `${monthly}/mo` : null,
+                  yearly ? `${yearly}/yr` : null,
+                  onetime ? `${onetime} one-time` : null,
+                ].filter(Boolean);
+                return (
+                  <li
+                    key={p.planId}
+                    className="rounded-lg border border-slate-700/80 bg-slate-950/40 px-3 py-3"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-medium text-slate-100">
+                        {p.displayName}
+                      </p>
+                      <p className="text-xs text-slate-400 font-mono">
+                        {p.planId}
+                      </p>
+                    </div>
+                    {p.description ? (
+                      <p className="mt-1 text-sm text-slate-400">
+                        {p.description}
+                      </p>
+                    ) : null}
+                    <p className="mt-2 text-sm text-slate-300">
+                      {p.quoteOnly
+                        ? 'Quote only — request after you create an account'
+                        : priceBits.length
+                          ? priceBits.join(' · ')
+                          : 'Pricing on request'}
+                      {typeof p.deviceLimit === 'number'
+                        ? ` · up to ${p.deviceLimit} devices`
+                        : ''}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="text-sm text-slate-400">
+              Sign in or create an account below to buy a self-serve plan or
+              request a quote. Package download needs a signed-in session.
+            </p>
+          </section>
         ) : null}
 
         {!session ? (

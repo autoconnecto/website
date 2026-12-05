@@ -67,10 +67,11 @@ export default function WhatsNewPage() {
             Connected heartbeat.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            <strong className="text-foreground">Licence portal:</strong> API
-            failures show a clear error with Retry. Signed-in Download uses the
-            authenticated path only; the Latest label is the published Release
-            version.
+            <strong className="text-foreground">Licence portal:</strong> the
+            landing page shows the on-prem plan catalogue (and Latest package
+            version) before sign-in. API failures show a clear error with Retry.
+            Signed-in Download uses the authenticated path only; the Latest
+            label is the published Release version.
           </p>
         </section>
 
