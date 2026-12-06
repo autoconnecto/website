@@ -50,6 +50,22 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.16 — 6 Dec 2026 — Edge Console
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Autoconnecto Edge v0.2.0</strong>{' '}
+            adds an Edge Console on the site box: queue depth, local alarms,
+            uplink status, and devices. Same store-and-forward path when WAN
+            drops.{' '}
+            <a className="text-sky-400 underline" href="/edge-offline-gateway">
+              Edge offline gateway
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.16 — 4 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">

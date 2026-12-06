@@ -45,8 +45,8 @@ const PILLARS = [
     icon: 'WifiIcon',
     color: 'primary',
     title: 'Universal connectivity',
-    desc: 'ESP32 SDK over MQTT, HTTPS, the device WebSocket, gateway child relay, and LoRaWAN webhooks. MQTT over WebSocket is port 8084. OPC UA, BACnet, and Sparkplug are gateway protocols. A site Edge offline gateway can buffer when the uplink drops.',
-    tags: ['MQTT TLS', 'WSS 8084', 'HTTPS', 'WebSocket', 'LoRaWAN', 'Edge offline'],
+    desc: 'ESP32 SDK over MQTT, HTTPS, the device WebSocket, gateway child relay, and LoRaWAN webhooks. MQTT over WebSocket is port 8084. OPC UA, BACnet, and Sparkplug are gateway protocols. Autoconnecto Edge on a site box adds store-and-forward, local thresholds, and an Edge Console when the uplink drops.',
+    tags: ['MQTT TLS', 'WSS 8084', 'HTTPS', 'WebSocket', 'LoRaWAN', 'Edge Console'],
   },
   {
     icon: 'PresentationChartLineIcon',

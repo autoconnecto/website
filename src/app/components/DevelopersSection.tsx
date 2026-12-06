@@ -57,9 +57,9 @@ const cards = [
   {
     title: 'Edge offline gateway',
     description:
-      'Site-box runtime: local MQTT ingest, disk buffer when the uplink drops, optional forward to Autoconnecto, and simple local thresholds. Download the zip from the docs and run with Node.js.',
-    href: EDGE_OFFLINE_GATEWAY_DOCS_URL,
-    cta: 'Edge offline guide',
+      'Site-box Edge: local MQTT, disk store-and-forward, local thresholds, and Edge Console UI on the box. Optional flush to Autoconnecto when WAN returns.',
+    href: '/edge-offline-gateway',
+    cta: 'Edge offline page',
     icon: 'SignalIcon' as const,
   },
   {

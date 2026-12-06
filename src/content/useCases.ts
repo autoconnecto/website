@@ -84,6 +84,69 @@ export const USE_CASES: UseCasePage[] = [
     ],
   },
   {
+    slug: 'edge-offline-gateway',
+    path: '/edge-offline-gateway',
+    title: 'Edge offline gateway & store-and-forward — Autoconnecto',
+    description:
+      'Autoconnecto Edge keeps plant devices publishing on the LAN when the internet drops: local MQTT, disk store-and-forward, local thresholds, and an Edge Console UI. Flush to Autoconnecto when the uplink returns.',
+    h1: 'Plant edge with store-and-forward — not live-only',
+    lead:
+      'Run Autoconnecto Edge on a site PC or SBC. Devices keep talking on the LAN. Readings buffer on disk, local thresholds still fire, and the Edge Console shows queue and alarms. When WAN returns, the queue flushes to Autoconnecto.',
+    keywords: [
+      'IoT edge gateway',
+      'store and forward IoT',
+      'offline IoT buffer',
+      'local MQTT plant gateway',
+      'IoT offline alarms',
+      'Autoconnecto Edge',
+    ],
+    sections: [
+      {
+        heading: 'What the site box does',
+        body:
+          'Local MQTT broker for plant devices, disk queue for outages, optional cloud flush, local profile-style thresholds, and a browser Edge Console on the box (status, queue, alarms, devices). Hard safety still belongs in PLC or firmware failsafe.',
+      },
+      {
+        heading: 'What stays in Autoconnecto',
+        body:
+          'Long-term history, multi-user dashboards, users, and the full rule engine run in hosted Autoconnecto or on your on-prem servers. Edge covers the gap when the plant uplink is unstable — it is not a second empty product.',
+      },
+      {
+        heading: 'No site PC?',
+        body:
+          'ESP32 firmware can use the Device SDK OfflineBuffer_mqtt example (flash queue + replay). Industrial Linux SBCs can also run the Edge zip with Node.js.',
+      },
+    ],
+    steps: [
+      {
+        title: 'Download Edge Gateway',
+        body: 'Get the zip from the docs (v0.2.0+). Needs Node.js 18+ on the site box.',
+      },
+      {
+        title: 'Configure tokens and thresholds',
+        body: 'Copy config.example.json, paste device tokens, set local alarm rules, keep cloud flush off until you are ready.',
+      },
+      {
+        title: 'Point devices at the LAN broker',
+        body: 'MQTT host = edge box IP, port from config (lab default 18883). Open http://<box>:8090/ for the Edge Console.',
+      },
+    ],
+    links: [
+      {
+        label: 'Edge offline gateway (docs)',
+        href: 'https://docs.autoconnecto.in/guide/edge-offline-gateway.html',
+        external: true,
+      },
+      {
+        label: 'Download Edge Gateway zip',
+        href: 'https://docs.autoconnecto.in/downloads/autoconnecto-edge-gateway-v0.2.0.zip',
+        external: true,
+      },
+      { label: 'Product', href: '/product' },
+      { label: 'Pricing', href: '/pricing' },
+    ],
+  },
+  {
     slug: 'shared-attributes',
     path: '/shared-attributes',
     title: 'Shared attributes — reboot-safe control',

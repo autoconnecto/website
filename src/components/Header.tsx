@@ -24,6 +24,7 @@ const navLinks = [
   { label: 'Scale', href: '/#scale' },
   { label: 'Developers', href: '/#developers' },
   { label: 'ESP32 MQTT', href: '/esp32-mqtt' },
+  { label: 'Edge offline', href: '/edge-offline-gateway' },
   {
     label: 'ESP32 docs',
     href: 'https://docs.autoconnecto.in/guide/esp32-quickstart.html',

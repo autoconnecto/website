@@ -18,6 +18,7 @@ const footerLinks = [
   { label: 'Solutions', href: '/solutions', external: false },
   { label: 'Use cases', href: '/use-cases', external: false },
   { label: 'ESP32 MQTT', href: '/esp32-mqtt', external: false },
+  { label: 'Edge offline gateway', href: '/edge-offline-gateway', external: false },
   {
     label: 'ESP32 quick start',
     href: 'https://docs.autoconnecto.in/guide/esp32-quickstart.html',
