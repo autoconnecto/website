@@ -51,6 +51,24 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.16 — 6 Dec 2026 — Edge ops clarity
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Autoconnecto Edge v0.2.1</strong>{' '}
+            adds optional local MQTT TLS, LAN On/Off controls from the Edge
+            Console while the WAN is down, and clearer docs for what runs on the
+            site box vs the cloud. Device SDK docs now list ESP32, Raspberry Pi /
+            Linux SBC, and STM32 paths. Assets import creates a new site tree
+            without detaching devices from the old one.{' '}
+            <a className="text-sky-400 underline" href="/edge-offline-gateway">
+              Edge offline gateway
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.16 — 6 Dec 2026 — Edge Console
           </h2>
           <p className="text-muted-foreground leading-relaxed">
