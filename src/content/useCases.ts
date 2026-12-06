@@ -127,7 +127,7 @@ export const USE_CASES: UseCasePage[] = [
     steps: [
       {
         title: 'Pick any always-on LAN host',
-        body: 'Linux box, PC, Raspberry Pi, or other SBC with Node.js 18+. Download Edge Gateway zip from the docs (v0.2.1+).',
+        body: 'Linux box, PC, Raspberry Pi, or other SBC with Node.js 18+. Download Edge Gateway zip from the docs (v0.2.2+).',
       },
       {
         title: 'Configure tokens and thresholds',
@@ -146,7 +146,7 @@ export const USE_CASES: UseCasePage[] = [
       },
       {
         label: 'Download Edge Gateway zip',
-        href: 'https://docs.autoconnecto.in/downloads/autoconnecto-edge-gateway-v0.2.1.zip',
+        href: 'https://docs.autoconnecto.in/downloads/autoconnecto-edge-gateway-v0.2.2.zip',
         external: true,
       },
       { label: 'Product', href: '/product' },

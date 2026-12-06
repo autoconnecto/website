@@ -51,6 +51,24 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.16 — 6 Dec 2026 — Edge + OEM ops
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Edge Gateway v0.2.2</strong>{' '}
+            adds live value gauges on the site console, optional deadband
+            (SIM-friendly; off by default), and optional Edge health uplink.
+            Provisioning key can register MAC/serial allowlists (restrict off by
+            default). OTA Advanced rollouts default to a 5%→25%→100% canary with
+            auto-rollback; Basic Assign stays as it was.{' '}
+            <a className="text-sky-400 underline" href="/edge-offline-gateway">
+              Edge offline gateway
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.16 — 6 Dec 2026 — Edge ops clarity
           </h2>
           <p className="text-muted-foreground leading-relaxed">
