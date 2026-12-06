@@ -13,6 +13,7 @@ import {
   formatPortalFetchError,
   pickEntitledPackageDownload,
   pickLatestPackageDownload,
+  resolveAnonymousCatalogLoad,
 } from '@/lib/licencePortalUi';
 import {
   detectDefaultCurrency,
@@ -303,27 +304,28 @@ export default function LicencesPortalPage() {
         api<CataloguePlan[]>('/api/licence-portal/catalog'),
         api<InstallAssets>('/api/licence-portal/install-assets'),
       ]);
-      const plans = Array.isArray(c) ? c : [];
-      setCatalog(plans);
-      setInstall(a);
-      if (!plans.length) {
-        setCatalogOk(false);
-        setError(
-          'On-prem plans did not load (empty catalogue). Check the API, then Retry.'
-        );
-        return;
-      }
-      setCatalogOk(true);
-      setError('');
-      if (!qpHasPlan() && plans[0]) {
-        const startup = plans.find((p) => p.planId === 'startup_onprem');
-        setPlanId(startup?.planId || plans[0].planId);
+      const view = resolveAnonymousCatalogLoad({
+        apiBase,
+        catalog: c,
+        install: a,
+      });
+      setCatalog(view.catalog as CataloguePlan[]);
+      setInstall((view.install as InstallAssets | null) || null);
+      setCatalogOk(view.catalogOk);
+      setError(view.error);
+      if (view.catalogOk && view.catalog[0] && !qpHasPlan()) {
+        const startup = view.catalog.find((p) => p.planId === 'startup_onprem');
+        setPlanId(startup?.planId || view.catalog[0].planId);
       }
     } catch (err: any) {
-      setCatalogOk(false);
-      setCatalog([]);
+      const view = resolveAnonymousCatalogLoad({
+        apiBase,
+        fetchError: err,
+      });
+      setCatalogOk(view.catalogOk);
+      setCatalog(view.catalog as CataloguePlan[]);
       setInstall(null);
-      setError(formatPortalFetchError(err, apiBase));
+      setError(view.error);
     } finally {
       setCatalogLoading(false);
     }

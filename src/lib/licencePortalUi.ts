@@ -95,3 +95,86 @@ export function formatPortalFetchError(
   }
   return raw || "Request failed";
 }
+
+export const EMPTY_CATALOGUE_ERROR =
+  "On-prem plans did not load (empty catalogue). Check the API, then Retry.";
+
+export type CataloguePlanLike = {
+  planId: string;
+  displayName?: string;
+  [key: string]: unknown;
+};
+
+/**
+ * Anonymous (signed-out) catalogue landing state for the Licence Portal.
+ * Failure must never look like a blank success — always expose error + Retry.
+ * Keep in step with backend/src/licence-portal/portal-download-ui.ts.
+ */
+export type AnonymousCatalogView = {
+  catalogOk: boolean;
+  catalog: CataloguePlanLike[];
+  install: InstallAssetsLike | null;
+  error: string;
+  /** Show Retry control (API failure or empty catalogue). */
+  showRetry: boolean;
+  /** Signed-out plan list + Latest package block. */
+  showAnonymousCatalogue: boolean;
+  packageVersion: string | null;
+};
+
+export function resolveAnonymousCatalogLoad(input: {
+  apiBase: string;
+  /** Set when catalog and/or install-assets fetch threw. */
+  fetchError?: unknown;
+  catalog?: unknown;
+  install?: unknown;
+}): AnonymousCatalogView {
+  if (input.fetchError != null) {
+    return {
+      catalogOk: false,
+      catalog: [],
+      install: null,
+      error: formatPortalFetchError(input.fetchError, input.apiBase),
+      showRetry: true,
+      showAnonymousCatalogue: false,
+      packageVersion: null,
+    };
+  }
+
+  const plans = Array.isArray(input.catalog)
+    ? (input.catalog as CataloguePlanLike[]).filter(
+        (p) => p && typeof p === "object" && typeof p.planId === "string"
+      )
+    : [];
+  const install =
+    input.install && typeof input.install === "object"
+      ? (input.install as InstallAssetsLike)
+      : null;
+
+  if (!plans.length) {
+    return {
+      catalogOk: false,
+      catalog: [],
+      install: null,
+      error: EMPTY_CATALOGUE_ERROR,
+      showRetry: true,
+      showAnonymousCatalogue: false,
+      packageVersion: null,
+    };
+  }
+
+  const packageVersion =
+    install?.packageVersion != null && String(install.packageVersion).trim()
+      ? String(install.packageVersion).replace(/^v/i, "")
+      : null;
+
+  return {
+    catalogOk: true,
+    catalog: plans,
+    install,
+    error: "",
+    showRetry: false,
+    showAnonymousCatalogue: true,
+    packageVersion,
+  };
+}
