@@ -10,6 +10,7 @@ import {
 import { buildSolutionProductJsonLd } from '@/lib/solutionsJsonLd';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 
@@ -30,7 +31,7 @@ export function generateMetadata({
   return {
     title,
     description: solution.shortDescription,
-    alternates: { canonical: `${baseUrl}/solutions/${solution.slug}` },
+    alternates: { canonical: canonicalUrl(`/solutions/${solution.slug}`) },
     ...shareMeta(
       baseUrl,
       `/solutions/${solution.slug}`,

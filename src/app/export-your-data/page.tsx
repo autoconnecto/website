@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import ExportYourDataContent from '@/app/components/ExportYourDataContent';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 const title = 'Export your data — Autoconnecto';
@@ -13,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}/export-your-data` },
+  alternates: { canonical: canonicalUrl('/export-your-data') },
   ...shareMeta(baseUrl, '/export-your-data', title, description),
 };
 

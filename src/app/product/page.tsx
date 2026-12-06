@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import ProductPageContent from '@/app/components/ProductPageContent';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 
@@ -14,7 +15,7 @@ const productDescription =
 export const metadata: Metadata = {
   title: productTitle,
   description: productDescription,
-  alternates: { canonical: `${baseUrl}/product` },
+  alternates: { canonical: canonicalUrl('/product') },
   ...shareMeta(baseUrl, '/product', productTitle, productDescription),
 };
 

@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 import { MOBILE_APP_DOWNLOAD_URL, MOBILE_APP_VERSION } from '@/config/links';
 
 const baseUrl = siteOrigin();
@@ -14,7 +15,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}/whats-new` },
+  alternates: { canonical: canonicalUrl('/whats-new') },
   ...shareMeta(baseUrl, '/whats-new', title, description),
 };
 

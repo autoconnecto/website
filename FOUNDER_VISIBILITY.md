@@ -15,36 +15,31 @@ Live (confirm after CloudFront/docs CI):
 
 ## 2. Google Search Console (you)
 
-1. Open [Google Search Console](https://search.google.com/search-console).
-2. Add / verify (if not already):
+Domain property `sc-domain:autoconnecto.in` + URL-prefix properties for www and docs.
+
+**What the Nov 2026 WNC mails meant (and what we fixed in code):**
+- **Duplicate, Google chose different canonical** — marketing slash vs no-slash; docs `/about/` vs `/about/index.html`. Fixed: trailing-slash canons + apex one-hop + docs folder→`index.html`.
+- **Page with redirect** — `https://autoconnecto.in/pricing` used to hop to www without slash, then again with slash. Fixed in nginx.
+- **Indexed, though blocked by robots.txt** — `app.autoconnecto.in` (intentional). Fixed: Googlebot may fetch; `X-Robots-Tag: noindex` so Google drops the app shell from the index.
+- **Not found (404)** — usually old docs paths; re-submit docs sitemap after deploy.
+
+1. Open [Google Search Console](https://search.google.com/search-console) → property **autoconnecto.in** (domain) and **https://www.autoconnecto.in/**.
+2. After AIC deploy of website + docs + nginx: **Sitemaps** → re-submit
+   - `https://www.autoconnecto.in/sitemap.xml` (HTML pages only — no `plans.json` / `llms.txt`)
+   - `https://docs.autoconnecto.in/sitemap.xml`
+3. **URL inspection → Request indexing** for the money pages (trailing slash / `.html` form only):
    - `https://www.autoconnecto.in/`
-   - `https://docs.autoconnecto.in/`
-3. For the marketing property: **Sitemaps** → submit `https://www.autoconnecto.in/sitemap.xml`.
-4. **URL inspection** → request indexing for:
-   - `/esp32-mqtt`
-   - `/shared-attributes`
-   - `/ota-firmware`
-   - `/for-system-integrators`
-   - `/use-cases`
-   - Docs: `…/guide/esp32-quickstart.html`
-   - GitHub README: `https://github.com/autoconnecto/autoconnecto-sdk` (optional; Google crawls GitHub on its own)
-5. Marketing property: verified. `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is set on the website GitHub Actions variables. `docs.autoconnecto.in` is a separate property. Search Console issued the same HTML tag; it is in the docs VitePress `head`. Click **Verify** on the docs property, then request indexing for `/guide/esp32-quickstart.html`.
-6. **After every plan / pricing ship** (so Google and AI answers stop citing the old Free→Maker ladder):
-   - Re-submit sitemap `https://www.autoconnecto.in/sitemap.xml`
-   - **URL inspection → Request indexing** for:
-     - `https://www.autoconnecto.in/pricing/`
-     - `https://www.autoconnecto.in/plans.json`
-     - `https://www.autoconnecto.in/llms.txt`
-     - `https://www.autoconnecto.in/whats-new/`
-     - `https://docs.autoconnecto.in/about/pricing.html`
-     - `https://docs.autoconnecto.in/about/whats-new.html`
-     - `https://docs.autoconnecto.in/about/what-is-autoconnecto.html`
-     - `https://docs.autoconnecto.in/mobile/`
-     - `https://docs.autoconnecto.in/users/alarm-notification-settings.html`
-     - `https://www.autoconnecto.in/product/`
-     - `https://www.autoconnecto.in/why-autoconnecto/`
-     - `https://docs.autoconnecto.in/about/why-autoconnecto.html`
-   - Gemini / AI Overviews can lag days–weeks even after a live crawl; Search Console is the only lever you control.
+   - `https://www.autoconnecto.in/pricing/`
+   - `https://www.autoconnecto.in/product/`
+   - `https://www.autoconnecto.in/why-autoconnecto/`
+   - `https://www.autoconnecto.in/esp32-mqtt/`
+   - `https://www.autoconnecto.in/edge-offline-gateway/` (after that page is live)
+   - `https://docs.autoconnecto.in/index.html`
+   - `https://docs.autoconnecto.in/guide/esp32-quickstart.html`
+   - `https://docs.autoconnecto.in/guide/edge-offline-gateway.html`
+4. Under **Page indexing**, ignore **Page with redirect** for apex `autoconnecto.in` → www (expected). Watch **Duplicate…** and **Indexed though blocked** fall after the next crawl.
+5. Do **not** request indexing for `app.autoconnecto.in` or `api.autoconnecto.in`.
+6. Gemini / AI Overviews can lag days–weeks after a live crawl; Search Console is the lever you control.
 
 ## 3. LinkedIn (you — post as yourself)
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 import '../styles/tailwind.css';
 
 export const viewport: Viewport = {
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: `${baseUrl}/`,
+    canonical: canonicalUrl('/'),
   },
   icons: {
     icon: [{ url: '/favicon.png', type: 'image/png' }],
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: `${baseUrl}/`,
+    url: canonicalUrl('/'),
     siteName: 'Autoconnecto',
     title: 'Autoconnecto — IoT for plants and OEMs',
     description:

@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import { listUseCases } from '@/content/useCases';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 const useCases = listUseCases();
@@ -16,7 +17,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}/use-cases` },
+  alternates: { canonical: canonicalUrl('/use-cases') },
   ...shareMeta(baseUrl, '/use-cases', title, description),
 };
 

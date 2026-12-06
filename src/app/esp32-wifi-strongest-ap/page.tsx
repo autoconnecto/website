@@ -3,6 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 const path = '/esp32-wifi-strongest-ap';
@@ -13,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}${path}` },
+  alternates: { canonical: canonicalUrl(path) },
   ...shareMeta(baseUrl, path, title, description, {
     src: '/images/devices.png',
     alt: 'Autoconnecto Devices list',

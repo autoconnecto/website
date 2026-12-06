@@ -6,6 +6,7 @@ import { getPublicPlans } from '@/lib/publicPlans';
 import { buildPricingJsonLd } from '@/lib/pricingJsonLd';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: pricingTitle,
   description: pricingDescription,
   alternates: {
-    canonical: `${baseUrl}/pricing/`,
+    canonical: canonicalUrl('/pricing'),
     types: {
       'application/json': `${baseUrl}/plans.json`,
     },

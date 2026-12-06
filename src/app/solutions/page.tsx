@@ -6,6 +6,7 @@ import { listSolutions } from '@/content/solutions';
 import { buildSolutionsItemListJsonLd } from '@/lib/solutionsJsonLd';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 const solutions = listSolutions();
@@ -17,7 +18,7 @@ const solutionsDescription =
 export const metadata: Metadata = {
   title: solutionsTitle,
   description: solutionsDescription,
-  alternates: { canonical: `${baseUrl}/solutions` },
+  alternates: { canonical: canonicalUrl('/solutions') },
   ...shareMeta(baseUrl, '/solutions', solutionsTitle, solutionsDescription),
 };
 

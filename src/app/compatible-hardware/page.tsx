@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import CompatibleHardwareContent from '@/app/components/CompatibleHardwareContent';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 const title = 'Compatible hardware — Autoconnecto';
@@ -13,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}/compatible-hardware` },
+  alternates: { canonical: canonicalUrl('/compatible-hardware') },
   ...shareMeta(baseUrl, '/compatible-hardware', title, description),
 };
 

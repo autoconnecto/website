@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import SupportPageContent from '@/app/components/SupportPageContent';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 const title = 'Support — Autoconnecto';
@@ -13,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}/support` },
+  alternates: { canonical: canonicalUrl('/support') },
   ...shareMeta(baseUrl, '/support', title, description),
 };
 

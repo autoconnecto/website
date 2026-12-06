@@ -5,6 +5,7 @@ import UseCasePageContent from '@/app/components/UseCasePageContent';
 import { getUseCase } from '@/content/useCases';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 export function useCaseMetadata(slug: string): Metadata {
   const page = getUseCase(slug);
@@ -16,7 +17,7 @@ export function useCaseMetadata(slug: string): Metadata {
     title: page.title,
     description: page.description,
     keywords: page.keywords,
-    alternates: { canonical: `${baseUrl}${page.path}` },
+    alternates: { canonical: canonicalUrl(page.path) },
     ...shareMeta(
       baseUrl,
       page.path,

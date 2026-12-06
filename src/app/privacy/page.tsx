@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import LegalDocument from '@/app/components/LegalDocument';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 
@@ -12,7 +13,7 @@ const privacyDescription =
 export const metadata: Metadata = {
   title: privacyTitle,
   description: privacyDescription,
-  alternates: { canonical: `${baseUrl}/privacy` },
+  alternates: { canonical: canonicalUrl('/privacy') },
   robots: { index: true, follow: true },
   ...shareMeta(baseUrl, '/privacy', privacyTitle, privacyDescription),
 };

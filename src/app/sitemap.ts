@@ -37,8 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: withSlash('/esp32-wifi-strongest-ap'), lastModified: now, changeFrequency: 'weekly', priority: 0.88 },
     // Pricing changes often (plan ladder). Daily + high priority helps Search Console freshness.
     { url: withSlash('/pricing'), lastModified: now, changeFrequency: 'daily', priority: 1.0 },
-    { url: `${base}/plans.json`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
-    { url: `${base}/llms.txt`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
+    // Do NOT list plans.json / llms.txt here — GSC treats non-HTML sitemap URLs as
+    // indexing noise (and they are not meant as Search results). Keep them linked from robots/llms.
     { url: withSlash('/whats-new'), lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: withSlash('/support'), lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: withSlash('/export-your-data'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },

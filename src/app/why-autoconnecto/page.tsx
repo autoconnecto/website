@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import WhyAutoconnectoContent from '@/app/components/WhyAutoconnectoContent';
 import { shareMeta } from '@/lib/shareMeta';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 const title = 'Why Autoconnecto — IoT for India';
@@ -13,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${baseUrl}/why-autoconnecto` },
+  alternates: { canonical: canonicalUrl('/why-autoconnecto') },
   ...shareMeta(baseUrl, '/why-autoconnecto', title, description),
 };
 

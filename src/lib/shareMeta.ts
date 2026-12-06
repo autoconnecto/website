@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 export type ShareImage = {
   /** Absolute or site-root path, e.g. /images/dashboard1.png */
@@ -25,7 +26,7 @@ export function shareMeta(
       locale: 'en_IN',
       title,
       description,
-      url: `${baseUrl}${path}`,
+      url: canonicalUrl(path),
       images: [
         {
           url: src,

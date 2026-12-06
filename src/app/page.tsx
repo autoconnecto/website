@@ -11,6 +11,7 @@ import ContactSection from '@/app/components/ContactSection';
 import TestimonialsSection from '@/app/components/TestimonialsSection';
 import PostsSection from '@/app/components/PostsSection';
 import { siteOrigin } from '@/lib/siteOrigin';
+import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: 'Autoconnecto — IoT for plants and OEMs',
   description:
     'Hosted IoT for plants and OEMs in India. MQTT or HTTPS, store readings, Analytics, alarms. INR plans.',
-  alternates: { canonical: `${baseUrl}/` },
+  alternates: { canonical: canonicalUrl('/') },
   openGraph: {
     type: 'website',
     url: `${baseUrl}/`,
