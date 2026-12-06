@@ -91,7 +91,7 @@ export const USE_CASES: UseCasePage[] = [
       'Autoconnecto Edge keeps plant devices publishing on the LAN when the internet drops: local MQTT, disk store-and-forward, local thresholds, and an Edge Console UI. Flush to Autoconnecto when the uplink returns.',
     h1: 'Plant edge with store-and-forward — not live-only',
     lead:
-      'Run Autoconnecto Edge on a site PC or SBC. Devices keep talking on the LAN. Readings buffer on disk, local thresholds still fire, and the Edge Console shows queue and alarms. When WAN returns, the queue flushes to Autoconnecto.',
+      'Run Autoconnecto Edge on any always-on Linux box, PC, Raspberry Pi, or other SBC on the plant LAN. Devices keep talking locally. Readings buffer on disk, local thresholds still fire, and the Edge Console shows queue and alarms. When WAN returns, the queue flushes to Autoconnecto.',
     keywords: [
       'IoT edge gateway',
       'store and forward IoT',
@@ -99,8 +99,15 @@ export const USE_CASES: UseCasePage[] = [
       'local MQTT plant gateway',
       'IoT offline alarms',
       'Autoconnecto Edge',
+      'Raspberry Pi IoT gateway',
+      'Linux edge gateway',
     ],
     sections: [
+      {
+        heading: 'What hardware you need',
+        body:
+          'Any always-on host with Node.js 18+ on the plant LAN: a Linux PC or server, a Windows lab PC, a Raspberry Pi, or another SBC / industrial PC. No special appliance SKU.',
+      },
       {
         heading: 'What the site box does',
         body:
@@ -112,15 +119,15 @@ export const USE_CASES: UseCasePage[] = [
           'Long-term history, multi-user dashboards, users, and the full rule engine run in hosted Autoconnecto or on your on-prem servers. Edge covers the gap when the plant uplink is unstable — it is not a second empty product.',
       },
       {
-        heading: 'No site PC?',
+        heading: 'No always-on box?',
         body:
-          'ESP32 firmware can use the Device SDK OfflineBuffer_mqtt example (flash queue + replay). Industrial Linux SBCs can also run the Edge zip with Node.js.',
+          'ESP32 firmware can use the Device SDK OfflineBuffer_mqtt example (flash queue + replay). Prefer a site box when several devices share one unstable uplink.',
       },
     ],
     steps: [
       {
-        title: 'Download Edge Gateway',
-        body: 'Get the zip from the docs (v0.2.0+). Needs Node.js 18+ on the site box.',
+        title: 'Pick any always-on LAN host',
+        body: 'Linux box, PC, Raspberry Pi, or other SBC with Node.js 18+. Download Edge Gateway zip from the docs (v0.2.0+).',
       },
       {
         title: 'Configure tokens and thresholds',

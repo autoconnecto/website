@@ -57,7 +57,7 @@ const cards = [
   {
     title: 'Edge offline gateway',
     description:
-      'Site-box Edge: local MQTT, disk store-and-forward, local thresholds, and Edge Console UI on the box. Optional flush to Autoconnecto when WAN returns.',
+      'Run on any Linux box, PC, Raspberry Pi, or other SBC: local MQTT, disk store-and-forward, local thresholds, and Edge Console UI. Optional flush to Autoconnecto when WAN returns.',
     href: '/edge-offline-gateway',
     cta: 'Edge offline page',
     icon: 'SignalIcon' as const,
