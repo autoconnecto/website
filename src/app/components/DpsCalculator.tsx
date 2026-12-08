@@ -7,42 +7,16 @@ import {
   formatBurst,
   formatDps,
   planDisplayName,
-  sustainedDps,
 } from "@/lib/plans";
+import {
+  classifyPlanFit,
+  PLAN_FIT_LABEL,
+  sustainedDps,
+  type PlanFit,
+} from "@/lib/dpsCalculator";
 
-type Fit = "fits" | "tight" | "over" | "burst";
-
-function classify(
-  need: number,
-  keysPerSend: number,
-  plan: PublicPlan
-): Fit {
-  const dps = Number(plan.dps_included);
-  if (!Number.isFinite(dps) || dps <= 0) return "over";
-  const burst = plan.dps_burst;
-  if (
-    burst != null &&
-    Number.isFinite(Number(burst)) &&
-    Number(burst) > 0 &&
-    keysPerSend > Number(burst)
-  ) {
-    return "burst";
-  }
-  if (need > dps) return "over";
-  if (need > dps * 0.8) return "tight";
-  return "fits";
-}
-
-const FIT_LABEL: Record<Fit, string> = {
-  fits: "Fits",
-  tight: "Tight (≥80%)",
-  over: "Over DP/s",
-  burst: "One POST over burst",
-};
-
-const FIT_CLASS: Record<Fit, string> = {
+const FIT_CLASS: Record<PlanFit, string> = {
   fits: "text-emerald-400",
-  tight: "text-amber-300",
   over: "text-rose-400",
   burst: "text-rose-400",
 };
@@ -77,7 +51,7 @@ export default function DpsCalculator({ plans }: { plans: PublicPlan[] }) {
       <p className="text-sm text-muted-foreground mb-6 max-w-2xl leading-relaxed">
         Sustained rate = devices × keys per send ÷ seconds between sends. Compare
         to each plan&apos;s DP/s. Burst is checked against keys in one POST (not
-        the all-day rate).
+        the all-day rate). A rate at or under plan DP/s is Fits.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
@@ -149,7 +123,7 @@ export default function DpsCalculator({ plans }: { plans: PublicPlan[] }) {
           <tbody className="divide-y divide-border">
             {hosted.map((plan) => {
               const fit =
-                need == null ? "over" : classify(need, keys, plan);
+                need == null ? "over" : classifyPlanFit(need, keys, plan);
               return (
                 <tr key={plan.plan_id} className="text-foreground">
                   <th scope="row" className="px-4 py-3 font-medium">
@@ -158,7 +132,7 @@ export default function DpsCalculator({ plans }: { plans: PublicPlan[] }) {
                   <td className="px-4 py-3">{formatDps(plan.dps_included)}</td>
                   <td className="px-4 py-3">{formatBurst(plan.dps_burst)}</td>
                   <td className={`px-4 py-3 font-semibold ${FIT_CLASS[fit]}`}>
-                    {FIT_LABEL[fit]}
+                    {PLAN_FIT_LABEL[fit]}
                   </td>
                 </tr>
               );
