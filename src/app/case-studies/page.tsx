@@ -7,9 +7,9 @@ import { siteOrigin } from '@/lib/siteOrigin';
 import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
-const title = 'Deployment proof points — Autoconnecto case studies';
+const title = 'Case studies — 5,000 devices on Autoconnecto';
 const description =
-  'EnergyFleet pilot, Plant OEE, and on-prem licence paths. Customer fleet case studies publish after approval — no invented benchmarks.';
+  'Five anonymized IIoT deployments totalling 5,000 devices: Modbus gateways, direct MQTT, LoRaWAN, Plant OEE with Edge, hosted and on-prem.';
 
 export const metadata: Metadata = {
   title,

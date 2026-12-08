@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { listCaseStudies } from '@/content/caseStudies';
 import { listSolutionSlugs } from '@/content/solutions';
 import { listUseCases } from '@/content/useCases';
 import { siteOrigin } from '@/lib/siteOrigin';
@@ -21,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: withSlash('/compare'), lastModified: now, changeFrequency: 'weekly', priority: 0.98 },
     { url: withSlash('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.95 },
     { url: withSlash('/case-studies'), lastModified: now, changeFrequency: 'weekly', priority: 0.94 },
+    ...listCaseStudies().map((c) => ({
+      url: withSlash(c.path),
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.93,
+    })),
     { url: withSlash('/product'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: withSlash('/compatible-hardware'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: withSlash('/solutions'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },

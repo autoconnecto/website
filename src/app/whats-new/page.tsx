@@ -66,7 +66,7 @@ export default function WhatsNewPage() {
             </Link>
             ,{' '}
             <Link href="/case-studies" className="text-sky-400 underline">
-              deployment proof points
+              case studies
             </Link>
             ,{' '}
             <Link
@@ -76,6 +76,12 @@ export default function WhatsNewPage() {
               Plant OEE / factory automation
             </Link>
             .
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            Five anonymized fleet case studies totalling{' '}
+            <strong className="text-foreground">5,000 devices</strong> (Modbus
+            gateways, direct MQTT, LoRaWAN, Plant OEE with Edge) — published after
+            founder approval of the numbers.
           </p>
         </section>
 
