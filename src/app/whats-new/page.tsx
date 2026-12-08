@@ -50,6 +50,23 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Public site + docs — 8 Dec 2026 — DP/s and burst transparency
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Every plan card and comparison table now shows{" "}
+            <strong className="text-foreground">burst</strong> (max points in one
+            second) next to sustained{" "}
+            <strong className="text-foreground">DP/s</strong>. Pricing includes a{" "}
+            <a className="text-sky-400 underline" href="/pricing#dps-calculator">
+              DP/s calculator
+            </a>{" "}
+            and a Free worked example. Billing and Home in the app show the same
+            two meters for your workspace.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.17 — 8 Dec 2026 — Plan catalogue cleanup + DP/s gating
           </h2>
           <p className="text-muted-foreground leading-relaxed">
