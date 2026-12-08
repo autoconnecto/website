@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/app/components/HeroSection';
 import DashboardSection from '@/app/components/DashboardSection';
+import CapabilityIndexSection from '@/app/components/CapabilityIndexSection';
 import FeaturesSection from '@/app/components/FeaturesSection';
 import ScaleSection from '@/app/components/ScaleSection';
 import DevelopersSection from '@/app/components/DevelopersSection';
@@ -16,16 +17,16 @@ import { canonicalUrl } from '@/lib/canonicalUrl';
 const baseUrl = siteOrigin();
 
 export const metadata: Metadata = {
-  title: 'Autoconnecto — IoT for plants and OEMs',
+  title: 'Autoconnecto — IIoT for plants & OEMs in India',
   description:
-    'Hosted IoT for plants and OEMs in India. MQTT or HTTPS, store readings, Analytics, alarms. INR plans.',
+    'SCADA Design Board, visual rule chains (JavaScript Script & REST Webhook), Edge Console, 1-hour DP/s gating, Android app, Plant OEE. Hosted INR or on-prem.',
   alternates: { canonical: canonicalUrl('/') },
   openGraph: {
     type: 'website',
     url: `${baseUrl}/`,
-    title: 'Autoconnecto — IoT for plants and OEMs',
+    title: 'Autoconnecto — IIoT for plants & OEMs in India',
     description:
-      'Hosted IoT from India. MQTT and HTTPS, Analytics from stored readings, alarms.',
+      'SCADA Design Board, rule chains, Edge Console, DP/s gating, Android app, Plant OEE. India-hosted.',
     siteName: 'Autoconnecto',
     images: [
       {
@@ -40,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Autoconnecto — IoT for plants and OEMs',
+    title: 'Autoconnecto — IIoT for plants & OEMs in India',
     description:
-      'Hosted IoT from India. MQTT and HTTPS, Analytics from stored readings, alarms.',
+      'SCADA Design Board, rule chains, Edge Console, DP/s gating, Android app, Plant OEE.',
     images: [`${baseUrl}/images/og-dashboard.png`],
   },
 };
@@ -57,9 +58,9 @@ export default function LandingPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'WebPage',
-            name: 'Autoconnecto — IoT platform for plants and OEMs',
+            name: 'Autoconnecto — IIoT for plants and OEMs in India',
             description:
-              'Hosted IoT platform for plants and OEMs in India. Readings are stored. Analytics answers from those readings. ',
+              'SCADA Design Board, visual rule chains with JavaScript Script and REST Webhook nodes, Edge Console, 1-hour rolling average DP/s gating, Android app, Plant OEE. Readings are stored.',
             url: `${baseUrl}/`,
             image: `${baseUrl}/assets/images/app_logo.png`,
             isPartOf: {
@@ -85,6 +86,7 @@ export default function LandingPage() {
 
       <Header />
       <HeroSection />
+      <CapabilityIndexSection />
       <DashboardSection />
       <FeaturesSection />
       <ScaleSection />

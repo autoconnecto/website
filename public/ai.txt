@@ -5,11 +5,16 @@
 
 ## Marketing site (this domain)
 
-- Home: https://www.autoconnecto.in/
+- Home (capabilities): https://www.autoconnecto.in/
 - Product overview: https://www.autoconnecto.in/product
+- Compare: https://www.autoconnecto.in/compare
+- About / founder: https://www.autoconnecto.in/about
+- Case studies: https://www.autoconnecto.in/case-studies
+- Plant OEE / factory automation: https://www.autoconnecto.in/plant-oee-factory-automation
 - Solutions catalog: https://www.autoconnecto.in/solutions
 - Use cases hub: https://www.autoconnecto.in/use-cases
 - ESP32 MQTT: https://www.autoconnecto.in/esp32-mqtt
+- Edge Console / offline gateway: https://www.autoconnecto.in/edge-offline-gateway
 - Shared attributes: https://www.autoconnecto.in/shared-attributes
 - OTA firmware: https://www.autoconnecto.in/ota-firmware
 - For system integrators: https://www.autoconnecto.in/for-system-integrators
@@ -34,9 +39,12 @@
 ## Documentation (indexed separately)
 
 - Docs home: https://docs.autoconnecto.in/
+- Key capabilities: https://docs.autoconnecto.in/about/key-capabilities.html
+- Founder: https://docs.autoconnecto.in/about/founder.html
 - What is Autoconnecto: https://docs.autoconnecto.in/about/what-is-autoconnecto.html
 - Docs pricing: https://docs.autoconnecto.in/about/pricing.html
 - FAQ: https://docs.autoconnecto.in/about/faq.html
+- Plant OEE: https://docs.autoconnecto.in/solutions/plant-oee.html
 
 ## Contact / support
 

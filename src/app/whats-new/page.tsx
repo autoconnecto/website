@@ -51,6 +51,36 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Public site — 8 Dec 2026 — crawlable capabilities
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Homepage and docs list high-value capabilities in plain HTML headings:
+            SCADA Design Board, JavaScript Script &amp; REST Webhook nodes, Edge
+            Console UI, 1-hour DP/s gating, Android app, Plant OEE. New pages:{' '}
+            <Link href="/about" className="text-sky-400 underline">
+              About
+            </Link>
+            ,{' '}
+            <Link href="/compare" className="text-sky-400 underline">
+              Compare
+            </Link>
+            ,{' '}
+            <Link href="/case-studies" className="text-sky-400 underline">
+              deployment proof points
+            </Link>
+            ,{' '}
+            <Link
+              href="/plant-oee-factory-automation"
+              className="text-sky-400 underline"
+            >
+              Plant OEE / factory automation
+            </Link>
+            .
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.16 — 6 Dec 2026 — Edge Console
           </h2>
           <p className="text-muted-foreground leading-relaxed">

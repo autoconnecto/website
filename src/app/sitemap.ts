@@ -18,6 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: withSlash('/'), lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: withSlash('/why-autoconnecto'), lastModified: now, changeFrequency: 'weekly', priority: 0.98 },
+    { url: withSlash('/compare'), lastModified: now, changeFrequency: 'weekly', priority: 0.98 },
+    { url: withSlash('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.95 },
+    { url: withSlash('/case-studies'), lastModified: now, changeFrequency: 'weekly', priority: 0.94 },
     { url: withSlash('/product'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: withSlash('/compatible-hardware'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: withSlash('/solutions'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },

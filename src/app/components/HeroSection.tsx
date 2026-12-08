@@ -72,7 +72,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-3">
-            Autoconnecto is a hosted IoT platform for plant teams and OEMs in India. Connect a device over MQTT or HTTPS. The reading is stored. A profile alarm and a rule engine can both act. The dashboard shows the last value the device reported.
+            Autoconnecto is a hosted industrial IoT platform for plant teams and OEMs in India — SCADA Design Board, visual rule chains with JavaScript Script and REST Webhook nodes, Edge Console, 1-hour DP/s gating, Android app, and Plant OEE. Connect over MQTT or HTTPS. The reading is stored. A profile alarm and a rule engine can both act.
           </p>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-3">
             Analytics answers a question from those stored readings: which device is highest, when a value will cross a line, a vibration check, and a watch that learns the normal band.

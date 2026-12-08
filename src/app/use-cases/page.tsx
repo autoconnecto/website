@@ -12,7 +12,7 @@ const useCases = listUseCases();
 
 const title = 'Use cases — Autoconnecto IoT';
 const description =
-  'Fuel theft, cold chain, energy, water tanks, geofence lockout, OEM white-label, ESP32 MQTT — hosted in India.';
+  'Plant OEE and factory automation, Edge Console, fuel theft, cold chain, energy, water tanks, OEM white-label, ESP32 MQTT — hosted in India.';
 
 export const metadata: Metadata = {
   title,

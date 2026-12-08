@@ -59,7 +59,7 @@ const PILLARS = [
     icon: 'Squares2X2Icon',
     color: 'violet',
     title: 'Visual Rule Engine',
-    desc: 'Graph automation on ingest: filter, transform, notify (Telegram/email), webhooks, attributes, commands, LoRa downlink — bound per device profile or tenant default.',
+    desc: 'Graph automation on ingest: filter, transform, sandboxed JavaScript Script nodes, REST Webhook actions, notify (Telegram/email), attributes, commands, LoRa downlink — bound per device profile or tenant default.',
     tags: ['React Flow', 'Dry-run', 'Templates'],
   },
   {

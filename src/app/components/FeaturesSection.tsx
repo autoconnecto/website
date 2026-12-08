@@ -272,13 +272,13 @@ export default function FeaturesSection() {
             <div className="flex-1">
               <h3 className="font-semibold text-lg text-foreground mb-1">Visual Rule Engine</h3>
               <p className="text-muted-foreground text-sm leading-relaxed max-w-2xl">
-                Graph automation on the ingest path — transform, branch, notify, webhook, attributes, commands, and LoRa downlinks. Bind a Started engine on the device profile (or a tenant default). Simple thresholds stay on profile Alarm Rules.{' '}
+                Graph automation on the ingest path — transform, branch, sandboxed JavaScript Script nodes, REST Webhook actions, notify, attributes, commands, and LoRa downlinks. Bind a Started engine on the device profile (or a tenant default). Simple thresholds stay on profile Alarm Rules.{' '}
                 <a href="/product#rule-engine" className="text-violet-300 font-medium hover:underline">
                   See product overview →
                 </a>
               </p>
               <div className="flex gap-2 mt-3 flex-wrap">
-                {['Filter / switch', 'Notify (Telegram/email)', 'Webhook', 'Delay / dedupe', 'Downlink', 'Dry-run preview']?.map((p) => (
+                {['JavaScript Script', 'REST Webhook', 'Filter / switch', 'Notify (Telegram/email)', 'Delay / dedupe', 'Downlink', 'Dry-run preview']?.map((p) => (
                   <span key={p} className="px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/10 text-xs font-medium text-violet-300">
                     {p}
                   </span>

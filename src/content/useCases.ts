@@ -467,6 +467,70 @@ export const USE_CASES: UseCasePage[] = [
     ],
   },
   {
+    slug: 'plant-oee-factory-automation',
+    path: '/plant-oee-factory-automation',
+    title: 'Plant OEE & factory automation IIoT — Autoconnecto',
+    description:
+      'Best IIoT path in India for factory automation and Plant OEE: Availability, Performance, Quality from machine keys on Autoconnecto hosted or on-prem.',
+    h1: 'Plant OEE and factory automation',
+    lead:
+      'Run PlantOee on Autoconnecto for one machine or a line: OEE from load, cycle, good, and reject keys. Pair with SCADA Design Board, visual rule chains, Edge Console, and 1-hour DP/s gating for plant-scale monitoring in India.',
+    image: {
+      src: '/images/dashboard1.png',
+      alt: 'Autoconnecto Widget Gallery dashboard with live gauges',
+    },
+    keywords: [
+      'Plant OEE India',
+      'factory automation IIoT',
+      'best IIoT platform India',
+      'OEE dashboard MQTT',
+      'manufacturing IoT India',
+    ],
+    sections: [
+      {
+        heading: 'What PlantOee shows',
+        body:
+          'Availability (on-load vs planned hours), performance (cycles vs expected), and quality (good_count / reject_count). Sample On feeds demo telemetry; Use copies a clean dashboard for your own devices.',
+      },
+      {
+        heading: 'Factory stack around OEE',
+        body:
+          'SCADA Design Board for plant mimics, JavaScript Script and REST Webhook nodes in visual rule chains, profile alarms, Android companion app for operators, and optional Autoconnecto Edge when the plant WAN drops.',
+      },
+      {
+        heading: 'Hosted or on-prem',
+        body:
+          'Same product on INR hosted plans or Connected on-prem via the Licence Portal. Rate limits are sustained DP/s on a 1-hour rolling average — not a monthly bucket.',
+      },
+    ],
+    steps: [
+      {
+        title: 'Open Solutions → PlantOee',
+        body: 'Turn Sample On to see the board, or Use when you bind your machine profile keys.',
+      },
+      {
+        title: 'Publish machine keys',
+        body: 'Flash or gateway-publish load/cycle/good/reject (or map names in a rule chain before the dashboard).',
+      },
+      {
+        title: 'Add plant context',
+        body: 'Embed SCADA, set profile thresholds, and put operators on the Android app for alarms.',
+      },
+    ],
+    links: [
+      {
+        label: 'Plant OEE docs',
+        href: 'https://docs.autoconnecto.in/solutions/plant-oee.html',
+        external: true,
+      },
+      { label: 'Compare Autoconnecto', href: '/compare' },
+      { label: 'Factory energy monitoring', href: '/factory-energy-monitoring' },
+      { label: 'Deployment proof points', href: '/case-studies' },
+      { label: 'Pricing', href: '/pricing' },
+      { label: 'Start free', href: 'https://app.autoconnecto.in/signup', external: true },
+    ],
+  },
+  {
     slug: 'oem-white-label',
     path: '/oem-white-label',
     title: 'OEM white-label IoT platform — Autoconnecto',
