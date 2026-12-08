@@ -58,7 +58,7 @@ export default function DashboardSection() {
             <span className="text-gradient-primary">In Real Time.</span>
           </h2>
           <p className="text-muted-foreground text-lg font-light leading-relaxed">
-            Build pixel-perfect dashboards with 80+ widgets — charts, maps, gauges, tables, controls — no code required.
+            Build pixel-perfect dashboards with 100+ widgets — charts, maps, gauges, tables, controls, HMI ops — no code required.
           </p>
         </div>
 

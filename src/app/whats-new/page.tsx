@@ -51,6 +51,17 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 8 Dec 2026 — HMI ops widgets + 100+ library
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Add Widget includes Knob Control, Ops Clock, Key-Value Card, and Hour
+            Meter. Public claim is{" "}
+            <strong className="text-foreground">100+ widgets</strong> (was 80+).
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Public site — 8 Dec 2026 — iPhone TestFlight install
           </h2>
           <p className="text-muted-foreground leading-relaxed">

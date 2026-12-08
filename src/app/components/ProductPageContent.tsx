@@ -52,8 +52,8 @@ const PILLARS = [
     icon: 'PresentationChartLineIcon',
     color: 'accent',
     title: 'Live dashboards',
-    desc: 'Drag-and-drop builder, realtime Socket.IO, 80+ widget types — charts, maps, gauges, tables, controls.',
-    tags: ['80+ widgets', 'Realtime', 'Share & embed'],
+    desc: 'Drag-and-drop builder, realtime Socket.IO, 100+ widget types — charts, maps, gauges, tables, controls, HMI ops.',
+    tags: ['100+ widgets', 'Realtime', 'Share & embed'],
   },
   {
     icon: 'Squares2X2Icon',

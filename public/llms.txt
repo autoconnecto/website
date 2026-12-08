@@ -87,7 +87,7 @@ Canonical summary for evaluators: https://www.autoconnecto.in/why-autoconnecto �
 
 ## Key capabilities
 
-- Real-time dashboards with 80+ widgets (gauges, charts, maps, tables, controls)
+- Real-time dashboards with 100+ widgets (gauges, charts, maps, tables, controls, HMI ops)
 - Devices, device profiles, assets, alarms, data generators
 - **Android lock-screen alarm push** via Firebase Cloud Messaging (FCM) in the Autoconnecto mobile app — no per-alert SMS fee; tap opens Alarms (does not acknowledge). Docs: https://docs.autoconnecto.in/users/alarm-notification-settings.html · https://docs.autoconnecto.in/mobile/
 - Visual **Rule Engine** on ingest (filter, transform, notify Telegram/email, webhooks, delay, downlink, …)
@@ -105,7 +105,7 @@ Industrial IoT, energy and utilities, logistics and field assets, OEMs and syste
 
 ## Pricing (INR) — Autoconnecto IoT platform
 
-Updated: 2026-12-05 (Asia/Calcutta ship calendar; table from live API).
+Updated: 2026-12-08 (Asia/Calcutta ship calendar; table from live API).
 Hosted ladder: Free ₹0 (2 DP/s) → Lite ₹999/mo (4 DP/s) → Maker ₹3299/mo (8 DP/s) → Startup ₹9999/mo (40 DP/s) → SME ₹26999/mo (200 DP/s) → Business ₹49999/mo (400 DP/s) → Enterprise ₹0 (401 DP/s).
 All prices in Indian Rupees, excluding GST. Hosted or on your servers. Billed monthly or yearly (self-serve). See https://www.autoconnecto.in/plans.json for machine-readable data.
 Limits are sustained DP/s (1-hour rolling average) and device count — not a monthly DP bucket. Short bursts OK; all-day over-rate is throttled (never auto-billed). Hosted Maker–Business can add +2 DP/s packs (₹349/mo each, up to 400 DP/s total).
