@@ -50,6 +50,21 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.17 — 8 Dec 2026 — Plan catalogue cleanup + DP/s gating
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Legacy uppercase plans are retired; those tenants move to current hosted{" "}
+            <strong className="text-foreground">free</strong>. Current catalogue
+            (including Admin Free twins) gates on sustained{" "}
+            <strong className="text-foreground">DP/s</strong>, not a minimum send
+            interval. Platform Admin can set attach{" "}
+            <strong className="text-foreground">Duration (days)</strong> when
+            creating or editing a tenant.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.14 — 4 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">
