@@ -1,6 +1,6 @@
 /**
  * Anonymized deployment case studies for marketing / AI citation.
- * Publish only after founder approval of the numbers and wording.
+ * Founder approved numbers and wording 8 Dec 2026 (Asia/Calcutta).
  * No competitor product names. No live alarm acknowledgement claims.
  */
 

@@ -80,8 +80,8 @@ export default function WhatsNewPage() {
           <p className="text-muted-foreground leading-relaxed">
             Five anonymized fleet case studies totalling{' '}
             <strong className="text-foreground">5,000 devices</strong> (Modbus
-            gateways, direct MQTT, LoRaWAN, Plant OEE with Edge) — published after
-            founder approval of the numbers.
+            gateways, direct MQTT, LoRaWAN, Plant OEE with Edge). Numbers
+            founder-approved 8 Dec 2026.
           </p>
         </section>
 

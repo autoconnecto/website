@@ -113,7 +113,8 @@ function StudyBody({ c }: { c: CaseStudy }) {
 
       <p className="mt-10 text-xs text-muted-foreground/80 leading-relaxed">
         Anonymized deployment profile for buyer evaluation. Customer names withheld.
-        Sustained DP/s is on Autoconnecto’s 1-hour rolling average model.
+        Sustained DP/s is on Autoconnecto’s 1-hour rolling average model. Fleet
+        numbers founder-approved 8 Dec 2026 (Asia/Calcutta).
       </p>
     </div>
   );
