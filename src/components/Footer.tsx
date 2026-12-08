@@ -10,6 +10,8 @@ import {
   MOBILE_HUB_PATH,
   MOBILE_IOS_APP_STORE_LIVE,
   MOBILE_IOS_APP_STORE_URL,
+  MOBILE_IOS_TESTFLIGHT_LIVE,
+  MOBILE_IOS_TESTFLIGHT_URL,
 } from '@/config/links';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.autoconnecto.in').trim().replace(/\/+$/, '');
@@ -47,7 +49,9 @@ const footerLinks = [
   { label: `Android APK v${MOBILE_APP_VERSION}`, href: MOBILE_APP_DOWNLOAD_URL, external: true },
   ...(MOBILE_IOS_APP_STORE_LIVE
     ? [{ label: 'iOS App Store', href: MOBILE_IOS_APP_STORE_URL, external: true }]
-    : []),
+    : MOBILE_IOS_TESTFLIGHT_LIVE
+      ? [{ label: 'iPhone TestFlight', href: MOBILE_IOS_TESTFLIGHT_URL, external: true }]
+      : [{ label: 'iPhone — request TestFlight', href: MOBILE_HUB_PATH, external: false }]),
   { label: 'Support', href: '/support', external: false },
   { label: "What's new", href: '/whats-new', external: false },
   { label: 'Export your data', href: '/export-your-data', external: false },

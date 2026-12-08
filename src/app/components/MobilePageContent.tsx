@@ -6,6 +6,9 @@ import {
   MOBILE_APP_VERSION,
   MOBILE_IOS_APP_STORE_LIVE,
   MOBILE_IOS_APP_STORE_URL,
+  MOBILE_IOS_TESTFLIGHT_LIVE,
+  MOBILE_IOS_TESTFLIGHT_REQUEST_MAILTO,
+  MOBILE_IOS_TESTFLIGHT_URL,
 } from '@/config/links';
 
 export default function MobilePageContent() {
@@ -19,17 +22,19 @@ export default function MobilePageContent() {
       </h1>
       <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
         Same login as the web app. Field dashboards, devices, and alarms on your phone.
-        Pick your platform — one tap install where Apple and Google allow it.
+        Apple does not allow a public IPA download like Android — iPhone uses TestFlight
+        now, then the App Store when the listing is live.
       </p>
 
       <div className="mt-12 space-y-6">
         <section className="rounded-2xl border border-border bg-card p-6">
           <h2 className="font-display text-xl font-semibold text-foreground tracking-tight">
-            iPhone — App Store
+            iPhone — TestFlight (App Store next)
           </h2>
           <p className="mt-3 text-muted-foreground leading-relaxed">
-            iOS installs only through the Apple App Store (or TestFlight for testers).
-            There is no public IPA download link like Android.
+            Install Autoconnecto through Apple&apos;s TestFlight app. Same production login
+            as the web console. When Apple publishes the Store listing, this page switches
+            to the App Store button.
           </p>
           {MOBILE_IOS_APP_STORE_LIVE ? (
             <a
@@ -40,19 +45,37 @@ export default function MobilePageContent() {
             >
               Get Autoconnecto on the App Store
             </a>
+          ) : MOBILE_IOS_TESTFLIGHT_LIVE ? (
+            <div className="mt-5 space-y-3">
+              <a
+                href={MOBILE_IOS_TESTFLIGHT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition"
+              >
+                Get Autoconnecto on TestFlight
+              </a>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Opens Apple TestFlight. Install TestFlight from the App Store first if
+                you do not have it, then open the Autoconnecto build.
+              </p>
+            </div>
           ) : (
             <div className="mt-5 space-y-3">
-              <p className="text-sm text-amber-200/90 leading-relaxed">
-                App Store listing is the install path. When Apple publishes the app, this
-                button becomes the live Store link. Until then, ask{' '}
-                <a className="underline" href={`mailto:${FOUNDER_EMAIL}`}>
+              <a
+                href={MOBILE_IOS_TESTFLIGHT_REQUEST_MAILTO}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition"
+              >
+                Request iPhone access (TestFlight)
+              </a>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Email{' '}
+                <a className="underline text-primary" href={`mailto:${FOUNDER_EMAIL}`}>
                   {FOUNDER_EMAIL}
                 </a>{' '}
-                for TestFlight access if you are a pilot tester.
+                with your Apple ID email. You get a TestFlight invite. App Store listing
+                is in progress — no public IPA download.
               </p>
-              <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border text-sm font-semibold text-muted-foreground cursor-not-allowed">
-                App Store — listing in progress
-              </span>
             </div>
           )}
         </section>

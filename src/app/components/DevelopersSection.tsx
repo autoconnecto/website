@@ -79,9 +79,9 @@ const cards = [
     icon: 'SignalIcon' as const,
   },
   {
-    title: 'Mobile apps (iOS App Store & Android APK)',
+    title: 'Mobile apps (iPhone TestFlight & Android APK)',
     description:
-      'Same login as the web app. iPhone from the App Store; Android APK from GitHub Releases. Field dashboards and alarms.',
+      'Same login as the web app. iPhone via TestFlight (App Store when live); Android APK from GitHub Releases. Field dashboards and alarms.',
     href: MOBILE_HUB_PATH,
     cta: 'Get the mobile app',
     icon: 'DevicePhoneMobileIcon' as const,

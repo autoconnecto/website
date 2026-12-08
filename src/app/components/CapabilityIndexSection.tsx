@@ -35,9 +35,9 @@ const CAPABILITIES = [
     external: true,
   },
   {
-    title: 'iOS App Store & Android companion apps',
+    title: 'iPhone TestFlight & Android companion apps',
     body:
-      'Same login as the web app. iPhone installs from the App Store; Android from the public APK. Lock-screen push when configured. One hub: /mobile.',
+      'Same login as the web app. iPhone via TestFlight now (App Store when live); Android from the public APK. Lock-screen push when configured. One hub: /mobile.',
     href: '/mobile',
     external: false,
   },

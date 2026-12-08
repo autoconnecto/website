@@ -7,9 +7,9 @@ import { siteOrigin } from '@/lib/siteOrigin';
 import { canonicalUrl } from '@/lib/canonicalUrl';
 
 const baseUrl = siteOrigin();
-const title = 'Mobile apps — Autoconnecto iOS App Store & Android APK';
+const title = 'Mobile apps — Autoconnecto iPhone TestFlight & Android APK';
 const description =
-  'Install Autoconnecto on iPhone from the App Store, or download the Android APK. Same login as the web app for field dashboards and alarms.';
+  'Install Autoconnecto on iPhone via TestFlight (App Store when live), or download the Android APK. Same login as the web app for field dashboards and alarms.';
 
 export const metadata: Metadata = {
   title,

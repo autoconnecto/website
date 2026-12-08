@@ -51,17 +51,17 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
-            Public site — 8 Dec 2026 — mobile App Store path
+            Public site — 8 Dec 2026 — iPhone TestFlight install
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             One hub for phones:{' '}
             <Link href="/mobile" className="text-sky-400 underline">
               /mobile
             </Link>
-            . iPhone installs from the{' '}
-            <strong className="text-foreground">App Store</strong>; Android from
-            the public APK. Website, web app, and docs point there — Apple does
-            not allow a public IPA sideload link.
+            . iPhone installs via{' '}
+            <strong className="text-foreground">TestFlight</strong> now
+            (request access until the public link is live; App Store when Apple
+            publishes); Android from the public APK. No public IPA download.
           </p>
         </section>
 

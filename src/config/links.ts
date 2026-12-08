@@ -61,7 +61,7 @@ export const SDK_MQTT_BRIDGE_URL =
 /** Keep in step with autoconnecto-mobile package.json and the APK tag. */
 export const MOBILE_APP_VERSION = "2.0.0";
 
-/** Marketing hub: Android APK + iOS App Store (one place for site CTAs). */
+/** Marketing hub: Android APK + iPhone TestFlight / App Store (one place for site CTAs). */
 export const MOBILE_HUB_PATH = "/mobile";
 
 /** Latest mobile release notes (GitHub redirects to newest tag). */
@@ -73,11 +73,27 @@ export const MOBILE_APP_DOWNLOAD_URL =
   `https://github.com/autoconnecto/autoconnecto-mobile/releases/latest/download/autoconnecto-mobile-v${MOBILE_APP_VERSION}.apk`;
 
 /**
- * iOS — App Store only (Apple does not allow public IPA sideload like Android).
- * Paste the live apps.apple.com/.../idNNNNNNNNNN URL after App Store Connect
- * publishes. Until then /mobile shows App Store status (not a fake download).
+ * iPhone — no public IPA (Apple). Preferred order on /mobile and login:
+ * 1) App Store URL when Ready for Sale
+ * 2) TestFlight public link while review / before Store
+ * 3) mailto invite request if neither URL is set yet
+ *
+ * Paste TestFlight public link from App Store Connect → TestFlight → Public Link.
+ * Paste apps.apple.com/.../idNNNN when the listing is live.
  */
 export const MOBILE_IOS_APP_STORE_URL = "";
 export const MOBILE_IOS_APP_STORE_LIVE = Boolean(
   String(MOBILE_IOS_APP_STORE_URL || "").trim()
 );
+
+export const MOBILE_IOS_TESTFLIGHT_URL = "";
+export const MOBILE_IOS_TESTFLIGHT_LIVE = Boolean(
+  String(MOBILE_IOS_TESTFLIGHT_URL || "").trim()
+);
+
+/** Request a TestFlight invite when the public link is not pasted yet. */
+export const MOBILE_IOS_TESTFLIGHT_REQUEST_MAILTO = `mailto:${FOUNDER_EMAIL}?subject=${encodeURIComponent(
+  "Autoconnecto iPhone app — TestFlight"
+)}&body=${encodeURIComponent(
+  "Please send a TestFlight invite for the Autoconnecto iPhone app.\n\nName:\nCompany:\nApple ID email for TestFlight:\n"
+)}`;
