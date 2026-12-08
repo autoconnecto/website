@@ -35,11 +35,11 @@ const CAPABILITIES = [
     external: true,
   },
   {
-    title: 'Android companion app',
+    title: 'iOS App Store & Android companion apps',
     body:
-      'Same login as the web app. Monitor live telemetry and manage alarms on the go. Lock-screen push via FCM when configured. APK on GitHub Releases.',
-    href: 'https://github.com/autoconnecto/autoconnecto-mobile/releases/latest',
-    external: true,
+      'Same login as the web app. iPhone installs from the App Store; Android from the public APK. Lock-screen push when configured. One hub: /mobile.',
+    href: '/mobile',
+    external: false,
   },
   {
     title: 'Plant OEE & factory automation',

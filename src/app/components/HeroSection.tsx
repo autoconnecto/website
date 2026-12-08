@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import Image from 'next/image';
-import { MOBILE_APP_DOWNLOAD_URL } from '@/config/links';
+import { MOBILE_HUB_PATH } from '@/config/links';
 
 const trustStats = [
   { value: 'India', label: 'INR plans, API in Mumbai' },
@@ -106,13 +106,11 @@ export default function HeroSection() {
               Read docs
             </a>
             <a
-              href={MOBILE_APP_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={MOBILE_HUB_PATH}
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-primary/40 bg-primary/10 text-foreground font-semibold text-sm hover:bg-primary/20 transition"
             >
               <Icon name="DevicePhoneMobileIcon" size={16} className="text-primary" />
-              Download mobile app
+              Get the mobile app
             </a>
           </div>
 

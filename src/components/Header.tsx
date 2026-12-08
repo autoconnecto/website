@@ -8,7 +8,7 @@ import {
   APP_SIGNUP_URL,
   ARDUINO_SDK_GITHUB_URL,
   LICENCES_PORTAL_URL,
-  MOBILE_APP_RELEASES_URL,
+  MOBILE_HUB_PATH,
 } from '@/config/links';
 
 const navLinks = [
@@ -36,7 +36,7 @@ const navLinks = [
     external: true,
   },
   { label: 'Arduino SDK', href: ARDUINO_SDK_GITHUB_URL, external: true },
-  { label: 'Mobile app', href: MOBILE_APP_RELEASES_URL, external: true },
+  { label: 'Mobile app', href: MOBILE_HUB_PATH },
   { label: 'Docs', href: 'https://docs.autoconnecto.in', external: true },
   { label: 'Support', href: '/support' },
   { label: 'Contact', href: '/#contact' },

@@ -7,7 +7,7 @@ import {
   DEVICE_CONNECTIVITY_DOCS_URL,
   DOCS_URL,
   EDGE_OFFLINE_GATEWAY_DOCS_URL,
-  MOBILE_APP_DOWNLOAD_URL,
+  MOBILE_HUB_PATH,
   SDK_INTEGRATIONS_URL,
   SDK_LINUX_SBC_EXAMPLES_URL,
   SDK_STM32_ARDUINO_GUIDE_URL,
@@ -79,11 +79,11 @@ const cards = [
     icon: 'SignalIcon' as const,
   },
   {
-    title: 'Mobile app (Android APK)',
+    title: 'Mobile apps (iOS App Store & Android APK)',
     description:
-      'Monitor live telemetry and manage alarms on the go. Download Android app v1.8.4 — same login and production API as the web app; alarm push when allowed.',
-    href: MOBILE_APP_DOWNLOAD_URL,
-    cta: 'Download latest APK',
+      'Same login as the web app. iPhone from the App Store; Android APK from GitHub Releases. Field dashboards and alarms.',
+    href: MOBILE_HUB_PATH,
+    cta: 'Get the mobile app',
     icon: 'DevicePhoneMobileIcon' as const,
   },
 ];

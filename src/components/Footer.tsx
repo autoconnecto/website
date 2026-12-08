@@ -7,6 +7,9 @@ import {
   LICENCES_PORTAL_URL,
   MOBILE_APP_DOWNLOAD_URL,
   MOBILE_APP_VERSION,
+  MOBILE_HUB_PATH,
+  MOBILE_IOS_APP_STORE_LIVE,
+  MOBILE_IOS_APP_STORE_URL,
 } from '@/config/links';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.autoconnecto.in').trim().replace(/\/+$/, '');
@@ -40,7 +43,11 @@ const footerLinks = [
   { label: 'Scale', href: '/#scale', external: false },
   { label: 'Developers', href: '/#developers', external: false },
   { label: 'Arduino SDK', href: ARDUINO_SDK_GITHUB_URL, external: true },
-  { label: `Android app v${MOBILE_APP_VERSION}`, href: MOBILE_APP_DOWNLOAD_URL, external: true },
+  { label: 'Mobile apps', href: MOBILE_HUB_PATH, external: false },
+  { label: `Android APK v${MOBILE_APP_VERSION}`, href: MOBILE_APP_DOWNLOAD_URL, external: true },
+  ...(MOBILE_IOS_APP_STORE_LIVE
+    ? [{ label: 'iOS App Store', href: MOBILE_IOS_APP_STORE_URL, external: true }]
+    : []),
   { label: 'Support', href: '/support', external: false },
   { label: "What's new", href: '/whats-new', external: false },
   { label: 'Export your data', href: '/export-your-data', external: false },

@@ -15,6 +15,7 @@
 - Municipal water mixed: https://www.autoconnecto.in/case-studies/municipal-water-mixed-connectivity
 - Plant OEE + Edge on-prem: https://www.autoconnecto.in/case-studies/discrete-plant-oee-edge
 - Plant OEE & factory automation: https://www.autoconnecto.in/plant-oee-factory-automation
+- Mobile apps (iOS App Store + Android APK): https://www.autoconnecto.in/mobile
 - Solutions catalog: https://www.autoconnecto.in/solutions
 - Use cases hub: https://www.autoconnecto.in/use-cases
 - ESP32 MQTT IoT dashboard: https://www.autoconnecto.in/esp32-mqtt

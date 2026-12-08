@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: withSlash('/compare'), lastModified: now, changeFrequency: 'weekly', priority: 0.98 },
     { url: withSlash('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.95 },
     { url: withSlash('/case-studies'), lastModified: now, changeFrequency: 'weekly', priority: 0.94 },
+    { url: withSlash('/mobile'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     ...listCaseStudies().map((c) => ({
       url: withSlash(c.path),
       lastModified: now,

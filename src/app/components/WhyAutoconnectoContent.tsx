@@ -3,7 +3,7 @@ import {
   APP_SIGNUP_URL,
   DOCS_PRICING_URL,
   DOCS_URL,
-  MOBILE_APP_DOWNLOAD_URL,
+  MOBILE_HUB_PATH,
 } from '@/config/links';
 
 const PILLARS = [
@@ -121,13 +121,8 @@ export default function WhyAutoconnectoContent() {
             .
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
-            <a
-              href={MOBILE_APP_DOWNLOAD_URL}
-              className="text-primary hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Android app
+            <a href={MOBILE_HUB_PATH} className="text-primary hover:underline">
+              Mobile apps (iOS &amp; Android)
             </a>
             <span className="text-muted-foreground">·</span>
             <a
