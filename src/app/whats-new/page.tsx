@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Public site + docs — 8 Dec 2026 — Lab-proven Modbus stacks named
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            EnergyFleet and ClimateFleet now name the stacks we ran in the lab:{" "}
+            <strong className="text-foreground">Multispan AVH-14-M1 + USR DR154</strong>{" "}
+            (energy) and{" "}
+            <strong className="text-foreground">XY-MD02 + DR154</strong> (climate).
+            Compatible hardware leads with those three SKUs. Bench vs pending
+            detail stays on docs Validation status.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Public site + docs — 8 Dec 2026 — DP/s and burst transparency
           </h2>
           <p className="text-muted-foreground leading-relaxed">

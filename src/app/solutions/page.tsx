@@ -12,7 +12,7 @@ const solutions = listSolutions();
 
 const solutionsTitle = 'Solutions — Hardware + Autoconnecto Platform';
 const solutionsDescription =
-  'EnergyFleet 14-day trial is free for one site, hardware included. Travel is billed at actual cost. Indoor climate remains in the catalog.';
+  'EnergyFleet: lab-proven AVH-14-M1 + USR DR154 — 14-day trial free for one site, travel at cost. ClimateFleet: lab-proven XY-MD02 on the same DR154 path.';
 
 export const metadata: Metadata = {
   title: solutionsTitle,

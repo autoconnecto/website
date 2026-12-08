@@ -61,11 +61,48 @@ export default function CompatibleHardwareContent() {
           Compatible hardware
         </h1>
         <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-          ESP32 and STM32 over MQTT; Raspberry Pi 5/4/Zero 2 W, Orange Pi,
-          Radxa ROCK, and BeagleBone with the Python SDK (MQTT, HTTPS, GPIO);
-          PUSR DR154; XY-MD02; Multispan AVH-14-M1. Other Modbus meters use
-          that model’s register map.
+          Lab-proven stacks we ran end-to-end: Multispan AVH-14-M1 + USR DR154
+          (EnergyFleet), and XY-MD02 + the same DR154 path (ClimateFleet).
+          Autoconnecto is the Modbus master through the cellular DTU. Also:
+          ESP32 / STM32 MQTT, Raspberry Pi and Linux SBCs with the Python SDK.
+          Other Modbus meters use that model’s register map.
         </p>
+
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          {[
+            {
+              title: 'AVH-14-M1',
+              body: 'Three-phase Modbus meter · EnergyFleet P1',
+              href: AVH14_DOCS_URL,
+            },
+            {
+              title: 'USR DR154',
+              body: '4G MQTT ↔ RS-485 · both proven paths',
+              href: DR154_DOCS_URL,
+            },
+            {
+              title: 'XY-MD02',
+              body: 'Temp + humidity · ClimateFleet P1',
+              href: DR154_DOCS_URL,
+            },
+          ].map((tile) => (
+            <a
+              key={tile.title}
+              href={tile.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl border border-amber-500/30 bg-amber-500/5 px-4 py-4 hover:border-amber-400/50 transition-colors"
+            >
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-400/90 mb-2">
+                Lab-proven
+              </p>
+              <p className="text-sm font-semibold text-foreground">{tile.title}</p>
+              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                {tile.body}
+              </p>
+            </a>
+          ))}
+        </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a
