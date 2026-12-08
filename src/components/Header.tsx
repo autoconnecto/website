@@ -19,6 +19,7 @@ const navLinks = [
   { label: 'Use cases', href: '/use-cases' },
   { label: 'Platform', href: '/#platform' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'FAQ', href: '/faq' },
   { label: 'Licences', href: LICENCES_PORTAL_URL, external: true },
   { label: 'Features', href: '/#features' },
   { label: 'Scale', href: '/#scale' },

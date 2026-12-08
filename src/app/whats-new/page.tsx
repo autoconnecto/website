@@ -50,6 +50,21 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Public site + docs — 9 Dec 2026 — Plant buyers strip + FAQ
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Home and Product now open with{" "}
+            <strong className="text-foreground">For plant buyers</strong>: lab-proven
+            Modbus, on-prem licences, INR DP/s pricing. New public{" "}
+            <a className="text-sky-400 underline" href="/faq">
+              FAQ
+            </a>{" "}
+            (docs FAQ matches). No competitor product names.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Public site + docs — 8 Dec 2026 — Lab-proven Modbus stacks named
           </h2>
           <p className="text-muted-foreground leading-relaxed">
