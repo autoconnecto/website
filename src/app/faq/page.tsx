@@ -9,7 +9,7 @@ import { siteOrigin } from '@/lib/siteOrigin';
 const baseUrl = siteOrigin();
 const title = 'FAQ — Autoconnecto';
 const description =
-  'Plant buyer FAQ: lab-proven Modbus, on-premise Connected licences, INR DP/s pricing (not per device). Free plan, invoices, support.';
+  '50+ Autoconnecto FAQ answers: Modbus and on-prem, DP/s and burst pricing, plans, getting started, MQTT and ESP32, dashboards, alarms, edge, export, support.';
 
 export const metadata: Metadata = {
   title,

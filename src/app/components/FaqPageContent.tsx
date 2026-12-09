@@ -20,9 +20,10 @@ export default function FaqPageContent() {
           FAQ
         </h1>
         <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-          Plant buyers usually ask about Modbus and OPC UA, on-premise data, and
-          INR pricing. Answers below — no competitor product names. Full
-          evaluator FAQ also lives in docs.
+          Fifty-plus answers for plant buyers, pricing (DP/s, burst, plans,
+          invoices), getting started, connectivity, dashboards and alarms, edge
+          and on-prem, data export, and support. No competitor product names.
+          The same set lives in docs with deeper links.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           <a
