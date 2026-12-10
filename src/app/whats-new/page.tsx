@@ -50,6 +50,18 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 10 Dec 2026 — Post-signup activation mail
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            After you finish signup workspace setup, Autoconnecto sends one
+            mail: open Getting started, then pick ESP32 MQTT or Modbus via
+            DR154 for a first reading. Platform mail (Zoho primary). Does not
+            replace alarm/report mail from Tenant Settings.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Public site + docs — 9 Dec 2026 — FAQ expanded (50+)
           </h2>
           <p className="text-muted-foreground leading-relaxed">

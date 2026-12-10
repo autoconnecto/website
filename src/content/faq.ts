@@ -190,7 +190,7 @@ export const faqSections: FaqSection[] = [
       {
         question: 'What should I do after Free signup?',
         answer:
-          'Follow Get started: create a device, copy the device token, send a reading (ESP32 SDK, MQTT, or HTTPS), then open a dashboard. Docs cover ESP32 and Linux SBC quick starts.',
+          'First reading in one sitting: create a device, copy the token, send one value, open a dashboard. Pick ESP32 MQTT or Modbus via DR154. After workspace setup you get one activation mail with Getting started and those links (platform mail). Linux SBC quick start when you use a Pi.',
         href: 'https://docs.autoconnecto.in/guide/esp32-quickstart.html',
         linkLabel: 'ESP32 quick start',
       },
