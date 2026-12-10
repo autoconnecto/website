@@ -50,6 +50,95 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 10 Dec 2026 — Post-signup activation mail
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            After you finish signup workspace setup, Autoconnecto sends one
+            mail: open Getting started, then pick ESP32 MQTT or Modbus via
+            DR154 for a first reading. Platform mail (Zoho primary). Does not
+            replace alarm/report mail from Tenant Settings.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
+            Public site + docs — 9 Dec 2026 — FAQ expanded (50+)
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            The public{" "}
+            <a className="text-sky-400 underline" href="/faq">
+              FAQ
+            </a>{" "}
+            and docs FAQ now hold{" "}
+            <strong className="text-foreground">50+</strong> genuine answers:
+            plant buyers, pricing, getting started, connectivity, dashboards and
+            alarms, edge and on-prem, export, support. No competitor product names.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
+            Public site + docs — 9 Dec 2026 — Plant buyers strip + FAQ
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Home and Product open with{" "}
+            <strong className="text-foreground">For plant buyers</strong>: lab-proven
+            Modbus, on-prem licences, INR DP/s pricing. Public{" "}
+            <a className="text-sky-400 underline" href="/faq">
+              FAQ
+            </a>{" "}
+            (docs FAQ matches).
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
+            Public site + docs — 8 Dec 2026 — Lab-proven Modbus stacks named
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            EnergyFleet and ClimateFleet now name the stacks we ran in the lab:{" "}
+            <strong className="text-foreground">Multispan AVH-14-M1 + USR DR154</strong>{" "}
+            (energy) and{" "}
+            <strong className="text-foreground">XY-MD02 + DR154</strong> (climate).
+            Compatible hardware leads with those three SKUs. Bench vs pending
+            detail stays on docs Validation status.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
+            Public site + docs — 8 Dec 2026 — DP/s and burst transparency
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Every plan card and comparison table now shows{" "}
+            <strong className="text-foreground">burst</strong> (max points in one
+            second) next to sustained{" "}
+            <strong className="text-foreground">DP/s</strong>. Pricing includes a{" "}
+            <a className="text-sky-400 underline" href="/pricing#dps-calculator">
+              DP/s calculator
+            </a>{" "}
+            and a Free worked example. Billing and Home in the app show the same
+            two meters for your workspace.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
+            Platform 2.0.17 — 8 Dec 2026 — Plan catalogue cleanup + DP/s gating
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Legacy uppercase plans are retired; those tenants move to current hosted{" "}
+            <strong className="text-foreground">free</strong>. Current catalogue
+            (including Admin Free twins) gates on sustained{" "}
+            <strong className="text-foreground">DP/s</strong>, not a minimum send
+            interval. Platform Admin can set attach{" "}
+            <strong className="text-foreground">Duration (days)</strong> when
+            creating or editing a tenant.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform 2.0.14 — 4 Dec 2026
           </h2>
           <p className="text-muted-foreground leading-relaxed">

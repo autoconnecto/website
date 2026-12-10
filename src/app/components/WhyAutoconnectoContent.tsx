@@ -20,8 +20,8 @@ const PILLARS = [
     linkLabel: 'Alarm notifications',
   },
   {
-    title: 'Clear DP/s metering',
-    body: 'The plan cap is sustained DP/s on a 1-hour rolling average. Short bursts and reconnect flushes are fine; all-day over-rate is throttled, never auto-billed. Pricing also shows ≈ DP/mo at steady 24/7 as a translation only — not a monthly bucket. Hosted Maker–Business can add +2 DP/s packs.',
+    title: 'Clear DP/s + burst metering',
+    body: 'Two public meters on every plan: sustained DP/s (1-hour rolling average) and burst (max points in one second). Free example: 150 keys/s refused, 100 once OK. Pricing shows both numbers plus a DP/s calculator. Never auto-billed. Hosted Maker–Business can add +2 DP/s packs.',
     href: DOCS_PRICING_URL,
     linkLabel: 'How limits work',
   },

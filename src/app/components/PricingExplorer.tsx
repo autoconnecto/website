@@ -7,6 +7,7 @@ import {
   type BillingPeriod,
   type DeploymentKind,
   filterPlansByKind,
+  formatBurst,
   formatDeviceCap,
   formatDps,
   formatMoney,
@@ -31,6 +32,7 @@ import {
   detectDefaultCurrency,
   persistCurrency,
 } from "@/lib/usdPrices";
+import DpsCalculator from "@/app/components/DpsCalculator";
 
 function Segmented<T extends string>({
   value,
@@ -263,6 +265,12 @@ function PlanCard({
           hint={formatSteadyMonthlyDp(plan.dps_included)}
           emphasis
         />
+        <PlanFeature
+          label="Burst"
+          value={formatBurst(plan.dps_burst)}
+          hint="Max points in one second (not an all-day rate)"
+          emphasis
+        />
         <PlanFeature label="Devices" value={formatDeviceCap(plan)} emphasis />
         <PlanFeature label="Data kept" value={retention} emphasis />
         {openLimits ? (
@@ -330,10 +338,10 @@ function ComparisonTable({
       <p className="text-center text-sm text-muted-foreground mb-6 max-w-2xl mx-auto">
         Prices {taxNote}. Insight is never included automatically — it is an optional
         add-on on Maker and above. ≈ DP/mo is a steady 24/7 translation of DP/s (30-day
-        month) — not a monthly bucket.
+        month) — not a monthly bucket. Burst is max points in one second.
       </p>
       <div className="overflow-x-auto rounded-xl border border-border/80">
-        <table className="w-full text-sm text-left border-collapse min-w-[720px]">
+        <table className="w-full text-sm text-left border-collapse min-w-[820px]">
           <caption className="sr-only">
             Autoconnecto {kind} plan comparison in {currency}
           </caption>
@@ -350,6 +358,9 @@ function ComparisonTable({
               </th>
               <th scope="col" className="px-4 py-3 font-semibold">
                 DP/s
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Burst
               </th>
               <th scope="col" className="px-4 py-3 font-semibold">
                 ≈ DP/mo (steady)
@@ -380,6 +391,9 @@ function ComparisonTable({
                     {formatYearlyCell(plan, currency)}
                   </td>
                   <td className="px-4 py-3">{fmtLimit(plan.dps_included)}</td>
+                  <td className="px-4 py-3 text-xs">
+                    {formatBurst(plan.dps_burst)}
+                  </td>
                   <td className="px-4 py-3 text-muted-foreground text-xs">
                     {formatSteadyMonthlyDp(plan.dps_included)?.replace(
                       " at steady 24/7",
@@ -656,14 +670,52 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
           </p>
         </section>
 
+        <DpsCalculator plans={plans} />
+
+        <section
+          className="mt-14 max-w-3xl mx-auto rounded-2xl border border-border/80 bg-secondary/10 p-6"
+          aria-labelledby="free-meter-example"
+        >
+          <h2
+            id="free-meter-example"
+            className="font-display text-xl font-bold text-foreground mb-3"
+          >
+            Free plan: how the two meters work
+          </h2>
+          <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+            Free is <strong className="text-foreground">2 DP/s</strong> sustained and{" "}
+            <strong className="text-foreground">burst 100</strong> (max points in one
+            second). Burst is not an all-day rate.
+          </p>
+          <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+            <li>
+              <strong className="text-foreground">150</strong> keys in one second →
+              refused (burst).
+            </li>
+            <li>
+              <strong className="text-foreground">100</strong> keys once → accepted.
+            </li>
+            <li>
+              Keep sending <strong className="text-foreground">100 every second</strong>{" "}
+              → about one minute, then refused by the 2 DP/s hour budget (7,200
+              points/hour).
+            </li>
+            <li>
+              Steady <strong className="text-foreground">~2</strong> points/sec all day
+              → fine.
+            </li>
+          </ul>
+        </section>
+
         <div className="mt-14 max-w-3xl mx-auto space-y-4 text-sm text-muted-foreground leading-relaxed">
           <p>
             <strong className="text-foreground">What is a data point?</strong> One
             telemetry key/value. A string or JSON value counts as one point per 512
-            characters. The plan cap is sustained <strong className="text-foreground">DP/s</strong>{" "}
-            (1-hour rolling average) — not a monthly pool. Short bursts are fine; all-day
-            over-rate is throttled with a clear message (never auto-billed). Need more
-            sustained rate on hosted Maker–Business? Buy{" "}
+            characters. Two public meters: sustained{" "}
+            <strong className="text-foreground">DP/s</strong> (1-hour rolling average)
+            and <strong className="text-foreground">burst</strong> (max points in one
+            second, shown on each card). Over either → clear 429 message; never
+            auto-billed. Need more sustained rate on hosted Maker–Business? Buy{" "}
             <strong className="text-foreground">+2 DP/s</strong> packs (₹349 / mo each,
             stackable up to 400 DP/s total). The ≈ DP/mo line on each card is only “if you
             ran flat 24/7 at that DP/s for 30 days.”

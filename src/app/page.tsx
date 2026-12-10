@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/app/components/HeroSection';
+import PlantBuyersStrip from '@/app/components/PlantBuyersStrip';
 import DashboardSection from '@/app/components/DashboardSection';
 import FeaturesSection from '@/app/components/FeaturesSection';
 import ScaleSection from '@/app/components/ScaleSection';
@@ -17,7 +18,7 @@ const baseUrl = siteOrigin();
 export const metadata: Metadata = {
   title: 'Autoconnecto — IoT for plants and OEMs',
   description:
-    'Hosted IoT for plants and OEMs in India. MQTT or HTTPS, store readings, Analytics, alarms. INR plans.',
+    'Hosted IoT for plants and OEMs in India. Lab-proven Modbus, on-prem licences, INR DP/s pricing. MQTT or HTTPS, Analytics, alarms.',
   alternates: { canonical: `${baseUrl}/` },
   openGraph: {
     type: 'website',
@@ -84,6 +85,7 @@ export default function LandingPage() {
 
       <Header />
       <HeroSection />
+      <PlantBuyersStrip />
       <DashboardSection />
       <FeaturesSection />
       <ScaleSection />

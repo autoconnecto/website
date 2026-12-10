@@ -30,6 +30,7 @@ const footerLinks = [
   { label: 'For integrators', href: '/for-system-integrators', external: false },
   { label: 'Platform', href: '/#platform', external: false },
   { label: 'Pricing', href: '/pricing', external: false },
+  { label: 'FAQ', href: '/faq', external: false },
   { label: 'Manage licences', href: LICENCES_PORTAL_URL, external: true },
   { label: 'Features', href: '/#features', external: false },
   { label: 'Scale', href: '/#scale', external: false },

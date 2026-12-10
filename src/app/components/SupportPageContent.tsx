@@ -118,13 +118,17 @@ export default function SupportPageContent() {
               docs.autoconnecto.in
             </a>
             {' · '}
+            <a href="/faq" className="text-primary hover:underline">
+              FAQ
+            </a>
+            {' · '}
             <a
               href={DOCS_FAQ_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline"
             >
-              FAQ
+              Docs FAQ
             </a>
             {' · '}
             <a href="/export-your-data" className="text-primary hover:underline">

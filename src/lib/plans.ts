@@ -265,6 +265,33 @@ export function formatDps(value: number | null | undefined): string {
   return `${n.toLocaleString("en-IN")} DP/s`;
 }
 
+/** Max points in one second (safety valve). null = no per-second ceiling. */
+export function formatBurst(value: number | null | undefined): string {
+  if (value == null) return "None (DP/s only)";
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return "None (DP/s only)";
+  return `${n.toLocaleString("en-IN")} / sec`;
+}
+
+/** Sustained DP/s from fleet size. */
+export function sustainedDps(
+  devices: number,
+  keysPerSend: number,
+  intervalSec: number
+): number | null {
+  if (
+    !Number.isFinite(devices) ||
+    !Number.isFinite(keysPerSend) ||
+    !Number.isFinite(intervalSec) ||
+    devices < 0 ||
+    keysPerSend < 0 ||
+    intervalSec <= 0
+  ) {
+    return null;
+  }
+  return (devices * keysPerSend) / intervalSec;
+}
+
 /** Seconds in a 30-day month — for steady-rate volume translation only (not a quota). */
 export const SECONDS_PER_30_DAY_MONTH = 30 * 24 * 60 * 60; // 2,592,000
 

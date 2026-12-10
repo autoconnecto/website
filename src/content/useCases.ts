@@ -255,7 +255,7 @@ export const USE_CASES: UseCasePage[] = [
       'Track temperature on cold rooms and vehicles. Store readings, chart history, and alarm when a line is crossed. Hosted IoT in India.',
     h1: 'Cold chain temperature monitoring',
     lead:
-      'Publish temperature (and optional humidity or door state) from gateways or ESP32 boards. The platform stores the series, shows live values, and can alarm when the reading leaves the band you set.',
+      'Lab-proven climate path: XY-MD02 temperature/humidity through a USR DR154 4G DTU — Autoconnecto polls Modbus. Or publish from ESP32 / MQTT probes. Store the series, chart history, and alarm when a line is crossed.',
     image: {
       src: '/images/dashboard1.png',
       alt: 'Autoconnecto Widget Gallery with Alarm Summary cards and Alarm Table',
@@ -265,12 +265,13 @@ export const USE_CASES: UseCasePage[] = [
       'cold room temperature alarm',
       'refrigerated vehicle IoT India',
       'MQTT temperature dashboard',
+      'XY-MD02 Modbus',
     ],
     sections: [
       {
         heading: 'Fleet and vehicle paths',
         body:
-          'Use device types and assets (SITE → AREA → ZONE) to group rooms or vans. Solution packs such as ColdChainFleet give a starting dashboard layout you can copy and edit.',
+          'ClimateFleet P1 (XY-MD02 + DR154) is lab-proven for fixed rooms. Use device types and assets (SITE → AREA → ZONE) for vans or multi-zone sites. ColdChainFleet gives a starting dashboard layout you can copy and edit.',
       },
       {
         heading: 'Alarms and history',
@@ -326,10 +327,10 @@ export const USE_CASES: UseCasePage[] = [
     path: '/factory-energy-monitoring',
     title: 'Factory energy monitoring — Autoconnecto',
     description:
-      'Ingest meter readings over MQTT or Modbus gateways. Live power widgets, alarms, and Analytics from stored kWh. Hosted in India.',
+      'Lab-proven Modbus path: Multispan AVH-14-M1 + USR DR154 4G. Live power widgets, alarms, and Analytics from stored kWh. Hosted in India.',
     h1: 'Factory energy monitoring',
     lead:
-      'Connect energy meters through a gateway or MQTT bridge. Autoconnecto stores power and energy keys, shows them on plant dashboards, and can alarm on overload or missing data.',
+      'Bench-proven in our lab: three-phase Modbus meter (Multispan AVH-14-M1) through a USR DR154 4G DTU — Autoconnecto polls Modbus and stores power and energy. Live dashboards and alarms on overload or missing data.',
     image: {
       src: '/images/dashboard2.png',
       alt: 'Autoconnecto Widget Gallery edit view with bars, doughnut and gauges',
@@ -344,7 +345,7 @@ export const USE_CASES: UseCasePage[] = [
       {
         heading: 'Connectivity',
         body:
-          'ESP32 SDK, HTTPS ingest, and Modbus / MQTT gateway examples are documented. EnergyFleet packages a trial path with gateway and meter when you want a site start.',
+          'EnergyFleet P1 is lab-proven: AVH-14-M1 + USR DR154 (cloud Modbus master). ESP32 SDK and HTTPS ingest are also documented for native MQTT devices.',
       },
       {
         heading: 'Operations view',

@@ -8,7 +8,7 @@ import { siteOrigin } from '@/lib/siteOrigin';
 const baseUrl = siteOrigin();
 const title = 'Compatible hardware — Autoconnecto';
 const description =
-  'ESP32, STM32, Raspberry Pi 5/4/Zero 2 W, Orange Pi, Radxa ROCK, BeagleBone, PUSR DR154, XY-MD02, Multispan AVH-14-M1, and Modbus meters on Autoconnecto.';
+  'Lab-proven: Multispan AVH-14-M1 + USR DR154 (EnergyFleet) and XY-MD02 + DR154 (ClimateFleet). Also ESP32, STM32, Raspberry Pi, and other Modbus meters.';
 
 export const metadata: Metadata = {
   title,

@@ -5,17 +5,23 @@ export const energyFleet: SolutionOffering = {
   order: 1,
   title: 'EnergyFleet',
   shortDescription:
-    '14-day trial for one site: gateway and meter, live power dashboard, L1 Telegram alarms, and one weekly report. Free. Travel at actuals.',
+    'Lab-proven stack: Multispan AVH-14-M1 + USR DR154 4G. 14-day trial for one site — gateway and meter, live power, L1 Telegram, weekly CSV. Free. Travel at actuals.',
   eyebrow: 'The offer we sell first',
-  headline: 'One site. One gateway. Alarms to the right people in 14 days.',
+  headline: 'One site. Lab-proven Modbus energy. Alarms in 14 days.',
   support:
-    'EnergyFleet is the product. The 14-day trial is one plant, hardware included, a live dashboard, L1 Telegram when a threshold trips, and one weekly CSV. You pay only travel at actual cost. Climate kits are a later call.',
+    'Bench-proven in our lab: Multispan AVH-14-M1 three-phase meter + USR DR154 4G — Autoconnecto is the Modbus master and shows live kWh/power. The 14-day trial is one plant, that hardware included, L1 Telegram when a threshold trips, and one weekly CSV. You pay only travel at actual cost. Climate (XY-MD02 on the same DR154 path) is a later call.',
   iconName: 'BoltIcon',
   accent: 'amber',
-  tags: ['One site', '14 days', 'L1 Telegram', 'Weekly CSV'],
+  tags: ['Lab-proven P1', 'AVH-14-M1', 'USR DR154', '14 days'],
   industries: ['Manufacturing', 'Utilities', 'Commercial energy'],
   audience: ['Plant and energy managers', 'Integrators with a DR154-class gateway'],
   includes: [
+    {
+      kind: 'platform',
+      title: 'Lab-proven Modbus path',
+      description:
+        'Cloud Autoconnecto polls the meter through a USR DR154 (MQTT serial ↔ RS-485). Same pattern we ran on the Multispan AVH-14-M1 in the lab — not a theoretical register map.',
+    },
     {
       kind: 'platform',
       title: 'One site, one gateway',
@@ -43,18 +49,19 @@ export const energyFleet: SolutionOffering = {
       kind: 'hardware',
       title: 'Gateway and meter, included',
       description:
-        'For the trial, the gateway and meter are provided. This is one plant, not a multi-site rollout.',
+        'For the trial: USR DR154-class 4G gateway and Multispan-class three-phase Modbus meter (AVH-14-M1 path). One plant, not a multi-site rollout.',
     },
   ],
   howItWorks: [
     {
       title: 'Day 0 — confirm the site',
-      description: 'One plant, one gateway, the points you care about (power, voltage).',
+      description:
+        'One plant, one DR154-class gateway, AVH-class meter points you care about (power, voltage, energy).',
     },
     {
       title: 'Days 1–3 — first live poll and L1 group',
       description:
-        'Gateway online, dashboard showing the meter, bot in the L1 Telegram group, test alarm delivered.',
+        'DR154 online, Autoconnecto Modbus poll returning live readings, dashboard showing the meter, bot in the L1 Telegram group, test alarm delivered.',
     },
     {
       title: 'Day 14 — keep or stop',
@@ -74,9 +81,14 @@ export const energyFleet: SolutionOffering = {
         'To keep the live site, move onto a paid Autoconnecto plan (Maker, Startup, SME, Business, or on-prem) and complete checkout in the app. If you stop, the trial workspace returns to the Free plan. Gateway and meter included for the trial are returned or purchased as agreed before day 15 — that is separate from the SaaS subscription.',
     },
     {
+      question: 'What hardware is lab-proven?',
+      answer:
+        'EnergyFleet P1: Multispan AVH-14-M1 + USR / PUSR DR154. Autoconnecto reads Modbus through the DTU and stores live telemetry. See Compatible hardware and the Validation status page in docs.',
+    },
+    {
       question: 'What about ClimateFleet?',
       answer:
-        'EnergyFleet is the lead offer. ClimateFleet is available for humidity/temperature fleets on the same platform — see Solutions.',
+        'EnergyFleet is the lead offer. ClimateFleet P1 is the same DR154 path with XY-MD02 temperature/humidity — also lab-proven. See Solutions → ClimateFleet.',
     },
     {
       question: 'Can this white-label later?',

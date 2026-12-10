@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: withSlash('/esp32-wifi-strongest-ap'), lastModified: now, changeFrequency: 'weekly', priority: 0.88 },
     // Pricing changes often (plan ladder). Daily + high priority helps Search Console freshness.
     { url: withSlash('/pricing'), lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+    { url: withSlash('/faq'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${base}/plans.json`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
     { url: `${base}/llms.txt`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
     { url: withSlash('/whats-new'), lastModified: now, changeFrequency: 'weekly', priority: 0.85 },

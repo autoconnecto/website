@@ -11,6 +11,7 @@ import {
   SUPPORT_EMAIL,
   SUPPORT_PHONE,
 } from '@/config/links';
+import PlantBuyersStrip from '@/app/components/PlantBuyersStrip';
 
 const FLOW_STEPS = [
   {
@@ -195,7 +196,7 @@ export default function ProductPageContent() {
             Analytics answers from those readings. The dashboard shows the last value the device reported.
           </p>
           <p className="text-sm text-primary/90 font-medium mb-10">
-            Built in India · INR plans · Hosted multi-node · Scaled when you need more
+            Built in India · INR DP/s plans · Hosted multi-node · On-prem licences · Lab-proven Modbus
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
@@ -211,6 +212,12 @@ export default function ProductPageContent() {
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-border bg-secondary/40 text-foreground font-medium text-sm hover:bg-white/5 transition-colors"
             >
               View pricing
+            </a>
+            <a
+              href="/faq"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-border bg-secondary/40 text-foreground font-medium text-sm hover:bg-white/5 transition-colors"
+            >
+              FAQ
             </a>
             <a
               href={DOCS_ABOUT_URL}
@@ -241,6 +248,8 @@ export default function ProductPageContent() {
           </div>
         </div>
       </section>
+
+      <PlantBuyersStrip compact />
 
       {/* Flow */}
       <section data-reveal-root className="px-4 sm:px-6 mb-24">
