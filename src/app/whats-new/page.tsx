@@ -50,7 +50,7 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
-            Platform + public site — 10 Dec 2026 — UX audit fixes (AIC 2.0.20)
+            Platform + public site — 10 Dec 2026 — UX audit fixes — Platform 2.0.21
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             Check connectivity keeps the device token masked in URLs and sample
