@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 10 Dec 2026 — Samples do not use plan quotas — Platform 2.0.22
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Shipped <strong className="text-foreground">Example:</strong> rule
+            engines, Solution Sample devices/generators/sites, catalog boards,
+            and demo Login-as users no longer count toward plan capacity on
+            Home or when you create plant resources. Devices and dashboards
+            already excluded samples; the same rule now holds for Rule chains,
+            assets, and users.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform + public site — 10 Dec 2026 — UX audit fixes — Platform 2.0.21
           </h2>
           <p className="text-muted-foreground leading-relaxed">
