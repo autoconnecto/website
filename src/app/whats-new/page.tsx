@@ -50,6 +50,18 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 10 Dec 2026 — Owner CoAP + on-prem My version — Platform 2.0.23
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Tenant owners can change plain CoAP allow/refuse. Licence Portal{" "}
+            <strong className="text-foreground">My version</strong> download
+            no longer fails when the stamped package tag is ahead of the
+            published GitHub Release — it uses the published Latest package.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 10 Dec 2026 — Samples do not use plan quotas — Platform 2.0.22
           </h2>
           <p className="text-muted-foreground leading-relaxed">
