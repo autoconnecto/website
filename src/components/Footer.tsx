@@ -49,6 +49,7 @@ const footerLinks = [
   },
   { label: 'Privacy', href: '/privacy', external: false },
   { label: 'Terms', href: '/terms', external: false },
+  { label: 'Refunds', href: '/refund', external: false },
   { label: 'AI guide', href: '/llms.txt', external: false },
 ];
 

@@ -49,6 +49,10 @@ export default function LegalDocument({ docId }: Props) {
           <a href="/privacy" className="hover:text-foreground transition-colors">
             Privacy
           </a>
+          {' · '}
+          <a href="/refund" className="hover:text-foreground transition-colors">
+            Refunds
+          </a>
         </p>
       </article>
 

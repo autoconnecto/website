@@ -45,5 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: withSlash('/export-your-data'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: withSlash('/privacy'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: withSlash('/terms'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: withSlash('/refund'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 }
