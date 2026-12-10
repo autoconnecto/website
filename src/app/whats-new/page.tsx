@@ -53,11 +53,12 @@ export default function WhatsNewPage() {
             Platform + public site — 10 Dec 2026 — Stronger Terms acceptance
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            Signup checkbox covers Terms, Privacy, and{" "}
+            Signup requires Terms, Privacy,{" "}
             <strong className="text-foreground">No Refunds &amp; Cancellation</strong>
-            , with authority-to-bind wording for company signups. Acceptance is
-            required by the API and stored with a docs version. There is no
-            money-back refund after payment — see{" "}
+            , and consent that Autoconnecto may message you (email, SMS,
+            WhatsApp, push, or other channels) for account, security, billing,
+            support, and service notices. Optional alarm email stays a separate
+            preference. No money-back refund after payment — see{" "}
             <Link href="/refund" className="text-sky-400 underline">
               /refund
             </Link>

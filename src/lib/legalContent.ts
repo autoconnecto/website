@@ -1,7 +1,7 @@
 export type LegalDocId = 'terms' | 'privacy' | 'refund';
 
 /** Keep in sync with frontend/src/legal/legalContent.ts LEGAL_DOCS_VERSION. */
-export const LEGAL_DOCS_VERSION = '2026-12-10';
+export const LEGAL_DOCS_VERSION = '2026-12-10.2';
 
 export const legalDocuments: Record<
   LegalDocId,
@@ -22,6 +22,10 @@ export const legalDocuments: Record<
       {
         heading: 'Service',
         body: 'Autoconnecto provides a cloud IoT platform (device connectivity, dashboards, telemetry, alarms, rule engines, and related features). Plan features and usage limits are described on Pricing / Billing. We may change features; material removals of paid capabilities will be described in What’s new or by notice to the account owner where practical. The Service is not a life-safety, medical, nuclear, aviation, or other high-risk control system — you must not rely on it alone for injury prevention or critical safety.',
+      },
+      {
+        heading: 'Communications',
+        body: 'You agree that Autoconnecto may contact you and users you invite by email, SMS, WhatsApp, mobile push, in-app notice, phone call, or any other messaging channel you or they provide, for purposes including account verification, security, billing, plan and product notices, support, operational alerts (including alarms and rollouts when enabled), and service-related updates. Some messages are required to run the account (for example OTP and billing). Alarm and similar notification preferences can be turned on or off in the product where offered; turning a preference off does not withdraw consent for required service and billing messages. You confirm numbers and addresses you supply may be used for these messages, and that you have authority for contacts you add for your workspace.',
       },
       {
         heading: 'Accounts',
@@ -91,11 +95,15 @@ export const legalDocuments: Record<
       },
       {
         heading: 'How we use data',
-        body: 'To provide and secure the Service, authenticate users, apply plan limits, send transactional mail (signup OTP, password reset, billing, optional alarm mail), process payments via our payment partner, improve reliability, and comply with law. We do not sell your personal data.',
+        body: 'To provide and secure the Service, authenticate users, apply plan limits, send messages (email, SMS, WhatsApp, push, or other channels as described in the Terms), process payments via our payment partner, improve reliability, and comply with law. We do not sell your personal data.',
+      },
+      {
+        heading: 'Communications and contact details',
+        body: 'When you sign up or add users, we may use the email addresses, phone numbers, and messaging IDs you provide to send service, security, billing, support, and (when enabled) alarm or rollout notices. Message delivery may use Zoho CPaaS, Brevo, Firebase Cloud Messaging, telecom / WhatsApp / SMS providers, or similar processors. You can adjust optional notification preferences in the product; required account and billing messages may still be sent.',
       },
       {
         heading: 'Processors and hosting',
-        body: 'Hosted production for the app and API currently runs on Autoconnecto’s AIC infrastructure. Transactional email is sent via Zoho CPaaS and/or Brevo. Payments are processed by Dodo Payments (merchant of record). Mobile push may use Firebase Cloud Messaging when enabled. Public marketing pages and documentation may use separate hosting/CDN. Processors may handle data in their operating regions. “Built in India” describes the product and INR pricing; it does not mean every subprocesser is inside India.',
+        body: 'Hosted production for the app and API currently runs on Autoconnecto’s AIC infrastructure. Transactional email is sent via Zoho CPaaS and/or Brevo. Payments are processed by Dodo Payments (merchant of record). Mobile push may use Firebase Cloud Messaging when enabled. SMS, WhatsApp, or other messaging may use third-party providers when those channels are turned on. Public marketing pages and documentation may use separate hosting/CDN. Processors may handle data in their operating regions. “Built in India” describes the product and INR pricing; it does not mean every subprocesser is inside India.',
       },
       {
         heading: 'Retention',
