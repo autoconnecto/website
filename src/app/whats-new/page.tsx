@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform + Android — 10 Dec 2026 — Push reliability + alarm details
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Android alarm push: more reliable phone registration and sign-out
+            deregister; a notification tap opens{" "}
+            <strong className="text-foreground">alarm details</strong> (with
+            Back), not only a list highlight. Notification log notes partial
+            multi-phone FCM results; dead tokens pruned only when FCM proves the
+            registration is gone. Platform FCM path retries transient errors.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 10 Dec 2026 — Post-signup activation mail
           </h2>
           <p className="text-muted-foreground leading-relaxed">
