@@ -190,9 +190,9 @@ export const faqSections: FaqSection[] = [
       {
         question: 'What should I do after Free signup?',
         answer:
-          'Follow Get started: create a device, copy the device token, send a reading (ESP32 SDK, MQTT, or HTTPS), then open a dashboard. Docs cover ESP32 and Linux SBC quick starts.',
-        href: 'https://docs.autoconnecto.in/guide/esp32-quickstart.html',
-        linkLabel: 'ESP32 quick start',
+          'First reading in one sitting: create a device, copy the token, send a value, open a dashboard. Pick ESP32 MQTT (www + docs quick start) or Modbus via USR DR154 (lab path). Home/Product “First reading” links both; the app has Getting started.',
+        href: '/esp32-mqtt',
+        linkLabel: 'ESP32 MQTT path',
       },
       {
         question: 'How do I upgrade from Free?',

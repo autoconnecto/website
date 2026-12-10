@@ -50,6 +50,32 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Public site + docs — 10 Dec 2026 — First reading strip
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Home and Product{" "}
+            <strong className="text-foreground">For plant buyers</strong> now
+            include{" "}
+            <strong className="text-foreground">First reading</strong>: one
+            sitting, pick{" "}
+            <a className="text-sky-400 underline" href="/esp32-mqtt">
+              ESP32 MQTT
+            </a>{" "}
+            or Modbus via{" "}
+            <a
+              className="text-sky-400 underline"
+              href="https://docs.autoconnecto.in/devices/dr154-modbus-mqtt.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              DR154
+            </a>
+            . Links existing guides plus in-app Getting started.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Public site + docs — 9 Dec 2026 — FAQ expanded (50+)
           </h2>
           <p className="text-muted-foreground leading-relaxed">
