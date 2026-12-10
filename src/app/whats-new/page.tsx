@@ -53,16 +53,15 @@ export default function WhatsNewPage() {
             Platform + public site — 10 Dec 2026 — Stronger Terms acceptance
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            Signup checkbox covers Terms, Privacy, and Refund, with
-            authority-to-bind wording for company signups. Acceptance is
-            required by the API and stored with a docs version. Terms / Privacy
-            cover IoT data responsibility, Dodo Buyer Terms, liability, and
-            Indian law. Refund policy is on www at{" "}
+            Signup checkbox covers Terms, Privacy, and{" "}
+            <strong className="text-foreground">No Refunds &amp; Cancellation</strong>
+            , with authority-to-bind wording for company signups. Acceptance is
+            required by the API and stored with a docs version. There is no
+            money-back refund after payment — see{" "}
             <Link href="/refund" className="text-sky-400 underline">
               /refund
             </Link>
-            . Paid checkout can require policy acceptance again when brand URLs
-            are set in Dodo.
+            . Dodo live brand policy URLs are set; checkout requires acceptance.
           </p>
         </section>
 

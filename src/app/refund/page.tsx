@@ -3,9 +3,9 @@ import LegalDocument from '@/app/components/LegalDocument';
 import { shareMeta } from '@/lib/shareMeta';
 
 const baseUrl = 'https://www.autoconnecto.in';
-const refundTitle = 'Refund & Cancellation Policy — Autoconnecto';
+const refundTitle = 'No Refunds & Cancellation — Autoconnecto';
 const refundDescription =
-  'Autoconnecto refund and cancellation rules for paid cloud plans: cancel at period end; no refunds after activation except where Indian law requires.';
+  'Autoconnecto does not offer refunds after payment. Cancel at period end to stop future charges. Exceptions only where Indian law requires.';
 
 export const metadata: Metadata = {
   title: refundTitle,

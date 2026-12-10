@@ -51,7 +51,7 @@ export default function LegalDocument({ docId }: Props) {
           </a>
           {' · '}
           <a href="/refund" className="hover:text-foreground transition-colors">
-            Refunds
+            No refunds
           </a>
         </p>
       </article>

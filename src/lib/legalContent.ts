@@ -13,7 +13,7 @@ export const legalDocuments: Record<
     sections: [
       {
         heading: 'Agreement',
-        body: 'These Terms of Service (“Terms”) are a binding agreement between you (“Customer”, “you”) and Autoconnecto (operated by its founder from Jaipur, India — “we”, “us”). By creating an account, ticking acceptance at signup, paying for a plan, or using the Autoconnecto cloud platform (app.autoconnecto.in and related APIs — the “Service”), you agree to these Terms, the Privacy Policy, and the Refund & Cancellation Policy. If you accept on behalf of a company, you confirm you have authority to bind that company. Do not use the Service if you do not agree.',
+        body: 'These Terms of Service (“Terms”) are a binding agreement between you (“Customer”, “you”) and Autoconnecto (operated by its founder from Jaipur, India — “we”, “us”). By creating an account, ticking acceptance at signup, paying for a plan, or using the Autoconnecto cloud platform (app.autoconnecto.in and related APIs — the “Service”), you agree to these Terms, the Privacy Policy, and the No Refunds & Cancellation rules. If you accept on behalf of a company, you confirm you have authority to bind that company. Do not use the Service if you do not agree.',
       },
       {
         heading: 'Who operates the service',
@@ -40,8 +40,8 @@ export const legalDocuments: Record<
         body: 'Paid subscriptions are billed through Dodo Payments (merchant of record). By starting checkout or a subscription you authorise recurring charges for the selected plan and billing period until you cancel, and you also agree to Dodo’s Buyer Terms (https://dodopayments.com/legal/buyer-terms) for the payment transaction. Prices may be shown in INR or USD as offered. Taxes may be collected as required. Our measurement of usage for plan limits is final for billing disputes unless you raise a good-faith dispute promptly.',
       },
       {
-        heading: 'Refunds and cancellation',
-        body: 'Cancellation and refund rules are in the Refund & Cancellation Policy. In summary: you may cancel before the next renewal; fees already paid for the current period are not refunded except where Indian law requires otherwise.',
+        heading: 'No refunds; cancellation',
+        body: 'Autoconnecto does not offer refunds. You may cancel before the next renewal so you are not charged again; fees already paid for the current period are not returned, except where Indian law requires otherwise. Details: No Refunds & Cancellation.',
       },
       {
         heading: 'Intellectual property',
@@ -124,20 +124,20 @@ export const legalDocuments: Record<
     ],
   },
   refund: {
-    title: 'Refund & Cancellation Policy',
+    title: 'No Refunds & Cancellation',
     updated: '10 December 2026',
     sections: [
       {
-        heading: 'No refunds after activation',
-        body: 'Subscription fees are non-refundable once checkout has completed and the paid plan is active, or once you have signed in on a paid entitlement, except where Indian law requires a refund. We do not refund partial billing periods, unused capacity, or downgrades mid-cycle.',
+        heading: 'No refunds',
+        body: 'Autoconnecto has no refund policy that returns money after payment. Subscription fees are non-refundable once checkout has completed and the paid plan is active, or once you have signed in on a paid entitlement, except where Indian law requires a refund. We do not refund partial billing periods, unused capacity, unused DP/s, Insight add-ons, or downgrades mid-cycle.',
       },
       {
-        heading: 'Cancellation',
-        body: 'You may cancel from Billing → Cancel subscription. Cancellation takes effect at the end of the current billing period unless stated otherwise; you keep access until then. No further charges apply after the period ends. Returning to Free is via cancel at period end, not by selecting Free on a plan card while paid.',
+        heading: 'Cancellation (stop future charges)',
+        body: 'You may cancel from Billing → Cancel subscription. Cancellation takes effect at the end of the current billing period unless stated otherwise; you keep access until then. No further charges apply after the period ends. Returning to Free is via cancel at period end, not by selecting Free on a plan card while paid. Cancellation is not a refund.',
       },
       {
         heading: 'Plan changes',
-        body: 'Upgrades and downgrades use Dodo Payments proration where offered. Upgrades may charge a prorated amount immediately. Downgrades typically apply at the next billing date. Insight add-ons follow the same paid-period rules when disabled.',
+        body: 'Upgrades and downgrades use Dodo Payments proration where offered. Upgrades may charge a prorated amount immediately. Downgrades typically apply at the next billing date with no credit back for unused time. Insight add-ons follow the same paid-period rules when disabled.',
       },
       {
         heading: 'Failed payments',
@@ -145,7 +145,7 @@ export const legalDocuments: Record<
       },
       {
         heading: 'Payment disputes',
-        body: 'Paid checkouts also collect acceptance of these policies where enabled on the payment page. Chargebacks for services already delivered may lead to suspension. Contact founder@autoconnecto.in before disputing a charge so we can help.',
+        body: 'Paid checkouts collect acceptance of Terms, Privacy, and these no-refunds rules where enabled on the payment page. Chargebacks for services already delivered may lead to suspension. Contact founder@autoconnecto.in before disputing a charge.',
       },
       {
         heading: 'Contact',
