@@ -116,6 +116,10 @@ export default function LicencesPortalPage() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [awaitingPay, setAwaitingPay] = useState(false);
+  const [catalogStatus, setCatalogStatus] = useState<
+    'idle' | 'loading' | 'ready' | 'error'
+  >('idle');
+  const [catalogError, setCatalogError] = useState('');
 
   const selected = useMemo(
     () => licences.find((l) => l.licenceId === selectedId) || null,
@@ -275,19 +279,25 @@ export default function LicencesPortalPage() {
   }
 
   async function loadPublicCatalog() {
+    setCatalogStatus('loading');
+    setCatalogError('');
     try {
       const [c, a] = await Promise.all([
         api<CataloguePlan[]>('/api/licence-portal/catalog'),
         api<InstallAssets>('/api/licence-portal/install-assets'),
       ]);
-      setCatalog(c);
-      setInstall(a);
-      if (!qpHasPlan() && c[0]) {
+      setCatalog(Array.isArray(c) ? c : []);
+      setInstall(a || null);
+      if (!qpHasPlan() && Array.isArray(c) && c[0]) {
         const startup = c.find((p) => p.planId === 'startup_onprem');
         setPlanId(startup?.planId || c[0].planId);
       }
+      setCatalogStatus('ready');
     } catch (err: any) {
-      setError(err?.message || 'Could not load catalogue');
+      setCatalogStatus('error');
+      setCatalogError(err?.message || 'Could not load catalogue');
+      // Keep page usable for sign-in; do not wipe a prior successful load.
+      if (!catalog.length) setError(err?.message || 'Could not load catalogue');
     }
   }
 
@@ -540,6 +550,116 @@ export default function LicencesPortalPage() {
           </p>
         ) : null}
         {error ? <p className="mb-4 text-sm text-red-400">{error}</p> : null}
+
+        <section
+          className="rounded-xl border border-slate-700 bg-slate-900/60 p-4 space-y-3 mb-6"
+          aria-busy={catalogStatus === 'loading'}
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-medium">On-prem catalogue</h2>
+              <p className="text-xs text-slate-400 mt-1">
+                Public list of Connected licence plans and the current package.
+                Sign in below to buy, reveal a key, or download My version.
+              </p>
+            </div>
+            {catalogStatus === 'error' ? (
+              <button
+                type="button"
+                className="text-sm text-sky-400 underline"
+                onClick={() => void loadPublicCatalog()}
+              >
+                Retry
+              </button>
+            ) : null}
+          </div>
+          {catalogStatus === 'loading' || catalogStatus === 'idle' ? (
+            <p className="text-sm text-slate-400">Loading catalogue…</p>
+          ) : null}
+          {catalogStatus === 'error' ? (
+            <p className="text-sm text-red-400">
+              {catalogError ||
+                'Catalogue unavailable. You can still sign in; retry when the API is up.'}
+            </p>
+          ) : null}
+          {catalogStatus === 'ready' && catalog.length === 0 ? (
+            <p className="text-sm text-slate-400">
+              No on-prem plans are published yet.
+            </p>
+          ) : null}
+          {catalog.length > 0 ? (
+            <ul className="grid gap-2 sm:grid-cols-2 text-sm">
+              {catalog.map((p) => (
+                <li
+                  key={p.planId}
+                  className="rounded-lg border border-slate-700 bg-slate-950/50 px-3 py-2"
+                >
+                  <div className="font-medium text-slate-100">
+                    {p.displayName || p.planId}
+                  </div>
+                  <div className="text-xs text-slate-400 mt-1">
+                    {p.dpsIncluded ?? '—'} DP/s · {p.deviceLimit ?? '—'} devices
+                    {p.selfServe ? ' · self-serve' : ' · quote'}
+                    {p.priceMonthlyInr != null
+                      ? ` · ${inr(p.priceMonthlyInr)}/mo`
+                      : ''}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {install ? (
+            <div className="border-t border-slate-700 pt-3 space-y-2 text-sm">
+              <h3 className="font-medium text-slate-200">Latest package</h3>
+              <p className="text-slate-400 text-xs">
+                {(install.activateNote ||
+                  'Install on your server after you buy a licence and reveal the key.') +
+                  ''}
+              </p>
+              {install.latestPackageUrl || install.packageUrl ? (
+                <p>
+                  Latest
+                  {install.packageVersion
+                    ? ` (${install.packageVersion})`
+                    : ''}
+                  :{' '}
+                  <a
+                    className="text-sky-400 underline"
+                    href={
+                      install.latestPackageUrl || install.packageUrl || '#'
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Download
+                  </a>
+                </p>
+              ) : (
+                <p className="text-slate-500 text-xs">
+                  Latest package appears after Autoconnecto publishes a GitHub
+                  Release for this channel.
+                </p>
+              )}
+              {install.docsUrl ? (
+                <p className="text-xs">
+                  Guide:{' '}
+                  <a
+                    className="text-sky-400 underline"
+                    href={install.docsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {install.docsUrl}
+                  </a>
+                </p>
+              ) : null}
+            </div>
+          ) : catalogStatus === 'ready' ? (
+            <p className="text-xs text-slate-500">
+              Install assets are not published yet.
+            </p>
+          ) : null}
+        </section>
 
         {!session ? (
           <form

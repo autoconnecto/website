@@ -47,7 +47,8 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,css,md,json}\"",
     "serve": "next start",
     "type-check": "tsc --noEmit",
-    "test:dps-calculator": "node --test scripts/dps-calculator.test.mjs"
+    "test:dps-calculator": "node --test scripts/dps-calculator.test.mjs",
+    "test:hosted-plan-scale": "node --test scripts/hosted-plan-scale.test.mjs"
   },
   "dependencies": {
     "@dhiwise/component-tagger": "^1.0.15",

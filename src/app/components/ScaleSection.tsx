@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import Icon from '@/components/ui/AppIcon';
+import { hostedPlanDeviceScaleLabel } from '@/lib/plans';
 
 const FACTS = [
   {
@@ -12,8 +13,7 @@ const FACTS = [
   },
   {
     value: 'Hosted',
-    label:
-      'Public app at app.autoconnecto.in. Plans from Free (2 devices) to Enterprise (500). Larger fleets can be scaled.',
+    label: `Public app at app.autoconnecto.in. ${hostedPlanDeviceScaleLabel()}. Larger fleets can be scaled.`,
     icon: 'CloudIcon',
   },
   {

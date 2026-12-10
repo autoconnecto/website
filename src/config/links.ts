@@ -58,13 +58,17 @@ export const SDK_MODBUS_GATEWAY_URL =
 export const SDK_MQTT_BRIDGE_URL =
   "https://github.com/autoconnecto/autoconnecto-sdk/tree/main/examples/integrations/mqtt-bridge";
 
-/** Keep in step with autoconnecto-mobile package.json and the APK tag. */
+/**
+ * Keep in step with autoconnecto-mobile package.json and the APK tag.
+ * Tag-pinned download (not latest/download + versioned filename) so a newer
+ * GitHub "latest" cannot 404 the labeled APK.
+ */
 export const MOBILE_APP_VERSION = "2.0.1";
 
 /** Latest mobile release notes (GitHub redirects to newest tag). */
 export const MOBILE_APP_RELEASES_URL =
   "https://github.com/autoconnecto/autoconnecto-mobile/releases/latest";
 
-/** Versioned APK so the downloaded file name shows the release. */
+/** Versioned APK — tag-pinned so the label and asset always match. */
 export const MOBILE_APP_DOWNLOAD_URL =
-  `https://github.com/autoconnecto/autoconnecto-mobile/releases/latest/download/autoconnecto-mobile-v${MOBILE_APP_VERSION}.apk`;
+  `https://github.com/autoconnecto/autoconnecto-mobile/releases/download/v${MOBILE_APP_VERSION}/autoconnecto-mobile-v${MOBILE_APP_VERSION}.apk`;

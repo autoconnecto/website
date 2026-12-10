@@ -129,10 +129,22 @@ export function publicPlanDescription(plan: PublicPlan): string | null {
   );
 }
 
+/**
+ * Catalogue anchors for marketing copy (must match PricingExplorer / API free +
+ * enterprise caps). Prefer these over hard-coded “2 devices / 500” strings.
+ */
+export const HOSTED_FREE_DEVICE_CAP = 25;
+export const HOSTED_ENTERPRISE_DEVICE_LABEL = "5,000+";
+
+/** One-line hosted scale blurb for homepage / product sections. */
+export function hostedPlanDeviceScaleLabel(): string {
+  return `Plans from Free (${HOSTED_FREE_DEVICE_CAP} devices) to Enterprise (${HOSTED_ENTERPRISE_DEVICE_LABEL})`;
+}
+
 export function formatDeviceCap(plan: PublicPlan): string {
   const id = normalizePlanId(plan.plan_id);
   const n = toNullableNumber(plan.max_devices);
-  if (id === "enterprise") return "5,000+";
+  if (id === "enterprise") return HOSTED_ENTERPRISE_DEVICE_LABEL;
   if (id === "enterprise_onprem") return "50,000+";
   if (n == null) return "By quote";
   return fmtLimit(n);

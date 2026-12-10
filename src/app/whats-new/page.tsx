@@ -50,6 +50,22 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform + public site — 10 Dec 2026 — UX audit fixes (AIC 2.0.20)
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Check connectivity keeps the device token masked in URLs and sample
+            commands until you tap Show (Copy still pastes the full secret).
+            Android APK download links are tag-pinned to the labeled version so
+            a newer GitHub &quot;latest&quot; cannot 404 them. Homepage scale
+            copy matches the catalogue (Free 25 devices → Enterprise 5,000+).
+            The licence portal shows the public on-prem catalogue and Latest
+            package while signed out. An empty dashboard has a primary{" "}
+            <strong className="text-foreground">Add Widget</strong> control.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform + public site — 10 Dec 2026 — Stronger Terms acceptance
           </h2>
           <p className="text-muted-foreground leading-relaxed">
