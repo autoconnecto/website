@@ -58,7 +58,9 @@ export default function WhatsNewPage() {
             , and consent that Autoconnecto may message you (email, SMS,
             WhatsApp, push, or other channels) for account, security, billing,
             support, and service notices. Optional alarm email stays a separate
-            preference. No money-back refund after payment — see{" "}
+            preference. Legal disputes are under Indian law in the courts at{" "}
+            <strong className="text-foreground">Jaipur, Rajasthan</strong>. No
+            money-back refund after payment — see{" "}
             <Link href="/refund" className="text-sky-400 underline">
               /refund
             </Link>

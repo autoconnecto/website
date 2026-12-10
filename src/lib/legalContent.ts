@@ -1,7 +1,7 @@
 export type LegalDocId = 'terms' | 'privacy' | 'refund';
 
 /** Keep in sync with frontend/src/legal/legalContent.ts LEGAL_DOCS_VERSION. */
-export const LEGAL_DOCS_VERSION = '2026-12-10.2';
+export const LEGAL_DOCS_VERSION = '2026-12-10.3';
 
 export const legalDocuments: Record<
   LegalDocId,
@@ -68,8 +68,8 @@ export const legalDocuments: Record<
         body: 'We are not liable for delay or failure caused by events beyond reasonable control, including internet or power failures, cyber-attacks, labour disputes, natural disasters, war, epidemic restrictions, or acts of government.',
       },
       {
-        heading: 'Governing law',
-        body: 'These Terms are governed by the laws of India. Courts at Jaipur, Rajasthan have exclusive jurisdiction, subject to mandatory consumer protections that cannot be waived.',
+        heading: 'Governing law and disputes',
+        body: 'These Terms are governed by the laws of India. Any legal dispute, claim, or proceeding arising out of or relating to these Terms, the Privacy Policy, the No Refunds & Cancellation rules, or the Service shall be subject to the exclusive jurisdiction of the competent courts at Jaipur, Rajasthan, India. You and Autoconnecto agree to that venue. This does not take away mandatory consumer protections under Indian law that cannot be waived.',
       },
       {
         heading: 'Contact',
