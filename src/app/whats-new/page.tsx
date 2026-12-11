@@ -50,6 +50,17 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 11 Dec 2026 — Platform Admin surface checks — Platform 2.0.23
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Platform Admin Surfaces checks the app, docs, and marketing site on
+            this same server. The app sidebar shows Platform v2.0.23, matching
+            the API.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 10 Dec 2026 — Owner CoAP + on-prem My version — Platform 2.0.23
           </h2>
           <p className="text-muted-foreground leading-relaxed">
