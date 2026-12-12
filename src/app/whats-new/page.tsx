@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform + public site — 12 Dec 2026 — Plans clarity + Login-as smoke —
+            Platform 2.0.25
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Business On-Prem shows list prices again. Licence Portal Pay stays
+            Startup/SME; Business+ is Request quote. Enterprise stays quote-only.
+            Only Scale On-Prem yearly is offline for the payment-provider cart
+            limit. Login-as sessions stay signed in. Demo-smoke headless checks
+            run on AIC (Pass/Fail, not silent Skip).
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform + public site — 12 Dec 2026 — Commercial corrections — Platform 2.0.24
           </h2>
           <p className="text-muted-foreground leading-relaxed">
