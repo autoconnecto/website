@@ -54,9 +54,12 @@ export default function WhatsNewPage() {
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             Free daily stored-key cap is 172,800 (custom Free caps unchanged).
-            Business On-Prem is quote only for monthly and yearly. Lite does not
-            offer Insight. Mobile hub and Android APK stay on the tag-pinned
-            v2.0.1 download.
+            Lite does not offer Insight. Business On-Prem keeps published list
+            prices; Licence Portal Pay stays Startup/SME self-serve (Business+ =
+            Request quote). Enterprise remains quote-only with no list price.
+            Scale On-Prem yearly stays offline for the payment-provider cart
+            limit. Mobile hub and Android APK stay on the tag-pinned v2.0.1
+            download.
           </p>
         </section>
 

@@ -35,7 +35,7 @@ async function main() {
     enterprise: { m: null, y: null, o: null, i: null },
     startup_onprem: { m: 89, y: 890, o: null, i: 39 },
     sme_onprem: { m: 269, y: 2690, o: null, i: 79 },
-    business_onprem: { m: null, y: null, o: null, i: 139 },
+    business_onprem: { m: 449, y: 4490, o: null, i: 139 },
     scale_onprem: { m: 1299, y: null, o: null, i: 309 },
     enterprise_onprem: { m: null, y: null, o: null, i: null },
     forever: { m: null, y: null, o: 4599, i: null },

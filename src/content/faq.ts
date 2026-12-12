@@ -134,7 +134,7 @@ export const faqSections: FaqSection[] = [
       {
         question: 'Do you offer yearly billing?',
         answer:
-          'Yes for most catalogue plans. If a yearly SKU is incomplete online, Upgrade for that period stays disabled; monthly for the same plan still works. Scale On-Prem yearly may be unavailable when it exceeds the single-cart limit — monthly remains available.',
+          'Yes for most catalogue plans. Hosted Business is self-serve. Enterprise tiers are quote only (no published list). Business and Scale On-Prem show list prices; Licence Portal Pay is Startup/SME self-serve, and Business+ is Request quote. If a yearly SKU is incomplete online, Upgrade for that period stays disabled; monthly for the same plan still works. Scale On-Prem yearly may be unavailable when it exceeds the single-cart limit — monthly remains listed.',
       },
       {
         question: 'What is Insight?',
