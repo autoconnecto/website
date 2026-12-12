@@ -50,6 +50,18 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform + public site — 12 Dec 2026 — Commercial corrections — Platform 2.0.24
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Free daily stored-key cap is 172,800 (custom Free caps unchanged).
+            Business On-Prem is quote only for monthly and yearly. Lite does not
+            offer Insight. Mobile hub and Android APK stay on the tag-pinned
+            v2.0.1 download.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 11 Dec 2026 — Platform Admin surface checks — Platform 2.0.23
           </h2>
           <p className="text-muted-foreground leading-relaxed">

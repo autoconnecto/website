@@ -29,7 +29,11 @@ export function isFreePlan(plan: PublicPlan): boolean {
 export function isQuoteOnly(plan: PublicPlan): boolean {
   if (plan.is_quote_only === true) return true;
   const id = normalizePlanId(plan.plan_id);
-  return id === "enterprise" || id === "enterprise_onprem" || id === "forever";
+  return id === "enterprise" || id === "enterprise_onprem" || id === "forever" || id === "business_onprem";
+}
+
+export function insightUnavailable(plan: PublicPlan): boolean {
+  return ["free", "lite"].includes(normalizePlanId(plan.plan_id));
 }
 
 export function isPaidPlan(plan: PublicPlan): boolean {
@@ -89,23 +93,24 @@ export function planAmountsForCurrency(
   onetime: number | null;
   insight: number | null;
 } {
+  const businessQuote = normalizePlanId(plan.plan_id) === "business_onprem";
   if (currency === "INR") {
     return {
-      monthly: toNullableNumber(plan.price_monthly_inr),
-      yearly: toNullableNumber(plan.price_yearly_inr),
-      onetime: toNullableNumber(plan.price_onetime_inr),
-      insight: toNullableNumber(plan.insight_price_inr_month),
+      monthly: businessQuote ? null : toNullableNumber(plan.price_monthly_inr),
+      yearly: businessQuote ? null : toNullableNumber(plan.price_yearly_inr),
+      onetime: businessQuote ? null : toNullableNumber(plan.price_onetime_inr),
+      insight: insightUnavailable(plan) ? null : toNullableNumber(plan.insight_price_inr_month),
     };
   }
   const fb = usdFallback(plan.plan_id);
   return {
     monthly:
-      toNullableNumber(plan.price_monthly_usd) ?? fb?.monthly ?? null,
-    yearly: toNullableNumber(plan.price_yearly_usd) ?? fb?.yearly ?? null,
+      businessQuote ? null : toNullableNumber(plan.price_monthly_usd) ?? fb?.monthly ?? null,
+    yearly: businessQuote ? null : toNullableNumber(plan.price_yearly_usd) ?? fb?.yearly ?? null,
     onetime:
-      toNullableNumber(plan.price_onetime_usd) ?? fb?.onetime ?? null,
+      businessQuote ? null : toNullableNumber(plan.price_onetime_usd) ?? fb?.onetime ?? null,
     insight:
-      toNullableNumber(plan.insight_price_usd_month) ??
+      insightUnavailable(plan) ? null : toNullableNumber(plan.insight_price_usd_month) ??
       fb?.insightMonthly ??
       null,
   };
@@ -170,6 +175,7 @@ export function formatYearlyCell(
 ): string {
   const { yearly } = planAmountsForCurrency(plan, currency);
   if (isFreePlan(plan)) return formatMoney(0, currency);
+  if (normalizePlanId(plan.plan_id) === "business_onprem") return "Quote";
   if (yearly != null && yearly > 0) return formatMoney(yearly, currency);
   if (isQuoteOnly(plan)) return "—";
   return "—";

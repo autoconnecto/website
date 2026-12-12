@@ -90,10 +90,11 @@ Industrial IoT, energy and utilities, logistics and field assets, OEMs and syste
 
 ## Pricing (INR) — Autoconnecto IoT platform
 
-Updated: 2026-12-09 (Asia/Calcutta ship calendar; table from live API).
+Updated: 2026-12-12 (Asia/Calcutta ship calendar; table from live API).
 Hosted ladder: Free ₹0 (2 DP/s) → Lite ₹999/mo (4 DP/s) → Maker ₹3299/mo (8 DP/s) → Startup ₹9999/mo (40 DP/s) → SME ₹26999/mo (200 DP/s) → Business ₹49999/mo (400 DP/s) → Enterprise ₹0 (401 DP/s).
-All prices in Indian Rupees, excluding GST. Hosted or on your servers. Billed monthly or yearly (self-serve). See https://www.autoconnecto.in/plans.json for machine-readable data.
+All prices in Indian Rupees, excluding GST. Hosted or on your servers. Eligible plans are billed monthly or yearly; Business On-Prem is quote-only. See https://www.autoconnecto.in/plans.json for machine-readable data.
 Limits are sustained DP/s (1-hour rolling average) and device count — not a monthly DP bucket. Short bursts OK; all-day over-rate is throttled (never auto-billed). Hosted Maker–Business can add +2 DP/s packs (₹349/mo each, up to 400 DP/s total).
+Free also has a daily limit of 172,800 data points.
 Steady monthly volume (translation only): DP/s × 2,592,000 seconds (30-day month) if you send flat 24/7. Example: Lite 4 DP/s ≈ 10.4M DP/mo; Maker 8 DP/s ≈ 20.7M DP/mo. That figure is not the quota.
 Insight analytics is an optional paid add-on on Maker and above — never included free. Free and Lite have no Insight.
 
@@ -101,8 +102,8 @@ Insight analytics is an optional paid add-on on Maker and above — never includ
 
 | Plan | Kind | Monthly INR | Yearly INR | One-time INR | DP/s | Devices | Retention | White-label | Insight / mo |
 |------|------|-------------|------------|--------------|------|---------|-----------|-------------|--------------|
-| Free | hosted | 0 | 0 | — | 2 | 25 | 60 days | No | — |
-| Lite | hosted | 999 | 9990 | — | 4 | 50 | 90 days | No | — |
+| Free | hosted | 0 | 0 | — | 2 | 25 | 60 days | No | Not available |
+| Lite | hosted | 999 | 9990 | — | 4 | 50 | 90 days | No | Not available |
 | Maker | hosted | 3299 | 32990 | — | 8 | 100 | 90 days | No | 999 |
 | Startup | hosted | 9999 | 99990 | — | 40 | 250 | 274 days | Yes | 2999 |
 | SME | hosted | 26999 | 269990 | — | 200 | 1000 | 548 days | Yes | 5999 |
@@ -110,7 +111,7 @@ Insight analytics is an optional paid add-on on Maker and above — never includ
 | Enterprise | hosted | — | — | — | 401 | 5000 | 731 days | Yes | — |
 | Startup On-Prem | onprem | 6499 | 64990 | — | 40 | 500 | Your storage | Yes | 2999 |
 | SME On-Prem | onprem | 19999 | 199990 | — | 200 | 2500 | Your storage | Yes | 5999 |
-| Business On-Prem | onprem | 33999 | 339990 | — | 400 | 5000 | Your storage | Yes | 10499 |
+| Business On-Prem | onprem | Quote | Quote | — | 400 | 5000 | Your storage | Yes | — |
 | Scale On-Prem | onprem | 99999 | 999990 | — | 1000 | 25000 | Your storage | Yes | 22999 |
 | Enterprise On-Prem | onprem | — | — | — | 1001 | 50000 | Your storage | Yes | — |
 | Forever licence | onprem | — | — | 349999 | 100 | 2500 | Your storage | Yes | — |

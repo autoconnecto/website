@@ -8,6 +8,7 @@ import {
   DOCS_URL,
   EDGE_OFFLINE_GATEWAY_DOCS_URL,
   MOBILE_APP_DOWNLOAD_URL,
+  MOBILE_APP_VERSION,
   SDK_INTEGRATIONS_URL,
   SDK_LINUX_SBC_EXAMPLES_URL,
   SDK_STM32_ARDUINO_GUIDE_URL,
@@ -81,7 +82,7 @@ const cards = [
   {
     title: 'Mobile app (Android APK)',
     description:
-      'Monitor live telemetry and manage alarms on the go. Download Android app v1.8.4 — same login and production API as the web app; alarm push when allowed.',
+      `Monitor live telemetry and manage alarms on the go. Download Android app v${MOBILE_APP_VERSION} — same login and production API as the web app; alarm push when allowed.`,
     href: MOBILE_APP_DOWNLOAD_URL,
     cta: 'Download latest APK',
     icon: 'DevicePhoneMobileIcon' as const,

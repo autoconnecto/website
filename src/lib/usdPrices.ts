@@ -42,8 +42,8 @@ export const USD_PLAN_FALLBACK: Record<
     insightMonthly: 79,
   },
   business_onprem: {
-    monthly: 449,
-    yearly: 4490,
+    monthly: null,
+    yearly: null,
     onetime: null,
     insightMonthly: 139,
   },

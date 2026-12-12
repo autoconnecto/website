@@ -4,6 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { applyPublicPlanPolicy } from "./public-plan-policy.mjs";
 
 const apiBase = (
   process.env.NEXT_PUBLIC_API_URL || "https://api.autoconnecto.in"
@@ -34,7 +35,7 @@ async function main() {
     enterprise: { m: null, y: null, o: null, i: null },
     startup_onprem: { m: 89, y: 890, o: null, i: 39 },
     sme_onprem: { m: 269, y: 2690, o: null, i: 79 },
-    business_onprem: { m: 449, y: 4490, o: null, i: 139 },
+    business_onprem: { m: null, y: null, o: null, i: 139 },
     scale_onprem: { m: 1299, y: null, o: null, i: 309 },
     enterprise_onprem: { m: null, y: null, o: null, i: null },
     forever: { m: null, y: null, o: 4599, i: null },
@@ -49,7 +50,7 @@ async function main() {
     if (row.insight_price_usd_month == null) row.insight_price_usd_month = fb.i;
   }
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, JSON.stringify(data, null, 2), "utf8");
+  fs.writeFileSync(outFile, JSON.stringify(applyPublicPlanPolicy(data), null, 2), "utf8");
   console.log(`[fetch-public-plans] wrote ${data.length} plans → public/plans.json`);
 }
 
@@ -58,6 +59,9 @@ main().catch((err) => {
     console.warn(
       `[fetch-public-plans] API failed (${err.message}); keeping existing public/plans.json`
     );
+    const plans = JSON.parse(fs.readFileSync(outFile, "utf8"));
+    if (!Array.isArray(plans)) throw new Error("Existing plans.json is not an array");
+    fs.writeFileSync(outFile, JSON.stringify(applyPublicPlanPolicy(plans), null, 2), "utf8");
     process.exit(0);
   }
   console.error(`[fetch-public-plans] ${err.message}`);

@@ -72,7 +72,7 @@ export const faqSections: FaqSection[] = [
       {
         question: 'Is there a free plan?',
         answer:
-          'Yes. Open app.autoconnecto.in, sign up with email verification, and start on Free (2 DP/s, 25 devices, 60-day data). After signup you land on Get started. On-prem licences are sold separately on the licence portal.',
+          'Yes. Open app.autoconnecto.in, sign up with email verification, and start on Free (2 DP/s, 172,800 data points per day, 25 devices, 60-day data). After signup you land on Get started. On-prem licences are sold separately on the licence portal.',
         href: 'https://app.autoconnecto.in/signup',
         linkLabel: 'Sign up',
       },

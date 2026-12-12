@@ -26,6 +26,9 @@ export function buildPricingJsonLd(
     if (isFreePlan(plan)) {
       return { ...base, price: "0" };
     }
+    if (plan.plan_id.trim().toLowerCase() === "business_onprem") {
+      return { ...base, description: publicPlanDescription(plan) || "Custom quote — contact Autoconnecto sales." };
+    }
     if (onetime != null && onetime > 0 && monthly == null) {
       return { ...base, price: String(onetime) };
     }
@@ -52,6 +55,7 @@ export function buildPricingJsonLd(
   const numericPrices = plans
     .map((plan) => {
       if (isFreePlan(plan)) return 0;
+      if (plan.plan_id.trim().toLowerCase() === "business_onprem") return null;
       const monthly = toNullableNumber(plan.price_monthly_inr);
       if (monthly != null && monthly > 0) return monthly;
       const onetime = toNullableNumber(plan.price_onetime_inr);

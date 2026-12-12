@@ -17,12 +17,13 @@ export function generateStaticParams() {
   return listSolutionSlugs().map((slug) => ({ slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const solution = getSolutionBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const solution = getSolutionBySlug(slug);
   if (!solution) {
     return { title: 'Solution not found — Autoconnecto' };
   }
@@ -40,12 +41,13 @@ export function generateMetadata({
   };
 }
 
-export default function SolutionDetailPage({
+export default async function SolutionDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const solution = getSolutionBySlug(params.slug);
+  const { slug } = await params;
+  const solution = getSolutionBySlug(slug);
   if (!solution) notFound();
 
   const jsonLd = buildSolutionProductJsonLd(solution, baseUrl);

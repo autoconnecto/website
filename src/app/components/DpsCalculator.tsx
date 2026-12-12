@@ -143,8 +143,10 @@ export default function DpsCalculator({ plans }: { plans: PublicPlan[] }) {
 
       <p className="mt-4 text-xs text-muted-foreground leading-relaxed max-w-3xl">
         Free example: 2 DP/s and burst 100. Sending 150 keys in one second is
-        refused; 100 once is OK; 100 every second only lasts until the hour
-        budget (~7,200 points) is used. Docs:{" "}
+        refused; 100 once is OK when the hour and daily budgets have room; 100
+        every second only lasts until a budget is used up (the hour budget is
+        ~7,200 points).
+        Free also has a daily limit of 172,800 data points. Docs:{" "}
         <a
           href="https://docs.autoconnecto.in/about/pricing.html#how-limits-work"
           className="text-primary hover:underline"

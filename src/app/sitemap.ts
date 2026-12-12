@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/plans.json`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
     { url: `${base}/llms.txt`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
     { url: withSlash('/whats-new'), lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: withSlash('/mobile'), lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: withSlash('/support'), lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: withSlash('/export-your-data'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: withSlash('/privacy'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },

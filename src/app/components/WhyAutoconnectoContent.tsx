@@ -21,7 +21,7 @@ const PILLARS = [
   },
   {
     title: 'Clear DP/s + burst metering',
-    body: 'Two public meters on every plan: sustained DP/s (1-hour rolling average) and burst (max points in one second). Free example: 150 keys/s refused, 100 once OK. Pricing shows both numbers plus a DP/s calculator. Never auto-billed. Hosted Maker–Business can add +2 DP/s packs.',
+    body: 'Plans show sustained DP/s (1-hour rolling average) and burst (max points in one second). Free also has a daily limit of 172,800 data points. Pricing includes a DP/s calculator. Never auto-billed. Hosted Maker–Business can add +2 DP/s packs.',
     href: DOCS_PRICING_URL,
     linkLabel: 'How limits work',
   },

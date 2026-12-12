@@ -17,6 +17,7 @@ import {
   formatYearlyCell,
   fmtLimit,
   isFreePlan,
+  insightUnavailable,
   isQuoteOnly,
   planAmountsForCurrency,
   planDisplayName,
@@ -116,7 +117,7 @@ function PlanFeature({
   );
 }
 
-function PlanCard({
+export function PlanCard({
   plan,
   kind,
   period,
@@ -293,11 +294,11 @@ function PlanCard({
         <PlanFeature
           label="Insight analytics"
           value={
-            insight != null && insight > 0
+            insightUnavailable(plan)
+              ? "Not available"
+              : insight != null && insight > 0
               ? `Add-on ${formatMoney(insight, currency)} / mo`
-              : free
-                ? "Not available"
-                : "In the quote"
+              : "In the quote"
           }
         />
       </ul>
@@ -317,7 +318,7 @@ function PlanCard({
   );
 }
 
-function ComparisonTable({
+export function ComparisonTable({
   plans,
   kind,
   currency,
@@ -405,11 +406,11 @@ function ComparisonTable({
                     {formatRetention(plan.retention_days, kind)}
                   </td>
                   <td className="px-4 py-3">
-                    {insight != null && insight > 0
+                    {insightUnavailable(plan)
+                      ? "Not available"
+                      : insight != null && insight > 0
                       ? formatMoney(insight, currency)
-                      : isFreePlan(plan)
-                        ? "—"
-                        : "Quote"}
+                      : "Quote"}
                   </td>
                 </tr>
               );
@@ -450,7 +451,7 @@ function AddOns({ currency }: { currency: BillingCurrency }) {
           {
             title: "Insight analytics",
             price: insightFrom,
-            body: "Opt-in on Maker and above. Price follows the plan. Not available on Free. Never auto-enabled.",
+            body: "Opt-in on Maker and above. Price follows the plan. Not available on Free or Lite. Never auto-enabled.",
           },
           {
             title: "Android lock-screen push",
@@ -680,12 +681,13 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
             id="free-meter-example"
             className="font-display text-xl font-bold text-foreground mb-3"
           >
-            Free plan: how the two meters work
+            Free plan: how the limits work
           </h2>
           <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
             Free is <strong className="text-foreground">2 DP/s</strong> sustained and{" "}
             <strong className="text-foreground">burst 100</strong> (max points in one
-            second). Burst is not an all-day rate.
+            second). The daily limit is <strong className="text-foreground">172,800 data points</strong>.
+            Burst is not an all-day rate.
           </p>
           <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
             <li>
@@ -693,12 +695,13 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
               refused (burst).
             </li>
             <li>
-              <strong className="text-foreground">100</strong> keys once → accepted.
+              <strong className="text-foreground">100</strong> keys once → accepted when
+              the hour and daily budgets have room.
             </li>
             <li>
               Keep sending <strong className="text-foreground">100 every second</strong>{" "}
-              → about one minute, then refused by the 2 DP/s hour budget (7,200
-              points/hour).
+              → at most about one minute before the 2 DP/s hour budget (7,200
+              points/hour) is used, or less if a budget is already partly used.
             </li>
             <li>
               Steady <strong className="text-foreground">~2</strong> points/sec all day
@@ -715,7 +718,8 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
             <strong className="text-foreground">DP/s</strong> (1-hour rolling average)
             and <strong className="text-foreground">burst</strong> (max points in one
             second, shown on each card). Over either → clear 429 message; never
-            auto-billed. Need more sustained rate on hosted Maker–Business? Buy{" "}
+            auto-billed. Free also has a daily limit of 172,800 data points.
+            Need more sustained rate on hosted Maker–Business? Buy{" "}
             <strong className="text-foreground">+2 DP/s</strong> packs (₹349 / mo each,
             stackable up to 400 DP/s total). The ≈ DP/mo line on each card is only “if you
             ran flat 24/7 at that DP/s for 30 days.”

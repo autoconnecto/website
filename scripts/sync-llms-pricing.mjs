@@ -4,6 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { applyPublicPlanPolicy } from "./public-plan-policy.mjs";
 
 const root = process.cwd();
 const plansFile = path.resolve(root, "public", "plans.json");
@@ -59,8 +60,9 @@ function buildPricingSection(plans) {
     "",
     `Updated: ${updated} (Asia/Calcutta ship calendar; table from live API).`,
     `Hosted ladder: ${ladder}.`,
-    "All prices in Indian Rupees, excluding GST. Hosted or on your servers. Billed monthly or yearly (self-serve). See https://www.autoconnecto.in/plans.json for machine-readable data.",
+    "All prices in Indian Rupees, excluding GST. Hosted or on your servers. Eligible plans are billed monthly or yearly; Business On-Prem is quote-only. See https://www.autoconnecto.in/plans.json for machine-readable data.",
     "Limits are sustained DP/s (1-hour rolling average) and device count — not a monthly DP bucket. Short bursts OK; all-day over-rate is throttled (never auto-billed). Hosted Maker–Business can add +2 DP/s packs (₹349/mo each, up to 400 DP/s total).",
+    "Free also has a daily limit of 172,800 data points.",
     "Steady monthly volume (translation only): DP/s × 2,592,000 seconds (30-day month) if you send flat 24/7. Example: Lite 4 DP/s ≈ 10.4M DP/mo; Maker 8 DP/s ≈ 20.7M DP/mo. That figure is not the quota.",
     "Insight analytics is an optional paid add-on on Maker and above — never included free. Free and Lite have no Insight.",
     "",
@@ -73,7 +75,12 @@ function buildPricingSection(plans) {
   const rows = sorted.map((plan) => {
     const name = plan.display_name || plan.plan_id || "Plan";
     const kind = planKind(plan);
-    return `| ${name} | ${kind} | ${formatInr(plan.price_monthly_inr)} | ${formatInr(plan.price_yearly_inr)} | ${formatInr(plan.price_onetime_inr)} | ${formatInr(plan.dps_included)} | ${formatInr(plan.max_devices)} | ${formatRetention(plan.retention_days, kind)} | ${formatYesNo(plan.whitelabel_enabled)} | ${formatInr(plan.insight_price_inr_month)} |`;
+    const businessQuote = String(plan.plan_id || "").toLowerCase() === "business_onprem";
+    const noInsight = ["free", "lite"].includes(String(plan.plan_id || "").toLowerCase());
+    const monthly = businessQuote ? "Quote" : formatInr(plan.price_monthly_inr);
+    const yearly = businessQuote ? "Quote" : formatInr(plan.price_yearly_inr);
+    const insight = noInsight ? "Not available" : formatInr(plan.insight_price_inr_month);
+    return `| ${name} | ${kind} | ${monthly} | ${yearly} | ${formatInr(plan.price_onetime_inr)} | ${formatInr(plan.dps_included)} | ${formatInr(plan.max_devices)} | ${formatRetention(plan.retention_days, kind)} | ${formatYesNo(plan.whitelabel_enabled)} | ${insight} |`;
   });
 
   const summaries = sorted
@@ -99,7 +106,7 @@ function main() {
     process.exit(1);
   }
 
-  const pricingBlock = buildPricingSection(plans);
+  const pricingBlock = buildPricingSection(applyPublicPlanPolicy(plans));
 
   let llms = fs.existsSync(llmsFile)
     ? fs.readFileSync(llmsFile, "utf8")
