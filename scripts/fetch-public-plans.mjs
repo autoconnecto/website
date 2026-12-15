@@ -55,9 +55,12 @@ async function main() {
 }
 
 main().catch((err) => {
-  if (fs.existsSync(outFile)) {
+  const allowStale =
+    process.env.PLANS_FETCH_ALLOW_STALE === "1" ||
+    process.env.PLANS_FETCH_ALLOW_STALE === "true";
+  if (allowStale && fs.existsSync(outFile)) {
     console.warn(
-      `[fetch-public-plans] API failed (${err.message}); keeping existing public/plans.json`
+      `[fetch-public-plans] API failed (${err.message}); PLANS_FETCH_ALLOW_STALE — refreshing policy on existing public/plans.json only`
     );
     const plans = JSON.parse(fs.readFileSync(outFile, "utf8"));
     if (!Array.isArray(plans)) throw new Error("Existing plans.json is not an array");
@@ -65,5 +68,8 @@ main().catch((err) => {
     process.exit(0);
   }
   console.error(`[fetch-public-plans] ${err.message}`);
+  console.error(
+    "[fetch-public-plans] Refusing stale plans.json. Set PLANS_FETCH_ALLOW_STALE=1 only for offline dev."
+  );
   process.exit(1);
 });

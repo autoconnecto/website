@@ -19,6 +19,7 @@ import {
   isFreePlan,
   insightUnavailable,
   isQuoteOnly,
+  normalizePlanId,
   planAmountsForCurrency,
   planDisplayName,
   planSignupUrl,
@@ -505,6 +506,23 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
   const visible = useMemo(() => filterPlansByKind(plans, kind), [plans, kind]);
   const taxShort = currency === "USD" ? "excl. tax" : "ex-GST";
 
+  const planById = useMemo(() => {
+    const map = new Map<string, PublicPlan>();
+    for (const plan of plans) {
+      map.set(normalizePlanId(plan.plan_id), plan);
+    }
+    return map;
+  }, [plans]);
+
+  const workedExampleMonthly = (planId: string) => {
+    const plan = planById.get(planId);
+    if (!plan) return "—";
+    const amounts = planAmountsForCurrency(plan, currency);
+    const monthly = amounts.monthly;
+    if (monthly == null) return isQuoteOnly(plan) ? "By quote" : "—";
+    return `${formatMoney(monthly, currency)} / mo`;
+  };
+
   return (
     <div className="relative pt-28 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -616,31 +634,30 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
                   <td className="px-4 py-3">1,000 × 1 key / 5 s</td>
                   <td className="px-4 py-3 font-medium">200</td>
                   <td className="px-4 py-3">
-                    SME · {currency === "USD" ? "$359" : "₹26,999"} / mo
+                    SME · {workedExampleMonthly("sme")}
                   </td>
                   <td className="px-4 py-3">
-                    SME On-Prem · {currency === "USD" ? "$269" : "₹19,999"} / mo
+                    SME On-Prem · {workedExampleMonthly("sme_onprem")}
                   </td>
                 </tr>
                 <tr className="border-b border-border/40">
                   <td className="px-4 py-3">1,000 × 2 keys / 5 s</td>
                   <td className="px-4 py-3 font-medium">400</td>
                   <td className="px-4 py-3">
-                    Business · {currency === "USD" ? "$659" : "₹49,999"} / mo
+                    Business · {workedExampleMonthly("business")}
                   </td>
                   <td className="px-4 py-3">
-                    Business On-Prem · {currency === "USD" ? "$449" : "₹33,999"}{" "}
-                    / mo
+                    Business On-Prem · {workedExampleMonthly("business_onprem")}
                   </td>
                 </tr>
                 <tr className="border-b border-border/40">
                   <td className="px-4 py-3">2 readings as one combined key / 5 s</td>
                   <td className="px-4 py-3 font-medium">200</td>
                   <td className="px-4 py-3">
-                    SME · {currency === "USD" ? "$359" : "₹26,999"} / mo
+                    SME · {workedExampleMonthly("sme")}
                   </td>
                   <td className="px-4 py-3">
-                    SME On-Prem · {currency === "USD" ? "$269" : "₹19,999"} / mo
+                    SME On-Prem · {workedExampleMonthly("sme_onprem")}
                   </td>
                 </tr>
                 <tr>
