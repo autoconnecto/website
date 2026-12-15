@@ -50,6 +50,21 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform + public site — 15 Dec 2026 — Plan catalogue Admin + quote-only
+            display — Platform 2.0.26
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Platform Admin can edit plan INR/USD catalogue fields and the
+            quote-only flag. Quote-only tiers show <strong>Quote only</strong> on
+            Pricing and in-app Upgrade (plan limits still visible); reference
+            amounts in Admin are internal only. Business On-Prem list prices
+            unchanged; marketing <code className="text-sm">plans.json</code>{' '}
+            is rebuilt from the API on release.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform + public site — 12 Dec 2026 — Plans clarity + Login-as smoke —
             Platform 2.0.25
           </h2>

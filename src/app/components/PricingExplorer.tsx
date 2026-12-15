@@ -181,10 +181,13 @@ export function PlanCard({
         </p>
       </>
     );
-  } else if (quote && monthly == null) {
+  } else if (quote) {
     priceBlock = (
       <p className="font-display text-3xl font-bold text-foreground tracking-tight">
-        Quote
+        Quote only
+        <span className="ml-2 text-base font-normal text-muted-foreground">
+          · limits below
+        </span>
       </p>
     );
   } else if (period === "yearly" && yearly != null && yearly > 0) {

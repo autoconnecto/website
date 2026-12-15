@@ -161,9 +161,9 @@ export function formatMonthlyCell(
   if (onetime != null && onetime > 0 && monthly == null) {
     return `${formatMoney(onetime, currency)} one-time`;
   }
-  if (isQuoteOnly(plan) && monthly == null) return "Quote";
+  if (isQuoteOnly(plan)) return "Quote only";
   if (monthly != null) return formatMoney(monthly, currency);
-  return "Quote";
+  return "—";
 }
 
 export function formatYearlyCell(
@@ -172,8 +172,8 @@ export function formatYearlyCell(
 ): string {
   const { yearly } = planAmountsForCurrency(plan, currency);
   if (isFreePlan(plan)) return formatMoney(0, currency);
+  if (isQuoteOnly(plan)) return "Quote only";
   if (yearly != null && yearly > 0) return formatMoney(yearly, currency);
-  if (isQuoteOnly(plan)) return "—";
   return "—";
 }
 
