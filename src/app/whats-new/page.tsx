@@ -50,6 +50,21 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 15 Dec 2026 — Analytics waves 2–5 + dashboard widgets —
+            Platform 2.0.29
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Add Analytics widgets on any dashboard (Fleet risk ranking, SPC
+            Nelson flags, Analytics forecast). Saved checks get folders; Metrics
+            &amp; reports adds tenant metrics and scheduled emails. Full Nelson
+            1–8, forecast residuals/accuracy, calculated-field reprocess, richer
+            CSV export. More Analytics packs software-validated. Qwen stays 3B;
+            Nest still owns numbers.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 15 Dec 2026 — Analytics depth + Qwen 3B — Platform 2.0.28
           </h2>
           <p className="text-muted-foreground leading-relaxed">
