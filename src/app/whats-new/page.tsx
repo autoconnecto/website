@@ -50,6 +50,18 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 15 Dec 2026 — Analytics depth + Qwen 3B — Platform 2.0.28
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Fleet risk adds max excursion; Fleet check runs SPC Nelson flags
+            (rules 1, 2, 5) and a calendar-day heatmap mode. Predictive shows
+            forecast-engine ready status. Calculated fields gain log/exp/sign/hypot.
+            Local Ask/guide model is Qwen2.5-3B (telemetry numbers still Nest-only).
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 15 Dec 2026 — Analytics Predictive + Ask intent — Platform
             2.0.27
           </h2>
