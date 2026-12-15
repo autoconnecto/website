@@ -54,9 +54,12 @@ export default function WhatsNewPage() {
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             Analytics adds BI builders (histogram, box plot, multi-metric
-            compare, saved chart layouts) and trained hourly-seasonal baselines.
+            compare, saved chart layouts) and trained hourly-seasonal baselines,
+            plus dashboard widgets for distribution and baseline scores.
             Calculated fields reprocess up to 30 days, with scheduled jobs and
-            unit helpers to_c / to_f / scale.
+            unit helpers to_c / to_f / scale. Phase C Analytics packs are
+            software-validated on the shared hub path (hardware bench still
+            pending).
           </p>
         </section>
 
