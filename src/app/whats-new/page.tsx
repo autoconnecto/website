@@ -50,6 +50,19 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 15 Dec 2026 — Analytics Predictive + Ask intent — Platform
+            2.0.27
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Predictive charts use the StatsForecast worker when healthy.
+            Analytics Ask can refine missing device type or reading via local
+            Qwen; numbers still come only from stored telemetry. Docs Ask the
+            guide is unchanged.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform + public site — 15 Dec 2026 — Plan catalogue Admin + quote-only
             display — Platform 2.0.26
           </h2>
