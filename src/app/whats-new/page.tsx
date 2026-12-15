@@ -50,6 +50,18 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 15 Dec 2026 — Analytics waves 6–8 — Platform 2.0.30
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Analytics adds BI builders (histogram, box plot, multi-metric
+            compare, saved chart layouts) and trained hourly-seasonal baselines.
+            Calculated fields reprocess up to 30 days, with scheduled jobs and
+            unit helpers to_c / to_f / scale.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 15 Dec 2026 — Analytics waves 2–5 + dashboard widgets —
             Platform 2.0.29
           </h2>
