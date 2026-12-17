@@ -50,6 +50,19 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 17 Dec 2026 — Ask the guide wait caution — Platform
+            2.0.30
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Documentation → Ask the guide now cautions that answers run on a
+            local server model and may take up to a minute. While it runs you
+            see Working — please wait (do not refresh). A slow answer is less
+            likely to show as unavailable.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 15 Dec 2026 — Analytics waves 6–8 — Platform 2.0.30
           </h2>
           <p className="text-muted-foreground leading-relaxed">
