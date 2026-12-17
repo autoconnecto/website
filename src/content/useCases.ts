@@ -241,7 +241,7 @@ export const USE_CASES: UseCasePage[] = [
       },
     ],
     links: [
-      { label: 'FuelFleet solution', href: '/solutions/fuel-fleet' },
+      { label: 'FuelFleet guide', href: 'https://docs.autoconnecto.in/solutions/fuel-fleet.html', external: true },
       { label: 'Alarms guide', href: 'https://docs.autoconnecto.in/guide/alarms.html', external: true },
       { label: 'Try the platform', href: 'https://app.autoconnecto.in/signup', external: true },
       { label: 'Pricing', href: '/pricing' },
@@ -280,7 +280,7 @@ export const USE_CASES: UseCasePage[] = [
       },
     ],
     links: [
-      { label: 'ColdChainFleet solution', href: '/solutions/cold-chain-fleet' },
+      { label: 'ColdChainFleet guide', href: 'https://docs.autoconnecto.in/solutions/cold-chain-fleet.html', external: true },
       { label: 'Dashboards guide', href: 'https://docs.autoconnecto.in/guide/dashboards.html', external: true },
       { label: 'Try the platform', href: 'https://app.autoconnecto.in/signup', external: true },
     ],
@@ -318,7 +318,7 @@ export const USE_CASES: UseCasePage[] = [
     ],
     links: [
       { label: 'Shared attributes use case', href: '/shared-attributes' },
-      { label: 'Site tracking solution', href: '/solutions/site-tracking-fleet' },
+      { label: 'Geofenced lockout use case', href: '/geofenced-equipment-lockout' },
       { label: 'Try the platform', href: 'https://app.autoconnecto.in/signup', external: true },
     ],
   },
@@ -392,7 +392,7 @@ export const USE_CASES: UseCasePage[] = [
       },
     ],
     links: [
-      { label: 'WaterFleet solution', href: '/solutions/water-fleet' },
+      { label: 'WaterFleet guide', href: 'https://docs.autoconnecto.in/solutions/water-fleet.html', external: true },
       { label: 'Telemetry guide', href: 'https://docs.autoconnecto.in/guide/telemetry-and-attributes.html', external: true },
       { label: 'Try the platform', href: 'https://app.autoconnecto.in/signup', external: true },
     ],
