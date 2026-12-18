@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 18 Dec 2026 — Profile / rule-engine JSON copy — Platform
+            2.0.30
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Device profile and rule-engine Export/Import refuse the wrong file
+            kind, carry a round-trip note (and rule-engine name hint on
+            profiles), and guide re-attach / secrets / Start after import. Docs
+            add a Copy profiles and rule engines checklist for SI and OEM
+            template copy between tenants.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 17 Dec 2026 — Ask the guide wait caution — Platform
             2.0.30
           </h2>
