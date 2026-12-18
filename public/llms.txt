@@ -90,9 +90,9 @@ Industrial IoT, energy and utilities, logistics and field assets, OEMs and syste
 
 ## Pricing (INR) — Autoconnecto IoT platform
 
-Updated: 2026-12-12 (Asia/Calcutta ship calendar; table from live API).
+Updated: 2026-12-18 (Asia/Calcutta ship calendar; table from live API).
 Hosted ladder: Free ₹0 (2 DP/s) → Lite ₹999/mo (4 DP/s) → Maker ₹3299/mo (8 DP/s) → Startup ₹9999/mo (40 DP/s) → SME ₹26999/mo (200 DP/s) → Business ₹49999/mo (400 DP/s) → Enterprise ₹0 (401 DP/s).
-All prices in Indian Rupees, excluding GST. Hosted or on your servers. Eligible plans are billed monthly or yearly; Business On-Prem is quote-only. See https://www.autoconnecto.in/plans.json for machine-readable data.
+All prices in Indian Rupees, excluding GST. Hosted or on your servers. Eligible plans are billed monthly or yearly. Licence Portal self-serve Pay is Startup/SME On-Prem; Business+ On-Prem is Request quote (list prices still shown). Enterprise tiers are quote-only. See https://www.autoconnecto.in/plans.json for machine-readable data.
 Limits are sustained DP/s (1-hour rolling average) and device count — not a monthly DP bucket. Short bursts OK; all-day over-rate is throttled (never auto-billed). Hosted Maker–Business can add +2 DP/s packs (₹349/mo each, up to 400 DP/s total).
 Free also has a daily limit of 172,800 data points.
 Steady monthly volume (translation only): DP/s × 2,592,000 seconds (30-day month) if you send flat 24/7. Example: Lite 4 DP/s ≈ 10.4M DP/mo; Maker 8 DP/s ≈ 20.7M DP/mo. That figure is not the quota.
@@ -111,9 +111,9 @@ Insight analytics is an optional paid add-on on Maker and above — never includ
 | Enterprise | hosted | — | — | — | 401 | 5000 | 731 days | Yes | — |
 | Startup On-Prem | onprem | 6499 | 64990 | — | 40 | 500 | Your storage | Yes | 2999 |
 | SME On-Prem | onprem | 19999 | 199990 | — | 200 | 2500 | Your storage | Yes | 5999 |
-| Business On-Prem | onprem | Quote | Quote | — | 400 | 5000 | Your storage | Yes | — |
+| Business On-Prem | onprem | 33999 | 339990 | — | 400 | 5000 | Your storage | Yes | 10499 |
 | Scale On-Prem | onprem | 99999 | 999990 | — | 1000 | 25000 | Your storage | Yes | 22999 |
 | Enterprise On-Prem | onprem | — | — | — | 1001 | 50000 | Your storage | Yes | — |
-| Forever licence | onprem | — | — | 349999 | 100 | 2500 | Your storage | Yes | — |
+| Forever licence | onprem | — | — | — | 100 | 2500 | Your storage | Yes | — |
 
 Free: Hosted Free — 2 DP/s, 25 devices, 60-day data. Insight not available. Lite: Hosted Lite — 4 DP/s, 50 devices, 90-day data. Bridge from Free. Insight not available. Maker: Hosted Maker — 8 DP/s, 100 devices, 90-day data. Startup: Hosted Startup — 40 DP/s, 250 devices, 9 months (274 days). SME: Hosted SME — 200 DP/s, 1,000 devices, 18 months (548 days). Business: Hosted Business — 400 DP/s, 2,500 devices, 24 months (731 days). Enterprise: Hosted Enterprise — quote. From 401 DP/s and 5,000 devices; retention at least 731 days. Startup On-Prem: On-prem Startup — licence: 40 DP/s, 500 devices. SME On-Prem: On-prem SME — licence: 200 DP/s, 2,500 devices. Business On-Prem: On-prem Business — licence: 400 DP/s, 5,000 devices, 4 product nodes (HA). Scale On-Prem: On-prem Scale — licence: 1,000 DP/s, 25,000 devices, 4 product nodes (HA). Insight +₹22,999 / month. Enterprise On-Prem: On-prem Enterprise — quote. From 1,001 DP/s and 50,000 devices. Forever licence: Perpetual on-prem — up to 100 DP/s, 2,500 devices; from ₹3,49,999 once + 20%/yr AMC from year 2. Quote.
