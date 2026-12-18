@@ -59,8 +59,9 @@ export default function WhatsNewPage() {
             keys when the firmware publishes them. Docs add Practical
             integrations and Device diagnostics; mobile claim shows a short
             commissioning checklist to the first reading. Profile and rule-engine
-            Export/Import refuse the wrong JSON kind. SDK 1.8.12 adds portable
-            OTA SHA-256 for Arduino-ESP32 4.0 and ESP-IDF examples.
+            Export/Import refuse the wrong JSON kind, with a Copy profiles
+            checklist for SI/OEM. SDK 1.8.12 adds portable OTA SHA-256 for
+            Arduino-ESP32 4.0 and ESP-IDF examples.
           </p>
         </section>
 
