@@ -50,6 +50,22 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 18 Dec 2026 — Practical Modbus + diagnostics — Platform
+            2.0.31
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Modbus child setup can apply XY-MD02 and AVH-14-M1 (core) presets,
+            including Multispan float32_cdab. Device Overview shows board health
+            keys when the firmware publishes them. Docs add Practical
+            integrations and Device diagnostics; mobile claim shows a short
+            commissioning checklist to the first reading. Profile and rule-engine
+            Export/Import refuse the wrong JSON kind. SDK 1.8.12 adds portable
+            OTA SHA-256 for Arduino-ESP32 4.0 and ESP-IDF examples.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             SDK / docs — 18 Dec 2026 — Examples aligned to Platform 2.0 (SDK
             1.8.10)
           </h2>
