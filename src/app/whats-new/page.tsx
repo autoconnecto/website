@@ -50,13 +50,14 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
-            SDK / docs — 18 Dec 2026 — Examples aligned to Platform 2.0
+            SDK / docs — 18 Dec 2026 — Examples aligned to Platform 2.0 (SDK
+            1.8.10)
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            SDK examples are mapped to current Platform capabilities. Adds
-            CoAPS telemetry and ClimateFleet / EnergyFleet MQTT key sketches,
-            aligns the library README to 1.8.9, and deprecates the legacy plain
-            HTTP claim sketch.
+            SDK 1.8.10 maps examples to Platform 2.0: CoAPS telemetry,
+            ClimateFleet / EnergyFleet MQTT key sketches, on-prem AMQP helper,
+            Edge LAN MQTT note, pick-by-job index, and deprecates the legacy
+            plain HTTP claim sketch.
           </p>
         </section>
 
