@@ -50,6 +50,18 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            SDK / docs — 18 Dec 2026 — ESP-IDF examples
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            The SDK repo adds an ESP-IDF section (MQTTS telemetry, health
+            attributes, HTTPS telemetry) for teams that build with ESP-IDF.
+            Arduino remains the fastest first reading; topics and the HTTPS
+            path match the Arduino examples.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 17 Dec 2026 — Ask the guide wait caution — Platform
             2.0.30
           </h2>
