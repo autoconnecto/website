@@ -736,6 +736,42 @@ export default function LicencesPortalPage() {
                   ? 'Create account'
                   : 'Sign in'}
             </button>
+            <ul className="text-xs text-slate-400 space-y-2 list-disc pl-4 leading-relaxed">
+              <li>
+                <strong className="text-slate-200">Connected mode:</strong>{' '}
+                plant reaches the portal over HTTPS about every 15 minutes. If
+                the portal is unreachable, licensed caps stay for 72 hours,
+                then management locks to trial (devices already connected keep
+                running).
+              </li>
+              <li>
+                <strong className="text-slate-200">Forever vs Annual AMC:</strong>{' '}
+                Forever is a one-time perpetual run right; newer packages after
+                year 1 need AMC. Annual plans renew for updates and support.
+              </li>
+              <li>
+                <strong className="text-slate-200">On-prem pricing:</strong>{' '}
+                catalogue above, or{' '}
+                <a
+                  className="text-sky-400 underline"
+                  href="https://www.autoconnecto.in/pricing"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Compare pricing
+                </a>
+                {' · '}
+                <a
+                  className="text-sky-400 underline"
+                  href={DOCS_PRICING_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Docs pricing
+                </a>
+                .
+              </li>
+            </ul>
             <p className="text-xs text-slate-500">
               Help:{' '}
               <a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>

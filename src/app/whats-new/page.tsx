@@ -50,6 +50,29 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 18 Dec 2026 — BI connectors guide + claim corrections —
+            Platform 2.0.34
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            New docs guide for BI and external connectors (Power BI / Grafana
+            REST pull, Reports CSV, Analytics CSV, outbound webhooks). Public
+            site widget claim is 100+. Licence portal sign-in adds Connected
+            heartbeat / Forever vs AMC / pricing reassurance. Docs home adds
+            Analytics &amp; SPC. App login shell Open Graph tags for previews.{' '}
+            <a
+              className="text-sky-400 underline"
+              href="https://docs.autoconnecto.in/guide/bi-and-external-connectors.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              BI and external connectors
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 18 Dec 2026 — APK pin + Admin catalogue sync — Platform
             2.0.33
           </h2>

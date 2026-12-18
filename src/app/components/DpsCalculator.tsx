@@ -51,7 +51,8 @@ export default function DpsCalculator({ plans }: { plans: PublicPlan[] }) {
       <p className="text-sm text-muted-foreground mb-6 max-w-2xl leading-relaxed">
         Sustained rate = devices × keys per send ÷ seconds between sends. Compare
         to each plan&apos;s DP/s. Burst is checked against keys in one POST (not
-        the all-day rate). A rate at or under plan DP/s is Fits.
+        the all-day rate). A rate at or under plan DP/s is Fits. Starting example
+        below: <strong className="text-foreground">25 × 4 ÷ 30 = 3.33 DP/s</strong>.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
