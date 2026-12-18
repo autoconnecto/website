@@ -50,6 +50,20 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 18 Dec 2026 — Practical Modbus + diagnostics — Platform
+            2.0.30
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Modbus child setup can apply XY-MD02 and AVH-14-M1 (core) presets,
+            including Multispan float32_cdab. Device Overview shows board health
+            keys when the firmware publishes them. Docs add Practical
+            integrations and Device diagnostics; mobile claim shows a short
+            commissioning checklist to the first reading.
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 17 Dec 2026 — Ask the guide wait caution — Platform
             2.0.30
           </h2>
