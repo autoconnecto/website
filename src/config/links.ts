@@ -63,7 +63,7 @@ export const SDK_MQTT_BRIDGE_URL =
  * Tag-pinned download (not latest/download + versioned filename) so a newer
  * GitHub "latest" cannot 404 the labeled APK.
  */
-export const MOBILE_APP_VERSION = "2.0.1";
+export const MOBILE_APP_VERSION = "2.0.2";
 
 /** Latest mobile release notes (GitHub redirects to newest tag). */
 export const MOBILE_APP_RELEASES_URL =

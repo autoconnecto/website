@@ -50,6 +50,26 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 18 Dec 2026 — Android APK v2.0.2 — Platform 2.0.32
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Android APK v{MOBILE_APP_VERSION} is the tag-pinned download on the
+            mobile hub and in-app Documentation. This build includes the claim →
+            first-reading commissioning checklist on Devices.{' '}
+            <a
+              className="text-sky-400 underline"
+              href={MOBILE_APP_DOWNLOAD_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Download APK
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 18 Dec 2026 — Practical Modbus + diagnostics — Platform
             2.0.31
           </h2>
