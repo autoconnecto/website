@@ -19,7 +19,7 @@ const FACTS = [
   {
     value: 'One database',
     label:
-      'One logical Timescale database on a dedicated node. Each tenant’s devices, readings, and users stay with that tenant.',
+      'One logical database on a dedicated node. Each tenant’s devices, readings, and users stay with that tenant.',
     icon: 'CircleStackIcon',
   },
   {
@@ -75,7 +75,7 @@ export default function ScaleSection() {
             <span className="text-gradient-primary">single server</span>
           </h2>
           <p className="text-muted-foreground text-lg font-light">
-            Autoconnecto now runs multi-node: the app and API on one node, Timescale on
+            Autoconnecto now runs multi-node: the app and API on one node, the database on
             another. Write to us if you need a larger deployment.
           </p>
         </div>
@@ -153,7 +153,7 @@ export default function ScaleSection() {
                   {
                     icon: 'CircleStackIcon',
                     label: 'Database node',
-                    desc: 'Dedicated Timescale',
+                    desc: 'Dedicated database',
                   },
                 ].map((d) => (
                   <div key={d.label} className="bg-secondary/40 rounded-xl p-3 border border-border">

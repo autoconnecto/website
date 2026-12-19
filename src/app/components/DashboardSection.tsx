@@ -14,10 +14,10 @@ const CHART_BARS = [
 const SPARKLINE_POINTS = "0,40 20,35 40,42 60,28 80,32 100,20 120,25 140,18 160,22 180,15 200,18";
 
 const WIDGETS = [
-{ icon: 'BoltIcon', label: 'Live telemetry', value: 'Real-time', unit: 'Socket.IO', color: 'text-primary' },
+{ icon: 'BoltIcon', label: 'Live telemetry', value: 'Real-time', unit: 'updates', color: 'text-primary' },
 { icon: 'SignalIcon', label: 'Devices', value: 'Online', unit: 'status', color: 'text-accent' },
 { icon: 'ExclamationTriangleIcon', label: 'Alarms', value: 'Raised', unit: 'in the app', color: 'text-orange-400' },
-{ icon: 'ShieldCheckIcon', label: 'Access', value: 'Cognito', unit: 'auth', color: 'text-emerald-400' }];
+{ icon: 'ShieldCheckIcon', label: 'Access', value: 'Secure', unit: 'sign-in', color: 'text-emerald-400' }];
 
 
 export default function DashboardSection() {

@@ -13,6 +13,7 @@ import {
 
 const navLinks = [
   { label: 'Product', href: '/product' },
+  { label: 'Pilot Kits', href: '/pilot-kits' },
   { label: 'Why Autoconnecto', href: '/why-autoconnecto' },
   { label: 'Hardware', href: '/compatible-hardware' },
   { label: 'Solutions', href: '/solutions' },

@@ -53,7 +53,7 @@ const PILLARS = [
     icon: 'PresentationChartLineIcon',
     color: 'accent',
     title: 'Live dashboards',
-    desc: 'Drag-and-drop builder, realtime Socket.IO, 100+ widget types — charts, maps, gauges, tables, controls.',
+    desc: 'Drag-and-drop builder, live updates, 100+ widget types — charts, maps, gauges, tables, controls.',
     tags: ['100+ widgets', 'Realtime', 'Share & embed'],
   },
   {
@@ -81,7 +81,7 @@ const PILLARS = [
     icon: 'LockClosedIcon',
     color: 'emerald',
     title: 'Hosted multi-node',
-    desc: 'App and API on one node, Timescale on a dedicated database node. One logical database, tenant-scoped. Roles inside the tenant. White-label logo, colours, and your hostname on Startup and above. Hosted Business lists 2,500 devices; Enterprise and on-prem Scale go higher by catalogue or quote.',
+    desc: 'App and API on one node, database on a dedicated node. One logical database, tenant-scoped. Roles inside the tenant. White-label logo, colours, and your hostname on Startup and above. Hosted Business lists 2,500 devices; Enterprise and on-prem Scale go higher by catalogue or quote.',
     tags: ['INR plans', 'White-label'],
   },
 ];

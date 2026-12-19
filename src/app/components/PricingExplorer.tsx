@@ -155,7 +155,7 @@ export function PlanCard({
   const ctaLabel = quote
     ? "Talk to us"
     : free
-      ? "Start free"
+      ? "Start 30-Day Free Trial"
       : onpremSelfServe
         ? "Buy licence"
         : kind === "onprem"
@@ -540,7 +540,7 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
             Hosted cloud or your own servers. Toggle <strong className="text-foreground/90 font-medium">INR</strong> or{" "}
             <strong className="text-foreground/90 font-medium">USD</strong> below ({taxShort}).
             Hosted ladder:{" "}
-            <strong className="text-foreground/90 font-medium">Free</strong> (2 DP/s) →{" "}
+            <strong className="text-foreground/90 font-medium">30-Day Free Trial</strong> (2 DP/s) →{" "}
             <strong className="text-foreground/90 font-medium">Lite</strong> (4 DP/s,
             50 devices) →{" "}
             <strong className="text-foreground/90 font-medium">Maker</strong> (8 DP/s,
@@ -701,13 +701,19 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
             id="free-meter-example"
             className="font-display text-xl font-bold text-foreground mb-3"
           >
-            Free plan: how the limits work
+            30-Day Free Trial: limits &amp; lifecycle
           </h2>
           <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-            Free is <strong className="text-foreground">2 DP/s</strong> sustained and{" "}
+            The trial is <strong className="text-foreground">2 DP/s</strong> sustained and{" "}
             <strong className="text-foreground">burst 100</strong> (max points in one
             second). The daily limit is <strong className="text-foreground">172,800 data points</strong>.
-            Burst is not an all-day rate.
+            Also: 25 devices, 10 users, 10 dashboards, 60-day retention. Burst is not an all-day rate.
+          </p>
+          <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+            <strong className="text-foreground">Lifecycle:</strong> full access for 30
+            days → emails on Day 14, 23, and 28 → read-only grace Days 31–45 (view /
+            export / upgrade; ingestion paused) → permanent purge on Day 46.
+            Upgrading to a paid plan restores full access immediately.
           </p>
           <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
             <li>
@@ -738,7 +744,7 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
             <strong className="text-foreground">DP/s</strong> (1-hour rolling average)
             and <strong className="text-foreground">burst</strong> (max points in one
             second, shown on each card). Over either → clear 429 message; never
-            auto-billed. Free also has a daily limit of 172,800 data points.
+            auto-billed. The 30-Day Free Trial also has a daily limit of 172,800 data points.
             Need more sustained rate on hosted Maker–Business? Buy{" "}
             <strong className="text-foreground">+2 DP/s</strong> packs (₹349 / mo each,
             stackable up to 400 DP/s total). The ≈ DP/mo line on each card is only “if you
@@ -746,7 +752,7 @@ export default function PricingExplorer({ plans }: { plans: PublicPlan[] }) {
           </p>
           <p>
             <strong className="text-foreground">Hosted data kept:</strong> live on
-            disk for 30 days, then cold until the plan TTL (Free 60 days · Lite/Maker 90 ·
+            disk for 30 days, then cold until the plan TTL (Free Trial 60 days · Lite/Maker 90 ·
             Startup 9 months · SME 18 months · Business 24 months). On-prem retention
             is not capped by the licence — it follows your storage.
           </p>

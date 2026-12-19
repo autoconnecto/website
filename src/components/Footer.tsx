@@ -16,6 +16,7 @@ const footerLinks = [
   { label: 'Why Autoconnecto', href: '/why-autoconnecto', external: false },
   { label: 'Compatible hardware', href: '/compatible-hardware', external: false },
   { label: 'Solutions', href: '/solutions', external: false },
+  { label: 'Pilot Kits', href: '/pilot-kits', external: false },
   { label: 'Use cases', href: '/use-cases', external: false },
   { label: 'ESP32 MQTT', href: '/esp32-mqtt', external: false },
   {

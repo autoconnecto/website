@@ -50,6 +50,32 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 19 Dec 2026 — Pilot Kits + 30-Day Free Trial — Platform
+            2.0.35
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Factory ROI homepage and{' '}
+            <Link href="/pilot-kits" className="text-sky-400 underline">
+              Turnkey Pilot Kits
+            </Link>
+            . Hosted Free is labeled 30-Day Free Trial (same 25-device / 2 DP/s
+            limits): 30 days full access, then read-only Days 31–45, then purge
+            on Day 46. Paid, on-prem, demo, and exempt workspaces are not
+            expired this way.{' '}
+            <a
+              className="text-sky-400 underline"
+              href="https://docs.autoconnecto.in/about/whats-new.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Docs What’s new
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 18 Dec 2026 — BI connectors guide + claim corrections —
             Platform 2.0.34
           </h2>

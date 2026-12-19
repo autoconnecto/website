@@ -1,7 +1,7 @@
 [
   {
     "plan_id": "free",
-    "display_name": "Free",
+    "display_name": "30-Day Free Trial",
     "plan_kind": "hosted",
     "price_monthly_inr": 0,
     "price_yearly_inr": 0,
@@ -27,7 +27,7 @@
     "rule_queue_isolated": false,
     "licence_nodes": null,
     "is_quote_only": false,
-    "description": "Hosted Free — 2 DP/s, 25 devices, 60-day data. Insight not available.",
+    "description": "30-Day Free Trial — 2 DP/s, 25 devices, 10 users, 10 dashboards, 60-day data. Full access for 30 days; emails Day 14/23/28; read-only grace Days 31–45; permanent purge on Day 46. Insight not available.",
     "sort_order": 10,
     "is_active": true,
     "is_public_visible": true

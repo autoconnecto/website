@@ -50,6 +50,7 @@ export function isPaidPlan(plan: PublicPlan): boolean {
 }
 
 export function planDisplayName(plan: PublicPlan): string {
+  if (isFreePlan(plan)) return "30-Day Free Trial";
   return plan.display_name?.trim() || plan.plan_id;
 }
 
@@ -115,6 +116,9 @@ export function planAmountsForCurrency(
 
 /** Strip internal licence notes from public plan blurbs. */
 export function publicPlanDescription(plan: PublicPlan): string | null {
+  if (isFreePlan(plan)) {
+    return "30-Day Free Trial — 2 DP/s, 25 devices, 10 users, 10 dashboards, 60-day data. Full access for 30 days; read-only grace Days 31–45; purge on Day 46. Insight not available.";
+  }
   const raw = (plan.description || "").trim();
   if (!raw) return null;
   return (
@@ -140,7 +144,7 @@ export const HOSTED_ENTERPRISE_DEVICE_LABEL = "5,000+";
 
 /** One-line hosted scale blurb for homepage / product sections. */
 export function hostedPlanDeviceScaleLabel(): string {
-  return `Plans from Free (${HOSTED_FREE_DEVICE_CAP} devices) to Enterprise (${HOSTED_ENTERPRISE_DEVICE_LABEL})`;
+  return `Plans from 30-Day Free Trial (${HOSTED_FREE_DEVICE_CAP} devices) to Enterprise (${HOSTED_ENTERPRISE_DEVICE_LABEL})`;
 }
 
 export function formatDeviceCap(plan: PublicPlan): string {
