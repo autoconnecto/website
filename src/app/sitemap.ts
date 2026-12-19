@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: withSlash('/compatible-hardware'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: withSlash('/solutions'), lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: withSlash('/pilot-kits'), lastModified: now, changeFrequency: 'weekly', priority: 0.96 },
+    { url: withSlash('/licences'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     ...listSolutionSlugs().map((slug) => ({
       url: withSlash(`/solutions/${slug}`),
       lastModified: now,

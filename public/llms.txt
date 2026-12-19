@@ -7,6 +7,8 @@
 - Home: https://www.autoconnecto.in/
 - Product overview: https://www.autoconnecto.in/product
 - Solutions catalog: https://www.autoconnecto.in/solutions
+- Turnkey Pilot Kits: https://www.autoconnecto.in/pilot-kits
+- Licence Portal (on-prem): https://www.autoconnecto.in/licences
 - Use cases hub: https://www.autoconnecto.in/use-cases
 - ESP32 MQTT IoT dashboard: https://www.autoconnecto.in/esp32-mqtt
 - Shared and client attributes: https://www.autoconnecto.in/shared-attributes

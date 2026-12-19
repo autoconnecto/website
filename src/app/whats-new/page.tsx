@@ -50,6 +50,30 @@ export default function WhatsNewPage() {
 
         <section className="mb-12 space-y-4">
           <h2 className="text-xl font-semibold text-foreground">
+            Platform — 19 Dec 2026 — Licence Portal on the public sitemap —
+            Platform 2.0.36
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Search engines can now find the{' '}
+            <Link href="/licences" className="text-sky-400 underline">
+              Licence Portal
+            </Link>{' '}
+            from the public sitemap. Pilot Kits and the Licence Portal are also
+            listed in the site AI indexes.{' '}
+            <a
+              className="text-sky-400 underline"
+              href="https://docs.autoconnecto.in/about/whats-new.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Docs What’s new
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="mb-12 space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Platform — 19 Dec 2026 — Pilot Kits + 30-Day Free Trial — Platform
             2.0.35
           </h2>
